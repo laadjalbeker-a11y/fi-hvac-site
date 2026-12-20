@@ -4,3 +4,4 @@ dist
 *.zip
 .fiches
 *.local.json
+.apercu
