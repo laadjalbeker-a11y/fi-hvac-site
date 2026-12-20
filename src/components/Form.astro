@@ -1,0 +1,58 @@
+---
+import site from '../config/site.json';
+import { products } from '../data/products';
+import { dict, iso, link } from '../lib';
+interface Props { lang: string; kind: 'devis' | 'contact' | 'assistance' }
+const { lang, kind } = Astro.props;
+const t = dict(lang), f = t.form;
+const send = { devis: f.sendDevis, contact: f.sendContact, assistance: f.sendAssistance }[kind];
+const txt = { req: f.errRequired, email: f.errEmail, phone: f.errPhone, number: f.errNumber, sum: f.errSummary, sending: f.sending, send };
+const ref = (r: string) => (lang === 'ar' ? iso(r) : r);
+interface F { k: string; label: string; type?: string; req?: boolean; auto?: string; ltr?: boolean; opts?: [string, string][]; min?: number; max?: number; wide?: boolean; area?: boolean }
+const person: F[] = [
+  { k: 'nom', label: f.name, req: true, auto: 'name' }, { k: 'societe', label: f.company, req: kind === 'devis', auto: 'organization' },
+  { k: 'telephone', label: f.phone, type: 'tel', req: kind !== 'contact', auto: 'tel', ltr: true }, { k: 'email', label: f.email, type: 'email', req: true, auto: 'email', ltr: true },
+];
+const models: F = { k: 'modele', label: f.model, req: kind === 'devis', opts: [['inconnu', f.unknown], ...products.map((p) => [p.ref, ref(p.ref)] as [string, string])] };
+const groups: { title?: string; fields: F[] }[] = {
+  devis: [
+    { title: t.quote.you, fields: [person[0], person[1], { k: 'profil', label: f.profile, req: true, opts: t.form.profiles.map((v, i) => [['Installateur', 'Revendeur', 'Industriel', 'Autre'][i], v]) }, { k: 'wilaya', label: f.wilaya, req: true, auto: 'address-level1' }, person[2], person[3]] },
+    { title: t.quote.need, fields: [models, { k: 'energie', label: f.fuel, opts: [['fioul', t.fuel.fioul], ['gaz', t.fuel.gaz]] }, { k: 'puissance', label: f.boiler, type: 'number', min: 1, max: 5000, ltr: true }, { k: 'quantite', label: f.qty, type: 'number', req: true, min: 1, max: 999, ltr: true }, { k: 'message', label: f.message, area: true, wide: true }] },
+  ],
+  contact: [{ fields: [...person, { k: 'sujet', label: f.subject, req: true, wide: true }, { k: 'message', label: f.message, req: true, area: true, wide: true }] }],
+  assistance: [{ fields: [...person, { ...models, req: true, wide: true }, { k: 'message', label: f.problem, req: true, area: true, wide: true }] }],
+}[kind];
+---
+<div class="form" data-form={JSON.stringify(txt)}>
+  <form method="post" action={site.formulaireUrl}>
+    <input type="hidden" name="formulaire" value={kind} /><input type="hidden" name="langue" value={lang} /><input type="hidden" name="duree" value="" />
+    <div class="hp" aria-hidden="true"><label>{f.hp}<input name="site_web" tabindex="-1" autocomplete="off" /></label></div>
+    {groups.map((g) => {
+      const body = g.fields.map((x) => {
+        const id = `${kind}-${x.k}`; const a = { id, name: x.k, required: x.req, 'aria-describedby': `${id}-e`, dir: x.ltr ? 'ltr' : undefined };
+        return (
+          <div class:list={['field', { wide: x.wide }]}>
+            <label for={id}>{x.label}{x.req && <span aria-hidden="true" class="star"> *</span>}</label>
+            {x.opts ? <select {...a}><option value="">{f.choose}</option>{x.opts.map(([v, l]) => <option value={v}>{l}</option>)}</select>
+              : x.area ? <textarea {...a} rows="5" maxlength="4000"></textarea>
+              : <input {...a} type={x.type ?? 'text'} autocomplete={x.auto ?? 'off'} min={x.min} max={x.max} maxlength={x.type === 'number' ? undefined : 160} inputmode={x.type === 'number' ? 'numeric' : undefined} value={x.k === 'quantite' ? '1' : undefined} />}
+            <span class="err" id={`${id}-e`} hidden></span>
+          </div>
+        );
+      });
+      return g.title ? <fieldset><legend>{g.title}</legend><div class="grid">{body}</div></fieldset> : <div class="grid">{body}</div>;
+    })}
+    <p class="err sum" role="alert" hidden></p>
+    <div class="fail" role="alert" tabindex="-1" hidden><h3>{f.failTitle}</h3><p>{f.fail} <a href={`tel:${site.telephone.lien}`}><bdi dir="ltr">{site.telephone.affiche}</bdi></a>, <a href={`mailto:${site.email}`}><bdi dir="ltr">{site.email}</bdi></a></p></div>
+    <div class="go"><button class="btn" type="submit">{send}</button><p class="small">{f.privacy} <a href={link(lang, 'confidentialite')}>{f.privacyLink}</a></p></div>
+  </form>
+  <div class="done" role="status" tabindex="-1" hidden><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="24" cy="24" r="21" /><path d="M14 25l7 7 14-15" /></svg><h3>{f.okTitle}</h3><p>{f.ok}</p><button class="btn line" type="button" data-again>{f.again}</button></div>
+</div>
+<script>import '../scripts/form';</script>
+<style>
+  fieldset { border: 0; padding: 0; margin: 0 0 2.5rem; min-width: 0; } legend { padding: 0; margin-bottom: 1.1rem; font-size: var(--t-xl); font-weight: 660; font-stretch: var(--wdth); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1.5rem; } .wide { grid-column: 1 / -1; } .star { color: var(--red); } .hp { position: absolute; inset-inline-start: -200vw; height: 1px; overflow: hidden; }
+  :global([dir='rtl']) input[dir='ltr'] { text-align: right; } .sum { margin-top: 1.25rem; } .fail { margin-top: 1.5rem; padding: 1.25rem 1.5rem; background: #fdecee; border: 1px solid #e9a3ad; border-radius: var(--radius); } .fail p { margin-top: .35rem; }
+  .go { display: grid; grid-template-columns: auto 1fr; gap: 1rem 1.5rem; align-items: center; margin-top: 1.75rem; } .done { color: var(--ok); } .done h3 { margin-top: 1rem; } .done p { color: var(--ink); margin-block: .5rem 1.5rem; }
+  @media (max-width: 640px) { .grid, .go { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,21 @@
+{
+  "nom": "FI HVAC",
+  "signature": "Components & Heating Systems",
+  "url": "https://france-hvac.com",
+  "telephone": { "affiche": "+33 7 73 61 24 85", "lien": "+33773612485" },
+  "email": "bs@france-hvac.com",
+  "whatsapp": null,
+  "adresse": { "rue": "42 chemin des Baumillons", "codePostal": "13015", "ville": "Marseille", "pays": "France" },
+  "formulaireUrl": "/api/envoi.php",
+  "catalogue": { "fr": null, "ar": null },
+  "legal": {
+    "societe": "France International HVAC",
+    "forme": "SAS",
+    "capital": "10 000 €",
+    "rcs": "Marseille 824 982 839",
+    "tva": "FR28 824 982 839",
+    "siege": "Villa n° 1, 42 chemin des Baumillons, 13015 Marseille, France",
+    "directeurPublication": "Saïd Benzoubir",
+    "hebergeur": null
+  }
+}

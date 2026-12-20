@@ -1,0 +1,51 @@
+# Site FI HVAC
+
+Site statique en français et en arabe, fait avec Astro. Rien n'est en ligne.
+
+## Voir le site sur l'ordinateur
+
+```powershell
+npm install
+npm run dev
+```
+
+Puis ouvrir http://localhost:4321/fr/
+
+## Où modifier quoi
+
+| Pour changer | Fichier |
+|---|---|
+| Téléphone, adresse, e-mail, WhatsApp, hébergeur, directeur de la publication | `src/config/site.json` |
+| Puissances, cotes, brides, poids, courbes | `src/data/products.ts` |
+| Textes français | `src/i18n/fr.ts` |
+| Textes arabes | `src/i18n/ar.ts` |
+| Photos d'origine | `assets-source/`, puis `npm run images` |
+
+Un champ à `null` dans `site.json` reste masqué (WhatsApp, catalogue).
+
+Pour publier un catalogue corrigé : placer le PDF dans `public/telechargements/`, puis indiquer son adresse dans `catalogue`, par exemple `"fr": "/telechargements/catalogue-fr.pdf"`.
+
+## Après une modification
+
+```powershell
+npm run pdf
+npm run build
+npm run check:site
+```
+
+1. `pdf` refait les 34 fiches PDF (Chrome ou Edge nécessaire).
+2. `build` crée le site complet dans `dist/`.
+3. `check:site` contrôle les liens, les débordements, les erreurs et les mentions interdites.
+
+`npm run relecture` refait `relecture-arabe.md`, les textes français et arabes côte à côte.
+
+## Mettre en ligne (hébergement cPanel avec PHP)
+
+1. Compléter `directeurPublication` et `hebergeur` dans `src/config/site.json`, puis refaire `npm run build`.
+2. Dans cPanel, créer l'adresse `site@france-hvac.com` : elle sert d'expéditeur aux formulaires.
+3. Vérifier dans cPanel, rubrique « Email Deliverability », que SPF et DKIM sont valides. Sinon les demandes peuvent arriver dans les indésirables.
+4. Envoyer tout le contenu de `dist/` dans `public_html/`, y compris le fichier caché `.htaccess`.
+5. Activer le certificat HTTPS.
+6. Envoyer une vraie demande depuis chacun des trois formulaires et vérifier qu'elle arrive à `bs@france-hvac.com`.
+
+Les formulaires passent par `public/api/envoi.php`. Sur l'ordinateur, sans PHP, ils affichent « La demande n'est pas partie » : c'est normal. Le message de succès n'apparaît que si le serveur confirme l'envoi.

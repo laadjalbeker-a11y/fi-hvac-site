@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from './PageHead.astro';
+import Photo from './Photo.astro';
+import { byFuel, n, photos, pos, range, type Fuel } from '../data/products';
+import { count, dict, link, productPath, routes, strip, type Lang } from '../lib';
+import site from '../config/site.json';
+interface Props { lang: Lang; fuel: Fuel }
+const { lang, fuel } = Astro.props;
+const t = dict(lang), l = t.list, d = l[fuel];
+const items = byFuel(fuel);
+const modes = [...new Set(items.flatMap((p) => p.modes))];
+const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: strip(d.h1), itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.ref, url: site.url + link(lang, productPath(p)) })) }];
+const fams = [...new Set(items.map((p) => p.family))];
+const head = fuel === 'fioul' ? (['fioul-2-allures', 't-oil2', photos.oil2.mouth] as const) : (['gaz-modulant', 't-gas1', photos.gasM.mouth] as const);
+const txt = { count0: l.count0, count1: l.count1, count2: l.count2, countN: l.countN };
+---
+<Base lang={lang} title={d.title} desc={d.desc} path={routes[fuel]} section={fuel} schema={schema}>
+  <PageHead lang={lang} h1={d.h1} lead={d.lead} img={head[0]} tone={head[1]} mouth={head[2]} />
+  <section class="wrap body" data-list={JSON.stringify(txt)}>
+    <form class="bar" onsubmit="return false">
+      <div class="field"><label for="f-kw">{l.power}</label><span class="unit" dir="ltr"><input id="f-kw" type="number" inputmode="decimal" min="11" max="550" /><span aria-hidden="true">kW</span></span></div>
+      <fieldset><legend class="legend">{l.mode}</legend><div class="seg"><label><input type="radio" name="mode" value="" checked />{l.allModes}</label>{modes.map((m) => <label><input type="radio" name="mode" value={m} />{t.mode[m]}</label>)}</div></fieldset>
+      <p aria-live="polite" data-n>{count(l, items.length)}</p>
+    </form>
+    <div class="duo"><ul class="items">
+      {items.map((p) => (
+        <li data-fam={fams.indexOf(p.family)} data-max-kw={n(p.max)} data-vt={`p-${p.slug}`} data-min={p.min} data-max={p.max} data-modes={p.modes.join(' ')}>
+          <div class="ph" style={`--vt:p-${p.slug}`}><Photo name={photos[p.family].main} alt="" sizes="220px" /></div>
+          <div class="id"><h2><a href={link(lang, productPath(p))}><bdi>{p.ref}</bdi></a></h2><p>{t.family[p.family]}</p></div>
+          <div class="pw"><bdi class="kw">{range(p)} kW</bdi><span class="track" dir="ltr" aria-hidden="true">{p.low && <i class="low" style={`left:${pos(p.low)}%;width:${pos(p.min) - pos(p.low)}%`}></i>}<i style={`left:${pos(p.min)}%;width:${pos(p.max) - pos(p.min)}%`}></i></span></div>
+          <span class="go" aria-hidden="true">{l.see}</span>
+        </li>
+      ))}
+    </ul>
+    <div class="shots stage" aria-hidden="true" dir="ltr">{fams.map((f, i) => <div class:list={['shot', `t-${f}`, { on: i === 0 }]} data-mouth={photos[f].mouth.join()}><p class="big">{n(items.find((p) => p.family === f)!.max)}</p><Photo name={photos[f].main} alt="" sizes="(min-width: 1000px) 620px, 1px" /></div>)}</div></div>
+    <div class="empty" data-empty hidden><h2>{l.empty}</h2><p>{l.emptyHelp}</p><div class="btns"><button class="btn line" type="button" data-reset>{l.reset}</button><a class="btn" href={link(lang, 'devis')}>{t.nav.devis}</a></div></div>
+    <p class="note">{t.product.remind}</p>
+  </section>
+  <section class="section steel"><div class="wrap modes"><h2>{l.modesTitle}</h2><dl>{l.modes.filter((_, i) => modes.includes((['1', '2', 'm'] as const)[i])).map((m) => <div><dt>{m.t}</dt><dd>{m.d}</dd></div>)}</dl></div></section>
+</Base>
+<script>
+  import { wiper } from '../scripts/wipe';
+  const root = document.querySelector<HTMLElement>('[data-list]')!;
+  const txt = JSON.parse(root.dataset.list!), kw = root.querySelector<HTMLInputElement>('#f-kw')!, out = root.querySelector<HTMLElement>('[data-n]')!, empty = root.querySelector<HTMLElement>('[data-empty]')!;
+  const items = [...root.querySelectorAll<HTMLElement>('.items li')];
+  const apply = () => {
+    const v = Number(kw.value), mode = root.querySelector<HTMLInputElement>('[name=mode]:checked')!.value;
+    let n = 0;
+    items.forEach((li) => { const ok = (!v || (v >= Number(li.dataset.min) && v <= Number(li.dataset.max))) && (!mode || li.dataset.modes!.split(' ').includes(mode)); if (ok) n++; if (ok && li.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) li.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 250, easing: 'ease-out' }); li.hidden = !ok; });
+    out.textContent = txt[n < 3 ? `count${n}` : 'countN'].replace('{n}', n); empty.hidden = n > 0;
+  };
+  root.addEventListener('input', apply);
+  root.querySelector('[data-reset]')!.addEventListener('click', () => { kw.value = ''; root.querySelector<HTMLInputElement>('[name=mode][value=""]')!.checked = true; apply(); kw.focus(); });
+  // Grande photo à côté de la liste : elle suit la ligne survolée ou sélectionnée
+  const stage = root.querySelector<HTMLElement>('.stage')!, shots = [...stage.querySelectorAll<HTMLElement>('.shot')];
+  if (matchMedia('(min-width: 1000px)').matches) {
+    const go = wiper(shots); let fam = 0;
+    const pick = (li: HTMLElement) => {
+      const f = Number(li.dataset.fam); items.forEach((x) => x.classList.toggle('cur', x === li));
+      shots[f].querySelector('.big')!.textContent = li.dataset.maxKw!;
+      if (f === fam) return;
+      const img = shots[fam].querySelector('img')!, b = stage.getBoundingClientRect(), q = img.getBoundingClientRect(), [x, y] = shots[fam].dataset.mouth!.split(',').map(Number);
+      fam = f; go(f, ((q.left - b.left + x * q.width) / b.width) * 100, ((q.top - b.top + y * q.height) / b.height) * 100);
+    };
+    items.forEach((li) => { li.addEventListener('pointerenter', () => pick(li)); li.addEventListener('focusin', () => pick(li)); });
+    // la photo grandit jusqu'à la page du modèle
+    items.forEach((li) => li.querySelector('a')!.addEventListener('click', () => { pick(li); items.forEach((x) => (x.querySelector<HTMLElement>('.ph img')!.style.viewTransitionName = 'none')); shots[fam].querySelector('img')!.style.viewTransitionName = li.dataset.vt!; }));
+  }
+  const q = new URLSearchParams(location.search).get('puissance'); if (q) kw.value = q; if (kw.value) apply();
+</script>
+<style>
+  .body { padding-block: clamp(6rem, 11vw, 9rem) var(--s6); }
+  .bar { display: flex; flex-wrap: wrap; align-items: end; gap: 1.25rem 2.5rem; padding-bottom: 1.5rem; } fieldset { border: 0; margin: 0; padding: 0; } legend { padding: 0; margin-bottom: .35rem; } .bar > p { margin-inline-start: auto; font-weight: 640; }
+  .unit { position: relative; display: block; width: 13rem; } .unit span { position: absolute; right: .9rem; top: 50%; translate: 0 -50%; color: var(--ink-2); }
+  .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; gap: clamp(1.5rem, 4vw, 4rem); }
+  .items li { position: relative; display: grid; grid-template-columns: 1fr auto; gap: .15rem 1.5rem; align-items: baseline; padding-block: 1.15rem; border-top: 1px solid var(--steel-200); } .items li:last-child { border-bottom: 1px solid var(--steel-200); } .items li::before { content: ''; position: absolute; top: -1px; inset-inline: 0; height: 2px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); } :global([dir='rtl']) .items li::before { transform-origin: right; } .items li.cur::before { transform: scaleX(1); }
+  .ph :global(img) { view-transition-name: var(--vt); } .ph { display: none; } .go { display: none; } .id h2 { font-size: clamp(1.7rem, 2.9vw, 2.6rem); } .id a { color: var(--ink); text-decoration: none; transition: color .2s; } .id a::after { content: ''; position: absolute; inset: 0; } li:hover .id a { color: var(--blue); } .id p { color: var(--ink-2); margin-top: .3rem; }
+  .id a:focus-visible { outline: none; } li:has(a:focus-visible) { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .pw { text-align: end; } .kw { font-size: var(--t-lg); font-weight: 640; white-space: nowrap; } .track { position: relative; display: block; width: 11rem; height: .45rem; background: var(--steel-100); margin-top: .5rem; margin-inline-start: auto; } .track i { position: absolute; inset-block: 0; background: var(--blue); } .track .low { background: var(--blue-line); }
+  .stage { position: sticky; top: calc(var(--header) + 1.5rem); height: min(calc(100svh - var(--header) - 3rem), 46rem); } .shot { display: grid; place-items: center; padding: 6%; } .shot .big { position: absolute; margin: 0; max-width: none; font-size: clamp(9rem, 21vw, 22rem); inset: auto auto 2% 2%; } .shot :global(img) { position: relative; max-height: 72%; width: auto; max-width: 100%; }
+  .empty { padding-block: var(--s5); border-top: 1px solid var(--steel-200); } .empty p { margin-block: .6rem 1.5rem; } .note { margin-top: 1rem; max-width: none; }
+  .modes { display: grid; grid-template-columns: 1fr 1.9fr; gap: 2rem var(--s5); } .modes dl > div { display: grid; grid-template-columns: 11rem 1fr; gap: .25rem 2rem; padding-block: 1.1rem; border-top: 1px solid var(--steel-400); } dt { font-weight: 660; font-size: var(--t-lg); }
+  @media (max-width: 999px) { .duo { grid-template-columns: minmax(0, 1fr); } .stage { display: none; } .items li { grid-template-columns: 8rem 1fr; gap: .4rem 1.25rem; align-items: center; } .ph { display: block; grid-row: 1 / 3; height: 7rem; contain: strict; width: 100%; } .ph :global(picture) { display: contents; } .ph :global(img) { width: 100%; height: 100%; object-fit: contain; } .pw { text-align: start; } .track { width: 100%; } .modes, .modes dl > div { grid-template-columns: 1fr; } .bar > p { margin: 0; width: 100%; } }
+  @media (max-width: 480px) { .items li { grid-template-columns: 6.5rem 1fr; } .seg label { padding-inline: .7rem; } }
+</style>

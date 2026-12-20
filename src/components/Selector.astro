@@ -1,0 +1,74 @@
+---
+import Photo from './Photo.astro';
+import { products, pos, range, curves, photos, type Family } from '../data/products';
+import { dict, link, productPath, count, fmt, iso } from '../lib';
+interface Props { lang: string }
+const { lang } = Astro.props;
+const t = dict(lang), s = t.sel;
+const start = 120;
+const fams: Family[] = ['gas1', 'oil1', 'gasM', 'oil2', 'gas34'];
+const rows = [...products].sort((a, b) => a.min - b.min || a.max - b.max);
+const hits = rows.filter((p) => start >= p.min && start <= p.max);
+const ticks = [11, 20, 35, 60, 100, 200, 350, 550];
+const payload = { rows: rows.map((p) => ({ min: p.min, max: p.max, fuel: p.fuel, c: curves[p.model], ref: p.ref, href: link(lang, productPath(p)), fam: fams.indexOf(p.family) })), txt: { count0: s.count0, count1: s.count1, count2: s.count2, countN: s.countN, quote: lang === 'ar' ? iso(s.quote) : s.quote }, quoteUrl: link(lang, 'devis') };
+const best = [...hits].sort((a, b) => Math.abs(Math.log((a.min * a.max) / start ** 2)) - Math.abs(Math.log((b.min * b.max) / start ** 2)))[0];
+---
+<div class="sel" data-selector={JSON.stringify(payload)}>
+  <form class="controls" onsubmit="return false">
+    <fieldset><legend class="legend">{s.presets}</legend><div class="seg presets">
+      <button type="button" data-kw="30" aria-pressed="false">{s.maison}</button><button type="button" data-kw="150" aria-pressed="false">{s.immeuble}</button><button type="button" data-kw="400" aria-pressed="false">{s.industrie}</button>
+    </div></fieldset>
+    <fieldset><legend class="legend">{s.fuel}</legend><div class="seg">
+      {[['', s.all], ['fioul', t.fuel.fioul], ['gaz', t.fuel.gaz]].map(([v, l], i) => <label><input type="radio" name="fuel" value={v} checked={i === 0} />{l}</label>)}
+    </div></fieldset>
+    <div class="field press"><label for="mbar">{s.pressure}</label><span class="unit" dir="ltr"><input id="mbar" type="number" inputmode="decimal" min="0" max="8" step="0.1" aria-describedby="mbar-h" /><span aria-hidden="true">mbar</span></span><span class="small" id="mbar-h">{s.pressureHelp}</span></div>
+  </form>
+  <div class="shots view" dir="ltr">
+    {fams.map((f) => <div class:list={['shot', `t-${f}`, { on: f === best.family }]} data-mouth={photos[f].mouth.join()}><Photo name={photos[f].main} alt="" sizes="(min-width: 1000px) 520px, 92vw" /></div>)}
+    <div class="read" dir={t.dir} data-read><div class="power"><label for="kw">{s.power}</label><span class="unit" dir="ltr"><input id="kw" type="number" inputmode="decimal" min="11" max="550" step="1" value={start} /><span aria-hidden="true">kW</span></span></div><p>{s.shown}<br /><a data-best href={link(lang, productPath(best))}><bdi>{best.ref}</bdi></a></p></div>
+  </div>
+  <div class="board">
+    <p class="result" aria-live="polite"><strong data-count>{count(s, hits.length)}</strong></p>
+    <div class="chart" dir="ltr" style={`--p:${pos(start)}%`}>
+      <div class="scale" aria-hidden="true"><span></span><div>{ticks.map((k) => <i style={`left:${pos(k)}%`}>{k}</i>)}</div></div>
+      <div class="slide"><span></span><input type="range" min="0" max="1000" step="1" value={Math.round(pos(start) * 10)} aria-label={s.power} aria-valuetext={`${start} kW`} data-range /></div>
+      <div class="needle" aria-hidden="true"><span></span><div><b><output data-out>{start}</output></b></div></div>
+      <ul aria-label={s.chart}>
+        {rows.map((p) => (
+          <li class:list={{ hit: hits.includes(p) }}>
+            <a href={link(lang, productPath(p))}><bdi>{p.ref}</bdi><span class="sr">, {t.fuel[p.fuel]}, {range(p)} kW</span></a>
+            <div aria-hidden="true">{p.low && <i class="low" style={`left:${pos(p.low)}%;width:${pos(p.min) - pos(p.low)}%`}></i>}<i class="bar" style={`left:${pos(p.min)}%;width:${pos(p.max) - pos(p.min)}%`}></i></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <ul class="keys small"><li><i class="bar"></i>{s.legendUse} (kW)</li><li><i class="low"></i>{s.legendLow}</li></ul>
+    <p class="none" data-none hidden>{s.none}</p>
+    <div class="end"><a class="btn" data-quote href={`${link(lang, 'devis')}?puissance=${start}`}>{fmt(s.quote, { kw: start })}</a><p class="small">{s.note}</p></div>
+  </div>
+</div>
+<script>import '../scripts/selector';</script>
+<style>
+  .sel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2rem clamp(1.5rem, 4vw, 4rem); align-items: stretch; margin-top: var(--s5); }
+  .controls { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 1.25rem 2.5rem; align-items: start; } fieldset { border: 0; padding: 0; margin: 0; min-width: 0; } legend { padding: 0; margin-bottom: .45rem; }
+  .presets { display: flex; flex-wrap: nowrap; } .presets button { justify-content: center; line-height: 1.2; } .press { max-width: 22rem; } .press .unit { width: 13rem; }
+  .view { min-height: 34rem; } .shot { display: grid; place-items: center; padding: 15rem 1.5rem 1.5rem; } .shot :global(img) { width: auto; max-height: 100%; max-width: 100%; min-height: 0; object-fit: contain; }
+  .read { position: absolute; inset: 0 0 auto; z-index: 99; padding: 1.5rem 1.75rem; display: flex; justify-content: space-between; align-items: start; gap: 1rem; color: var(--ink); transition: color .4s; pointer-events: none; } .read > * { pointer-events: auto; } .read.inv { color: #fff; } .read label { font-weight: 600; } .read > p { text-align: end; line-height: 1.5; flex: none; } .read a { color: inherit; font-size: var(--t-xl); font-weight: 680; }
+  .unit { position: relative; display: block; } .unit input { padding-inline-end: 4rem; } .unit span { position: absolute; right: .9rem; top: 50%; translate: 0 -50%; color: var(--ink-2); } .power { min-width: 0; } .power .unit { display: flex; align-items: baseline; } .power input { width: 3.05ch; padding: 0; border: 0; border-bottom: 2px solid currentColor; background: none; color: inherit; font-size: clamp(4rem, 8.5vw, 7.5rem); line-height: 1; font-weight: 740; font-stretch: 112%; letter-spacing: -.03em; appearance: textfield; -moz-appearance: textfield; border-radius: 0; } .power input::-webkit-inner-spin-button { display: none; } .power input:focus { outline: none; border-color: var(--red); } .power .unit span { position: static; translate: none; color: inherit; font-size: 1.6rem; font-weight: 600; margin-inline-start: .4rem; }
+  .result { font-size: var(--t-xl); margin-bottom: 1rem; line-height: 1.3; }
+  .chart { --ref: 8.2rem; position: relative; }
+  .scale, .slide, .needle, li { display: grid; grid-template-columns: var(--ref) 1fr; align-items: center; }
+  .scale div { position: relative; height: 1.4rem; font-size: .88rem; color: var(--ink-2); } .scale i { position: absolute; translate: -50% 0; font-style: normal; } .scale i:first-child { translate: 0 0; } .scale i:last-child { translate: -100% 0; }
+  .slide input { width: calc(100% + 1.5rem); margin: 0 -.75rem; height: 2rem; position: relative; z-index: 3; cursor: ew-resize; appearance: none; background: none; }
+  .slide input::-webkit-slider-runnable-track { height: 4px; background: var(--steel-400); border-radius: 2px; } .slide input::-moz-range-track { height: 4px; background: var(--steel-400); border-radius: 2px; }
+  .slide input::-webkit-slider-thumb { appearance: none; width: 1.5rem; height: 1.5rem; margin-top: -10px; border-radius: 50%; background: var(--red); border: 4px solid #fff; box-shadow: 0 1px 5px #131c3366; } .slide input::-moz-range-thumb { width: 1rem; height: 1rem; border-radius: 50%; background: var(--red); border: 4px solid #fff; box-shadow: 0 1px 5px #131c3366; }
+  .needle { position: absolute; inset: 2.5rem 0 0; pointer-events: none; align-items: stretch; z-index: 2; } .needle div { position: relative; } .needle b { position: absolute; left: var(--p); top: 0; bottom: 0; width: 2px; background: var(--red); } .needle output { position: absolute; bottom: -1.7rem; translate: -50% 0; font-size: .95rem; font-weight: 680; color: #fff; background: var(--red); padding: 0 .45rem; border-radius: 2px; line-height: 1.6; }
+  .chart ul { display: grid; } li { min-height: 1.85rem; } .chart li a { font-weight: 560; font-size: .98rem; color: var(--ink-2); text-decoration-color: transparent; line-height: 1.85rem; } li a:hover { text-decoration-color: currentColor; }
+  .chart li div { position: relative; height: 100%; border-bottom: 1px solid var(--steel-200); } .chart li i { position: absolute; top: 28%; bottom: 28%; transition: background-color .2s var(--ease); }
+  .bar { background: #b4bec9; } .low { background: #b4bec955; } .hit .bar { background: var(--blue); } .hit .low { background: var(--blue-line); } li.hit a { color: var(--blue) !important; font-weight: 700 !important; } li.out { opacity: .35; }
+  .keys { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: 2.3rem; } .keys li { display: flex; align-items: center; gap: .5rem; min-height: 0; } .keys i { width: 1.6rem; height: .7rem; } .keys .bar { background: var(--blue); } .keys .low { background: var(--blue-line); }
+  .none { margin-top: 1rem; font-weight: 560; } .end { display: grid; grid-template-columns: auto 1fr; gap: 1rem 1.5rem; align-items: center; margin-top: 1.5rem; }
+  @media (max-width: 600px) { .scale i:nth-child(2), .scale i:nth-child(4), .scale i:nth-child(7) { display: none; } }
+  @media (max-width: 999px) { .sel { grid-template-columns: minmax(0, 1fr); } .view { min-height: 27rem; } .shot { padding-top: 11rem; } }
+  @media (max-width: 900px) { .presets { width: 100%; } .presets button { flex: 1 1 auto; padding-inline: .6rem; } .end { grid-template-columns: 1fr; } .chart { --ref: 6.9rem; } .chart li a { font-size: .9rem; } }
+</style>

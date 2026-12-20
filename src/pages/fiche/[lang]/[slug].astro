@@ -1,0 +1,45 @@
+---
+import '../../../styles/global.css';
+import Photo from '../../../components/Photo.astro';
+import Curve from '../../../components/Curve.astro';
+import Drawing from '../../../components/Drawing.astro';
+import { n, photos, products, range } from '../../../data/products';
+import { dict, modeText, fmt, iso, langs, strip } from '../../../lib';
+import site from '../../../config/site.json';
+export const getStaticPaths = () => (process.env.FICHES ? langs.flatMap((lang) => products.map((p) => ({ params: { lang, slug: p.slug }, props: { p } }))) : []);
+const { lang } = Astro.params;
+const { p } = Astro.props;
+const t = dict(lang), q = t.product, i = (s: string) => (lang === 'ar' ? iso(s) : s);
+const size = p.max <= 60 ? 's' : p.max <= 120 ? 'm' : p.max <= 240 ? 'l' : 'xl';
+const facts = [[q.power, `${range(p)} kW`], p.flow && [q.flow, `${n(p.flow[0])}–${n(p.flow[1])} kg/h`], [q.fuel, t.fuel[p.fuel]], [q.mode, modeText(t, p.modes)], p.dims.M && [q.gas, p.dims.M], [q.weight, `${n(p.kg)} kg`], [q.use, q.uses[size]], p.family === 'oil2' && [q.norm, q.normOil]].filter(Boolean) as [string, string][];
+---
+<!doctype html>
+<html lang={lang} dir={t.dir}><head><meta charset="utf-8" /><title>{`FI HVAC ${p.ref} | ${t.sheet.title}`}</title><meta name="robots" content="noindex" /></head><body>
+  <div class="pg">
+    <header><img src="/logo.svg" width="259" height="84" alt="FI HVAC" /><p>{t.sheet.title}</p></header>
+    <div class="hero"><div><h1><bdi>{p.ref}</bdi></h1><p class="f">{t.family[p.family]}</p><dl>{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{i(v)}</dd></div>)}</dl></div><Photo name={photos[p.family].main} alt={strip(t.family[p.family])} eager sizes="420px" /></div>
+    {p.low && <p class="s">{fmt(q.lowNote, { low: n(p.low), min: n(p.min), max: n(p.max) })}</p>}
+    <div class="two"><section><h2>{q.curve}</h2><Curve p={p} lang={lang!} /></section><section><h2>{q.equip}</h2><ul class="eq">{t.equip[p.family].map((e) => <li>{e}</li>)}</ul></section></div>
+    <h2>{q.flange}</h2>
+    {p.flange ? <div class="fl"><Photo name={p.flange.img} alt="" eager sizes="400px" /><table><tbody>{p.flange.dims.map(([k, v]: [string, string]) => <tr><th><bdi>{k}</bdi></th><td class="v"><bdi>{v}</bdi></td></tr>)}</tbody></table></div> : <p><strong>{q.flangeNo}.</strong> {fmt(q.flangeNoText, { model: p.model })}</p>}
+    <p class="remind">{q.remind}</p>
+    <footer><span>{t.sheet.note}</span><span><bdi dir="ltr">1/2</bdi></span></footer>
+  </div>
+  <div class="pg">
+    <header><img src="/logo.svg" width="259" height="84" alt="" /><p><bdi>{p.ref}</bdi></p></header>
+    <h2>{q.dims} <small>({q.dimsUnit})</small></h2><Drawing p={p} lang={lang!} />
+    <table class="d"><tbody>{Object.entries(p.dims).map(([k, v]) => <tr><th><bdi>{k}</bdi></th><td>{q.dim[k]}</td><td class="v"><bdi>{v}</bdi></td></tr>)}</tbody></table>{p.dims.O && <p class="s">{q.head}</p>}
+    <div class="ct"><strong>{t.sheet.contact}</strong><bdi dir="ltr">{site.telephone.affiche}</bdi><bdi dir="ltr">{site.email}</bdi><bdi dir="ltr">{site.adresse.rue}, {site.adresse.codePostal} {site.adresse.ville}, {site.adresse.pays}</bdi></div>
+    <footer><span>{t.sheet.note}</span><span><bdi dir="ltr">2/2</bdi></span></footer>
+  </div>
+</body></html>
+<style is:global>
+  @page { size: A4; margin: 0; } html { -webkit-print-color-adjust: exact; print-color-adjust: exact; } body { font-size: 9.6pt; line-height: 1.5; width: 210mm; }
+  .pg { width: 210mm; height: 296.5mm; padding: 12mm 15mm 20mm; position: relative; overflow: hidden; break-after: page; } .pg:last-child { break-after: auto; }
+  header { display: flex; justify-content: space-between; align-items: end; border-bottom: 2px solid var(--blue); padding-bottom: 4mm; margin-bottom: 6mm; } header img { width: 40mm; } header p { font-weight: 640; font-size: 11pt; color: var(--blue); }
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; align-items: center; } .hero img { max-height: 72mm; width: auto; margin: auto; } h1 { font-size: 27pt; } h2 { font-size: 13.5pt; margin-block: 5mm 2.5mm; } h2 small { font-size: 9.5pt; font-weight: 450; color: var(--ink-2); } .f { font-size: 11pt; color: var(--ink-2); margin-block: 1mm 3mm; }
+  dl div { display: grid; grid-template-columns: 31mm 1fr; gap: 3mm; padding-block: 1.1mm; border-top: 1px solid var(--steel-200); } dt { color: var(--ink-2); } dd { font-weight: 600; } .s { font-size: 8.8pt; color: var(--ink-2); margin-top: 2mm; max-width: none; }
+  .two { display: grid; grid-template-columns: 1.45fr 1fr; gap: 8mm; } .two .small { font-size: 8.2pt; } .eq li { padding-block: 1.25mm; border-bottom: 1px solid var(--steel-200); } .remind { position: absolute; bottom: 16mm; inset-inline: 15mm; padding: 3.5mm 4mm; background: var(--steel-100); font-weight: 560; max-width: none; }
+  .views { max-width: 168mm; margin-inline: auto; } figcaption.small { font-size: 8.5pt; } td, th { padding: 1.1mm 2mm; } th { color: var(--red); width: 12mm; } .v { text-align: end; font-weight: 640; } .d { margin-top: 4mm; } .fl td, .fl th { padding-block: .6mm; } .fl { display: grid; grid-template-columns: 1fr 1.2fr; gap: 10mm; align-items: center; } .fl img { max-height: 46mm; width: auto; margin: auto; }
+  .ct { position: absolute; bottom: 17mm; inset-inline: 15mm; display: flex; flex-wrap: wrap; gap: 1mm 6mm; background: var(--blue); color: #fff; padding: 3.5mm 5mm; } footer { position: absolute; bottom: 8mm; inset-inline: 15mm; display: flex; justify-content: space-between; font-size: 8pt; color: var(--ink-2); }
+</style>

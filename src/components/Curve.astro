@@ -1,0 +1,49 @@
+---
+// Diagramme de puissance en SVG, toujours de gauche à droite
+import { charts, curves, modCurves, n, type Product, type Pt } from '../data/products';
+import { dict, fmt, strip } from '../lib';
+interface Props { p: Product; lang: string }
+const { p, lang } = Astro.props;
+const t = dict(lang).product;
+const { models, x: [x0, x1, dx], y: [y0, y1, dy] } = charts[p.chart];
+const W = 640, H = 380, L = 62, R = 16, T = 18, B = 58;
+const X = (v: number) => +(L + ((v - x0) / (x1 - x0)) * (W - L - R)).toFixed(1);
+const Y = (v: number) => +(H - B - ((v - y0) / (y1 - y0)) * (H - T - B)).toFixed(1);
+const ticks = (a: number, b: number, s: number) => Array.from({ length: Math.round((b - a) / s) + 1 }, (_, i) => +(a + i * s).toFixed(2));
+const line = (c: Pt[]) => c.map(([a, b], i) => `${i ? 'L' : 'M'}${X(a)} ${Y(b)}`).join('');
+const area = (c: Pt[]) => `M${X(c[0][0])} ${Y(y0)}L${line(c).slice(1)}L${X(c.at(-1)![0])} ${Y(y0)}Z`;
+const others = models.filter((m) => m !== p.model);
+const mod = modCurves[p.model];
+const me = curves[p.model];
+const modLabel = p.fuel === 'gaz' ? t.curveMod : t.curveMod2;
+---
+<figure class="curve">
+  <svg class="plan" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={strip(fmt(t.curveAlt, { ref: p.ref, min: n(p.min), max: n(p.max) }))}>
+    {ticks(x0, x1, dx).map((v) => <g><line class="grid" x1={X(v)} x2={X(v)} y1={T} y2={H - B} /><text x={X(v)} y={H - B + 20} text-anchor="middle" font-size="13">{v}</text></g>)}
+    {ticks(y0, y1, dy).map((v) => <g><line class="grid" x1={L} x2={W - R} y1={Y(v)} y2={Y(v)} /><text x={L - 10} y={Y(v) + 4} text-anchor="end" font-size="13">{n(v)}</text></g>)}
+    {others.map((m) => <path class="other" d={area(curves[m])} />)}
+    {mod && <path class="mod" d={`M${X(mod[0][0])} ${Y(y0)}L${line(mod).slice(1)}`} />}
+    <path class="zone" d={area(me)} />
+    <path class="trace" pathLength="1" d={area(me)} />
+    {others.map((m) => { const c = curves[m]; const e = c.at(-1)!; return <text class="o-t" x={X(e[0]) - 6} y={Math.min(Y(y0) - 9, Y(e[1]) + 26)} text-anchor="end" font-size="13">{m}</text>; })}
+    <text class="me" x={(X(me[0][0]) + X(me.at(-1)![0])) / 2} y={Y(y0) - 30} text-anchor="middle" font-size="19">{p.model}</text>
+    <text x={W - R} y={H - 10} text-anchor="end" font-size="14" font-weight="600" direction={lang === 'ar' ? 'rtl' : undefined} style={lang === 'ar' ? "font-family:'Cairo FI','Archivo FI';text-anchor:start" : undefined}>{t.axisX}</text>
+    <text transform={`translate(15 ${T}) rotate(-90)`} text-anchor="end" font-size="14" font-weight="600" direction={lang === 'ar' ? 'rtl' : undefined} style={lang === 'ar' ? "font-family:'Cairo FI','Archivo FI';text-anchor:start" : undefined}>{t.axisY}</text>
+  </svg>
+  <figcaption class="small">
+    <ul class="keys"><li><i class="k-me"></i><bdi>{p.model}</bdi></li>{mod && <li><i class="k-mod"></i>{modLabel}</li>}{others.length > 0 && <li><i class="k-o"></i>{t.others}</li>}</ul>
+    {t.curveNote}
+  </figcaption>
+</figure>
+<style>
+  .curve { margin: 0; }
+  .curve svg { width: 100%; }
+  .grid { stroke: var(--steel-200); stroke-width: 1; }
+  .other { fill: #8792a026; stroke: var(--steel-400); stroke-width: 1.5; }
+  .mod { fill: none; stroke: var(--blue); stroke-width: 2; stroke-dasharray: 7 5; }
+  .zone { fill: #253f8038; } .trace { fill: none; stroke: var(--blue); stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .me { font-weight: 700; fill: var(--blue-deep) !important; } .o-t { fill: var(--ink-2) !important; }
+  .keys { display: flex; flex-wrap: wrap; gap: .3rem 1.25rem; margin-block: .75rem .5rem; } .keys li { display: flex; align-items: center; gap: .5rem; } .keys i { width: 1.5rem; height: .8rem; }
+  .k-me { background: #253f8038; border: 2px solid var(--blue); } .k-o { background: #8792a026; border: 1.5px solid var(--steel-400); } .k-mod { height: 0 !important; border-top: 2px dashed var(--blue); }
+  @media (max-width: 600px) { .curve text { font-size: 19px; } .curve .me { font-size: 25px; } }
+</style>

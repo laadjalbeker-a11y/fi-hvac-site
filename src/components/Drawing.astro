@@ -1,0 +1,83 @@
+---
+// Schémas cotés, dessinés à l'échelle à partir des cotes du modèle (mm)
+import type { Product } from '../data/products';
+import { dict } from '../lib';
+interface Props { p: Product; lang: string }
+const { p, lang } = Astro.props;
+const t = dict(lang).product;
+const d = p.dims;
+const v = (k: string) => parseFloat(d[k]);
+const big = 'O' in d;
+const A = v('A'), D = v('D'), E = v('E'), F = v('F'), H = v('H'), I = v('I'), L = d.L ? v('L') : 0;
+const f = big ? 25 : 18, g = f * 2.6, sw = big ? 2 : 1.4;
+type Dim = { k: string; x1: number; y1: number; x2: number; y2: number; lab?: 'left' | 'right' };
+const ax = D - I; // axe de la tête depuis le haut du capot
+let dims: Dim[], W: number, TT = Math.max(0, H / 2 - ax);
+const neck = big ? L : L || 24;
+if (big) {
+  W = E + F;
+  dims = [
+    { k: 'E', x1: 0, x2: E, y1: -g * 1.25, y2: -g * 1.25 }, { k: 'L', x1: E - L, x2: E, y1: -g * 0.45, y2: -g * 0.45 }, { k: 'F', x1: E, x2: E + F, y1: -g * 0.45, y2: -g * 0.45 },
+    { k: 'H', x1: W + g * 0.5, x2: W + g * 0.5, y1: ax - H / 2, y2: ax + H / 2, lab: 'right' }, { k: 'I', x1: E + F * 0.42, x2: E + F * 0.42, y1: ax, y2: D, lab: 'right' },
+  ];
+  if (d.V) dims.push({ k: 'V', x1: E - v('N') - 54, x2: E - v('N') - 54, y1: ax, y2: ax + v('V'), lab: 'left' }, { k: 'N', x1: E - v('N'), x2: E, y1: ax + v('V') + 62, y2: ax + v('V') + 62 });
+} else {
+  W = F + neck + E;
+  dims = [
+    { k: 'F', x1: 0, x2: F, y1: -g * 0.6 - TT, y2: -g * 0.6 - TT }, { k: 'E', x1: F + neck, x2: W, y1: D + g * 0.6, y2: D + g * 0.6 },
+    { k: 'H', x1: -g * 0.45, x2: -g * 0.45, y1: ax - H / 2, y2: ax + H / 2, lab: 'left' }, { k: 'I', x1: F * 0.45, x2: F * 0.45, y1: ax, y2: D, lab: 'left' },
+  ];
+  if (L) dims.push({ k: 'L', x1: F, x2: F + L, y1: D + g * 0.6, y2: D + g * 0.6 });
+}
+const front: Dim[] = [{ k: 'A', x1: 0, x2: A, y1: -g * 0.6, y2: -g * 0.6 }, { k: 'D', x1: -g * 0.45, x2: -g * 0.45, y1: 0, y2: D, lab: 'left' }];
+const pad = { l: big ? f : g * 2, r: big ? g * 1.9 : f, t: (big ? g * 1.9 : g * 1.3) + TT, b: g * 1.4 };
+const bolt = big ? 10 : 6;
+const a = f * 0.42;
+const dimSvg = (m: Dim) => {
+  const hz = m.y1 === m.y2;
+  const arrows = hz
+    ? `M${m.x1 + a} ${m.y1 - a / 2}L${m.x1} ${m.y1}L${m.x1 + a} ${m.y1 + a / 2}M${m.x2 - a} ${m.y1 - a / 2}L${m.x2} ${m.y1}L${m.x2 - a} ${m.y1 + a / 2}`
+    : `M${m.x1 - a / 2} ${m.y1 + a}L${m.x1} ${m.y1}L${m.x1 + a / 2} ${m.y1 + a}M${m.x1 - a / 2} ${m.y2 - a}L${m.x1} ${m.y2}L${m.x1 + a / 2} ${m.y2 - a}`;
+  const ext = hz && m.y1 < 0 ? `M${m.x1} ${m.y1 - a / 2}V${-a * 0.6}M${m.x2} ${m.y1 - a / 2}V${-a * 0.6}` : hz && m.y1 > D ? `M${m.x1} ${D + a * 0.6}V${m.y1 + a / 2}M${m.x2} ${D + a * 0.6}V${m.y1 + a / 2}` : '';
+  const tx = hz ? (m.x1 + m.x2) / 2 : m.x1 + (m.lab === 'left' ? -f * 0.45 : f * 0.45);
+  const ty = hz ? (m.y1 < 0 ? m.y1 - f * 0.45 : m.y1 + f * 1.2) : (m.y1 + m.y2) / 2 + f * 0.35;
+  return `<g class="cote"><path class="dim" opacity=".45" d="${ext}"/><path class="dim" d="M${m.x1} ${m.y1}L${m.x2} ${m.y2}${arrows}"/><text class="dim-t" x="${tx}" y="${ty}" font-size="${f}" text-anchor="${hz ? 'middle' : m.lab === 'left' ? 'end' : 'start'}">${m.k} ${d[m.k]}</text></g>`;
+};
+---
+<div class="views">
+  <figure>
+    <svg class="plan" viewBox={`${-pad.l} ${-pad.t} ${W + pad.l + pad.r} ${D + pad.t + pad.b}`} role="img" aria-label={`${t.side} ${p.model}`} stroke-width={sw}>
+      {big ? (
+        <>
+          <rect class="shape" x="0" y="0" width={E - L} height={D} rx="18" /><path class="axis" d={`M${(E - L) * 0.66} 0V${D}`} />
+          <rect class="tint" x={E - L} y={ax - H * 0.62} width={L - 14} height={H * 1.24} rx="8" /><rect class="tint" x={E - 14} y={ax - H * 0.8} width="14" height={H * 1.6} />
+          <rect class="shape" x={E} y={ax - H / 2} width={F} height={H} />
+          {d.V && <><rect class="tint" x={E - v('N') - 22} y={ax + H * 0.6} width="44" height={v('V') - H * 0.6} /><circle class="shape" cx={E - v('N')} cy={ax + v('V')} r="36" /><circle class="shape" cx={E - v('N')} cy={ax + v('V')} r="24" /></>}
+        </>
+      ) : (
+        <>
+          <rect class="shape" x="0" y={ax - H / 2} width={F} height={H} /><rect class="tint" x={F} y={ax - H * 0.66} width="8" height={H * 1.32} />
+          <path class="tint" d={`M${F + 8} ${ax - H * 0.5}H${F + neck}V${D - 6}H${F + neck * 0.72}L${F + neck * 0.55} ${ax + H * 0.55}H${F + 8}Z`} />
+          <rect class="shape" x={F + neck} y="0" width={E} height={D} rx="10" />
+        </>
+      )}
+      <path class="axis" stroke-dasharray={`${f} ${f * 0.35} ${f * 0.2} ${f * 0.35}`} d={big ? `M${E - L} ${ax}H${W + f}` : `M${-f * 0.6} ${ax}H${F + neck}`} />
+      {dims.map((m) => <Fragment set:html={dimSvg(m)} />)}
+    </svg>
+    <figcaption class="small">{t.side}</figcaption>
+  </figure>
+  <figure class="front">
+    <svg class="plan" viewBox={`${-g * 2} ${-g * 1.3} ${A + g * 2 + f} ${D + g * 1.3 + g * 1.4}`} role="img" aria-label={`${t.front} ${p.model}`} stroke-width={sw}>
+      <rect class="shape" x="0" y="0" width={A} height={D} rx={big ? 18 : 10} />
+      {big
+        ? <><path class="axis" d={`M18 ${D * 0.14}H${A - 18}M18 ${D * 0.9}H${A - 18}`} /><rect class="tint" x="14" y={D * 0.38} width={A * 0.32} height={D * 0.25} /><rect class="tint" x={A * 0.68 - 14} y={D * 0.38} width={A * 0.32} height={D * 0.25} /><circle class="shape" cx={A / 2} cy={D * 0.13} r={bolt} /></>
+        : <><path class="axis" d={`M0 ${D * 0.93}H${A}`} /><circle class="tint" cx={A * 0.48} cy={D * 0.22} r={bolt} /><circle class="tint" cx={A * 0.68} cy={D * 0.5} r={bolt} /></>}
+      {front.map((m) => <Fragment set:html={dimSvg(m)} />)}
+    </svg>
+    <figcaption class="small">{t.front}</figcaption>
+  </figure>
+</div>
+<style>
+  .views { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.5rem 2rem; align-items: end; } figure { margin: 0; } svg { width: 100%; } figcaption { text-align: center; margin-top: .5rem; }
+  @media (max-width: 600px) { .views { grid-template-columns: 1fr; } .front { width: 72%; margin-inline: auto; } }
+</style>

@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import site from '../../config/site.json';
+import { dict, langPaths, link, type Lang } from '../../lib';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = dict(lang);
+const l = t.legal, s = site.legal;
+void link;
+const rows: [string, string | null][] = [[l.company, `${s.societe} (FI HVAC), ${s.forme}`], [l.capital, s.capital], [l.rcs, s.rcs], [l.tva, s.tva], [l.seat, s.siege], [t.contact.phone, site.telephone.affiche], [t.contact.email, site.email], [l.director, s.directeurPublication], [l.host, s.hebergeur]];
+---
+<Base lang={lang} title={l.title} desc={l.desc} path="mentions-legales" noindex cta={false}>
+  <PageHead lang={lang} h1={l.h1} />
+  <div class="wrap section body"><h2>{l.editor}</h2><dl>{rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v ? <bdi dir="ltr">{v}</bdi> : <mark>{l.todo}</mark>}</dd></div>)}</dl><h2>{l.data}</h2><p>{l.dataText}</p><h2>{l.ip}</h2><p>{l.ipText}</p></div>
+</Base>
+<style>.body { max-width: 60rem; } h2 { font-size: var(--t-xl); margin-block: 2.5rem .8rem; } h2:first-child { margin-top: 0; } dl > div { display: grid; grid-template-columns: 15rem 1fr; gap: .25rem 2rem; padding-block: .7rem; border-top: 1px solid var(--steel-200); } dt { color: var(--ink-2); } mark { background: #fdecee; color: #b01c30; padding: .1rem .4rem; } @media (max-width: 640px) { dl > div { grid-template-columns: 1fr; } }</style>

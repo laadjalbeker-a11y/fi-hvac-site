@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import site from '../../config/site.json';
+import { dict, langPaths, link, type Lang } from '../../lib';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = dict(lang);
+const p = t.privacy;
+void link;
+---
+<Base lang={lang} title={p.title} desc={p.desc} path="confidentialite" noindex cta={false}>
+  <PageHead lang={lang} h1={p.h1} />
+  <div class="wrap section body">{p.s.map(([h, x]) => <section><h2>{h}</h2><p>{x}</p></section>)}<p><a href={`mailto:${site.email}`}><bdi dir="ltr">{site.email}</bdi></a></p></div>
+</Base>
+<style>.body { max-width: 60rem; display: grid; gap: 1.9rem; } h2 { font-size: var(--t-xl); margin-bottom: .4rem; }</style>

@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from './Photo.astro';
+import Curve from './Curve.astro';
+import Drawing from './Drawing.astro';
+import { imageData, n, neighbours, photos, range, type Product } from '../data/products';
+import { dict, modeText, fmt, iso, link, pdfPath, pdfSize, productPath, routes, strip, type Lang } from '../lib';
+import site from '../config/site.json';
+interface Props { lang: Lang; p: Product }
+const { lang, p } = Astro.props;
+const t = dict(lang), q = t.product;
+const i = (s: string) => (lang === 'ar' ? iso(s) : s);
+const fam = t.family[p.family], views = photos[p.family].views;
+const vars = { ref: p.ref, family: lang === 'fr' ? fam.toLowerCase() : fam, range: range(p) };
+const size = p.max <= 60 ? 's' : p.max <= 120 ? 'm' : p.max <= 240 ? 'l' : 'xl';
+const facts: [string, string][] = [
+  [q.power, `${range(p)} kW`], ...(p.flow ? [[q.flow, `${n(p.flow[0])}–${n(p.flow[1])} kg/h`] as [string, string]] : []),
+  [q.mode, modeText(t, p.modes)], ...(p.dims.M ? [[q.gas, p.dims.M] as [string, string]] : []),
+  [q.weight, `${n(p.kg)} kg`], [q.use, q.uses[size]], ...(p.family === 'oil2' ? [[q.norm, q.normOil] as [string, string]] : []),
+];
+const kb = pdfSize(lang, p.slug), path = productPath(p), img = imageData[views[0].img];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Product', name: `FI HVAC ${p.ref}`, sku: p.ref, category: strip(fam), description: strip(fmt(q.desc, vars)), image: `${site.url}/img/${views[0].img}-${img.width}.webp`, brand: { '@type': 'Brand', name: 'FI HVAC' }, weight: { '@type': 'QuantitativeValue', value: p.kg, unitCode: 'KGM' }, additionalProperty: facts.map(([name, value]) => ({ '@type': 'PropertyValue', name: strip(name), value: strip(value) })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[t.nav.accueil, link(lang)], [t.nav[p.fuel], link(lang, routes[p.fuel])], [p.ref, link(lang, path)]].map(([name, u], k) => ({ '@type': 'ListItem', position: k + 1, name, item: site.url + u })) },
+];
+---
+<Base lang={lang} title={fmt(q.title, vars)} desc={fmt(q.desc, vars)} path={path} section={p.fuel} schema={schema}>
+  <div class={`top t-${p.family}`}>
+    <p class="big" aria-hidden="true" dir="ltr">{p.model}</p>
+    <div class="wrap tg">
+      <nav class="crumbs" aria-label={t.nav.fil}><ol><li><a href={link(lang)}>{t.nav.accueil}</a></li><li><a href={link(lang, routes[p.fuel])}>{t.nav[p.fuel]}</a></li></ol></nav>
+      <div class="info">
+        <h1><bdi>{p.ref}</bdi></h1><p class="lead">{fam}</p>
+        <div class="btns"><a class="btn" href={`${link(lang, 'devis')}?modele=${encodeURIComponent(p.ref)}`}>{q.quote}</a><a class="btn line" href={pdfPath(lang, p.slug)} download>{q.pdf}{kb > 0 && <span class="kb" dir="ltr">({kb} {lang === 'fr' ? 'Ko' : 'KB'})</span>}</a></div>
+      </div>
+      <div class="gal" data-gal={JSON.stringify(views.map((v) => v.at ?? null))} data-zoom={q.zoom} data-unzoom={q.unzoom}>
+        <div class="shots view" dir="ltr">{[...new Set(views.map((v) => v.img))].map((name, k) => <div class:list={['shot', { on: k === 0 }]} data-img={name} style={k === 0 ? `--vt:p-${p.slug}` : undefined}><div class="cam"><Photo name={name} alt={k === 0 ? `${strip(fam)} ${p.model}` : ''} eager={k === 0} sizes="(min-width: 1000px) 820px, 94vw" /></div></div>)}</div>
+        <div class="thumbs" role="group" hidden>{views.map((v, k) => <button type="button" data-img={v.img} aria-label={fmt(q.photoN, { n: k + 1 })} aria-pressed={k === 0 ? 'true' : 'false'}><Photo name={v.thumb ?? v.img} alt="" sizes="90px" /></button>)}</div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap facts"><dl>{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{i(v)}</dd></div>)}</dl>
+    <p class="small">{p.low && <>{fmt(q.lowNote, { low: n(p.low), min: n(p.min), max: n(p.max) })} </>}{q.photoNote}</p></div>
+
+  <section class="section steel" data-anim><div class="wrap two">
+    <div><h2>{q.curve}</h2><p class="after">{q.curveText}</p><p class="note">{q.remind}</p></div>
+    <div class="sheet"><Curve p={p} lang={lang} /></div>
+  </div></section>
+
+  <section class="section" data-anim><div class="wrap">
+    <div class="h"><h2>{q.dims}</h2><span class="small">{q.dimsUnit}</span></div>
+    <div class="dims">
+      <Drawing p={p} lang={lang} />
+      <div><table><thead class="sr"><tr><th>{q.letter}</th><th></th><th>{q.value}</th></tr></thead><tbody>{Object.entries(p.dims).map(([k, v]) => <tr><th scope="row"><bdi>{k}</bdi></th><td>{q.dim[k]}</td><td class="v"><bdi>{v}</bdi></td></tr>)}</tbody></table>{p.dims.O && <p class="small after">{q.head}</p>}</div>
+    </div>
+  </div></section>
+
+  <section class="wrap pair">
+    <div><h2>{q.flange}</h2>
+      {p.flange ? <div class="fl"><Photo name={p.flange.img} alt={strip(fmt(q.flangeAlt, { model: p.model }))} sizes="300px" /><table><tbody>{p.flange.dims.map(([k, v]) => <tr><th scope="row"><bdi>{k}</bdi></th><td class="v"><bdi>{v}</bdi></td></tr>)}</tbody></table></div>
+        : <div class="ask"><h3>{q.flangeNo}</h3><p>{fmt(q.flangeNoText, { model: p.model })}</p><a href={link(lang, 'contact')}>{t.nav.contact}</a></div>}
+    </div>
+    <div><h2>{q.equip}</h2><ul class="eq">{t.equip[p.family].map((e) => <li>{e}</li>)}</ul></div>
+  </section>
+
+  <section class="section"><div class="wrap"><h2 class="near-h">{q.near}</h2>
+    <ul class="near">{neighbours(p).map((m) => <li><div><Photo name={photos[m.family].main} alt="" sizes="260px" /></div><a href={link(lang, productPath(m))}><bdi>{m.ref}</bdi></a><bdi>{range(m)} kW</bdi><span class="small">{t.family[m.family]}</span></li>)}</ul>
+  </div></section>
+</Base>
+<script>import '../scripts/product';</script>
+<style>
+  .top { position: relative; overflow: hidden; } .top > .big { position: absolute; margin: 0; max-width: none; font-size: clamp(7rem, 29vw, 36rem); inset-block-end: -.06em; inset-inline-end: -.03em; } .tg { position: relative; display: grid; grid-template-columns: minmax(0, 34%) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 2rem; min-height: min(calc(100svh - var(--header)), 50rem); padding-block: 1.5rem 1.75rem; } .crumbs { grid-column: 1 / -1; margin: 0; } .crumbs a, .crumbs { color: var(--fg2); }
+  .info { align-self: center; position: relative; z-index: 3; } .info h1 { font-size: clamp(2.3rem, 4vw, 4rem); line-height: 1; white-space: nowrap; } .info .lead { margin-block: .9rem 1.75rem; color: var(--fg2); } .kb { font-weight: 450; margin-inline: .4rem; }
+  .gal { display: grid; grid-template-rows: 1fr auto; min-width: 0; } .view { min-height: 22rem; overflow: visible; } .shot { background: transparent; } .view:global(.many) { overflow: hidden; } .view:global(.many) .shot { background: var(--bg); } .cam { position: absolute; inset: 0; display: grid; place-items: center; transform-origin: 0 0; transition: transform .8s cubic-bezier(.5, 0, .15, 1); } .cam :global(img) { max-height: 100%; max-width: 100%; width: auto; min-height: 0; object-fit: contain; view-transition-name: var(--vt, none); } .view:global(.can) { cursor: zoom-in; } .view:global(.zoomed) { cursor: zoom-out; overflow: hidden; }
+  .view :global(.zbtn) { position: absolute; inset-block-end: .5rem; inset-inline-end: 0; z-index: 99; min-height: 2.75rem; padding: .3rem 1rem; border: 0; border-radius: var(--radius); background: #fff; color: var(--ink); font-size: .95rem; font-weight: 600; } .view :global(.zbtn:hover) { color: var(--blue); }
+  .thumbs { display: flex; justify-content: flex-end; gap: .5rem; margin-top: 1rem; position: relative; z-index: 3; } .thumbs button { width: 5.8rem; height: 4.5rem; padding: .3rem; background: #fff; border: 2px solid transparent; border-radius: var(--radius); display: grid; place-items: center; } .thumbs button:hover { border-color: var(--blue-line); } .thumbs [aria-pressed='true'] { border-color: var(--red); } .thumbs :global(picture) { display: contents; } .thumbs :global(img) { max-height: 3.6rem; width: auto; }
+  .facts { padding-block: var(--s5); } .facts dl { display: flex; flex-wrap: wrap; gap: 1.5rem clamp(1.5rem, 4vw, 4rem); } .facts dd { font-size: var(--t-xl); font-weight: 660; line-height: 1.3; max-width: 20rem; } .facts > p { margin-top: 1.5rem; max-width: 80ch; } dt { color: var(--ink-2); }
+  .two { display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem clamp(2rem, 5vw, 5rem); align-items: center; } .after { margin-top: 1rem; } .two .note { margin-top: 1.5rem; border-color: var(--steel-400); } .sheet { background: #fff; padding: clamp(1rem, 2.5vw, 2rem); border-radius: var(--radius); }
+  .h { display: flex; gap: 1rem; align-items: baseline; margin-bottom: 2rem; } .dims { display: grid; grid-template-columns: 1.7fr 1fr; gap: 2rem clamp(2rem, 4vw, 4rem); align-items: center; } .v { text-align: end; font-weight: 640; white-space: nowrap; } th { width: 3rem; color: var(--red); font-weight: 680; }
+  .two h2, .h h2, .near-h { font-size: clamp(2.1rem, 4.6vw, 4rem); } .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5) clamp(2rem, 5vw, 5rem); padding-block: var(--s6); border-top: 1px solid var(--steel-200); } .pair h2 { font-size: clamp(1.5rem, 2.4vw, 2.1rem); margin-bottom: 1.5rem; }
+  .fl { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: center; } .fl td, .fl th { padding-block: .4rem; } .ask { background: var(--steel-100); padding: 1.5rem; } .ask p { margin-block: .5rem 1rem; }
+  .eq li { padding-block: .6rem; border-bottom: 1px solid var(--steel-200); } .eq li:first-child { border-top: 1px solid var(--steel-200); }
+  .near { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2rem; } .near li { position: relative; display: grid; gap: .15rem; align-content: start; } .near li > div { height: 11rem; display: grid; place-items: center; margin-bottom: .75rem; } .near :global(img) { max-height: 11rem; width: auto; } .near a { font-size: var(--t-xl); font-weight: 660; } .near a::after { content: ''; position: absolute; inset: 0; } .near li > bdi { justify-self: start; font-weight: 560; }
+  @media (max-width: 999px) { .two, .dims, .pair { grid-template-columns: minmax(0, 1fr); } .tg { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; row-gap: 1.25rem; min-height: 0; } .view { min-height: 62vw; } .thumbs { justify-content: flex-start; } .top > .big { inset-block: 4rem auto; } }
+  @media (max-width: 600px) { .near { grid-template-columns: 1fr; gap: 1.25rem; } .near li { grid-template-columns: 7rem 1fr; column-gap: 1rem; } .near li > div { grid-row: 1 / 4; height: 6rem; margin: 0; } .near :global(img) { max-height: 6rem; } .info .btn { flex: 1 1 100%; } .fl { grid-template-columns: 1fr; } .thumbs { flex-wrap: wrap; } }
+</style>

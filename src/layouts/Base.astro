@@ -1,0 +1,73 @@
+---
+import '../styles/global.css';
+import archivo from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import cairo from '@fontsource-variable/cairo/files/cairo-arabic-wght-normal.woff2?url';
+import site from '../config/site.json';
+import { dict, link, routes, type Lang } from '../lib';
+interface Props { lang: Lang; title: string; desc: string; path?: string; noindex?: boolean; cta?: boolean; schema?: object[]; image?: string; section?: string }
+const { lang, title, desc, path = '', noindex = false, cta = true, schema = [], image = '/partage.jpg', section = '' } = Astro.props;
+const t = dict(lang);
+const other: Lang = lang === 'fr' ? 'ar' : 'fr';
+const abs = (l: string) => site.url + link(l, path);
+const nav = (Object.keys(routes) as (keyof typeof routes)[]).map((k) => ({ href: link(lang, routes[k]), label: t.nav[k], on: section === k }));
+const org = {
+  '@context': 'https://schema.org', '@type': 'Organization', name: site.nom, legalName: site.legal.societe, url: site.url, logo: `${site.url}/logo.svg`, email: site.email, telephone: site.telephone.lien, vatID: site.legal.tva, areaServed: { '@type': 'Country', name: 'Algérie' },
+  address: { '@type': 'PostalAddress', streetAddress: site.adresse.rue, postalCode: site.adresse.codePostal, addressLocality: site.adresse.ville, addressCountry: 'FR' },
+};
+---
+<!doctype html>
+<html lang={lang} dir={t.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={desc} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={abs(lang)} />}
+    {!noindex && <><link rel="alternate" hreflang="fr-DZ" href={abs('fr')} /><link rel="alternate" hreflang="ar-DZ" href={abs('ar')} /><link rel="alternate" hreflang="x-default" href={abs('fr')} /></>}
+    <meta property="og:title" content={title} /><meta property="og:description" content={desc} /><meta property="og:type" content="website" /><meta property="og:url" content={abs(lang)} /><meta property="og:image" content={site.url + image} /><meta property="og:locale" content={lang === 'fr' ? 'fr_DZ' : 'ar_DZ'} />
+    <meta name="theme-color" content="#253f80" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
+    {lang === 'ar' && <link rel="preload" href={cairo} as="font" type="font/woff2" crossorigin />}
+    {[org, ...schema].map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#contenu">{t.nav.passer}</a>
+    <header class="head">
+      <div class="wrap">
+        <a class="logo" href={link(lang)} aria-label={`FI HVAC, ${t.nav.accueil}`}><img src="/logo-court.svg" width="259" height="68" alt="" /></a>
+        <nav class="nav" aria-label={t.nav.principal}><ul>{nav.map((i) => <li><a href={i.href} aria-current={i.on ? 'page' : undefined}>{i.label}</a></li>)}</ul></nav>
+        <a class="langs" href={link(other, path)} lang={other} hreflang={other} dir={other === 'ar' ? 'rtl' : 'ltr'}>{other === 'ar' ? 'العربية' : 'Français'}</a>
+        <a class="btn" href={link(lang, 'devis')}>{t.nav.devisCourt}</a>
+        <details class="menu">
+          <summary><span class="o">{t.nav.menu}</span><span class="c">{t.nav.fermer}</span></summary>
+          <nav aria-label={t.nav.principal}><ul>{nav.map((i) => <li><a href={i.href} aria-current={i.on ? 'page' : undefined}>{i.label}</a></li>)}</ul><a class="btn" href={link(lang, 'devis')}>{t.nav.devis}</a></nav>
+        </details>
+      </div>
+    </header>
+    <main id="contenu"><slot /></main>
+    {cta && (
+      <section class="cta on-blue"><div class="wrap">
+        <div><h2>{t.cta.t}</h2><p>{t.cta.d}</p></div>
+        <div class="btns"><a class="btn light" href={link(lang, 'devis')}>{t.nav.devis}</a><a class="btn light line" href={`tel:${site.telephone.lien}`}><span>{t.cta.tel}&nbsp;<bdi dir="ltr">{site.telephone.affiche}</bdi></span></a></div>
+      </div></section>
+    )}
+    <footer class="foot on-blue"><div class="wrap">
+      <div><img src="/logo-blanc.svg" width="259" height="68" alt="FI HVAC" loading="lazy" /><p>{t.foot.about}</p></div>
+      <nav aria-label={t.foot.pages}><h2>{t.foot.pages}</h2><ul>{nav.map((i) => <li><a href={i.href}>{i.label}</a></li>)}</ul></nav>
+      <div><h2>{t.foot.contact}</h2><address><ul>
+        <li><bdi dir="ltr">{site.adresse.rue}<br />{site.adresse.codePostal} {site.adresse.ville}, {site.adresse.pays}</bdi></li>
+        <li><a href={`tel:${site.telephone.lien}`}><bdi dir="ltr">{site.telephone.affiche}</bdi></a></li>
+        <li><a href={`mailto:${site.email}`}><bdi dir="ltr">{site.email}</bdi></a></li>
+        {site.whatsapp && <li><a href={`https://wa.me/${String(site.whatsapp).replace(/\D/g, '')}`}>WhatsApp</a></li>}
+      </ul></address></div>
+      <div class="base"><span><bdi>© {new Date().getFullYear()} FI HVAC</bdi></span><a href={link(lang, 'mentions-legales')}>{t.foot.legal}</a><a href={link(lang, 'confidentialite')}>{t.foot.privacy}</a></div>
+    </div></footer>
+    <script>
+      const menu = document.querySelector<HTMLDetailsElement>('.menu');
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu?.open) { menu.open = false; menu.querySelector('summary')?.focus(); } });
+      document.addEventListener('click', (e) => { if (menu?.open && !menu.contains(e.target as Node)) menu.open = false; });
+    </script>
+  </body>
+</html>

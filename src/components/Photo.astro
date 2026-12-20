@@ -1,0 +1,11 @@
+---
+import { imageData } from '../data/products';
+interface Props { name: string; alt: string; sizes?: string; eager?: boolean; class?: string }
+const { name, alt, sizes = '100vw', eager = false, class: cls } = Astro.props;
+const { width, height, widths } = imageData[name];
+const set = (ext: string) => widths.map((w) => `/img/${name}-${w}.${ext} ${w}w`).join(', ');
+---
+<picture class={cls}>
+  <source type="image/avif" srcset={set('avif')} sizes={sizes} />
+  <img src={`/img/${name}-${widths.at(-1)}.webp`} srcset={set('webp')} sizes={sizes} width={width} height={height} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
+</picture>

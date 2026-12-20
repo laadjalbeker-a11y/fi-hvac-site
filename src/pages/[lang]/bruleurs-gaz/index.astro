@@ -1,0 +1,6 @@
+---
+import List from '../../../components/List.astro';
+import { langPaths, type Lang } from '../../../lib';
+export const getStaticPaths = langPaths;
+---
+<List lang={Astro.params.lang as Lang} fuel="gaz" />
