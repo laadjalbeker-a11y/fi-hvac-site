@@ -39,6 +39,10 @@ npm run check:site
 
 `npm run relecture` refait `relecture-arabe.md`, les textes français et arabes côte à côte.
 
+## Version d'essai à partager
+
+https://laadjalbeker-a11y.github.io/fi-hvac-site/ (GitHub Pages, branche `gh-pages`). Elle se prépare avec `npm run build` puis `node scripts/apercu.mjs`. Les formulaires n'y envoient pas d'e-mail.
+
 ## Mettre en ligne (hébergement cPanel avec PHP)
 
 1. Compléter `directeurPublication` et `hebergeur` dans `src/config/site.json`, puis refaire `npm run build`.
