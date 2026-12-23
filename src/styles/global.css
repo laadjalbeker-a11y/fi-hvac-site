@@ -156,4 +156,4 @@ table { border-collapse: collapse; width: 100%; } th { text-align: start; font-w
 @media (min-width: 900px) { .play .pic { inset: 4% 4% 19% 39%; } .play .pic img { max-height: 66svh; } [dir='rtl'] .play .pic { inset: 4% 39% 19% 4%; } .play .num { inset: auto auto 14.2rem clamp(1.5rem, 4.5vw, 5rem); font-size: clamp(3rem, 5vw, 5.2rem); } [dir='rtl'] .play .num { inset: auto clamp(1.5rem, 4.5vw, 5rem) 14.2rem auto; } .who { inset: auto clamp(1.5rem, 4.5vw, 5rem) 8.4rem; justify-content: flex-start; gap: 2.5rem; } .who strong { font-size: 3.1rem; } }
 
 /* Ce qui est loin sous l'écran n'est calculé qu'à l'approche */
-.oth, .cta, .foot { content-visibility: auto; contain-intrinsic-size: auto 24rem; }
+.oth { content-visibility: auto; contain-intrinsic-size: auto 24rem; }
