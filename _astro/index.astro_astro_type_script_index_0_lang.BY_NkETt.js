@@ -1,0 +1,1 @@
+import{n as e}from"./motion.CeWNwuJN.js";document.querySelectorAll(`[data-carry]`).forEach(t=>t.addEventListener(`click`,()=>e(t.closest(`li`).querySelector(`img`),t.dataset.carry)));
