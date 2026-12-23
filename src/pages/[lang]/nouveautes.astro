@@ -1,24 +1,15 @@
 ---
-// Page noire : la chaleur de trois brûleurs révèle un seul mot
+// Page noire : une flamme se lève sur l'horizon et éclaire un seul mot
 import Base from '../../layouts/Base.astro';
-import { imageData } from '../../data/products';
+import '../../styles/nuit.css';
 import { dict, langPaths, type Lang } from '../../lib';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang, t = dict(lang).night;
-const src = (n: string) => ({ s: `/img/${n}-640.webp`, l: `/img/${n}-960.webp`, a: imageData[n].width / imageData[n].height });
-const conf = { img: [src('mg34-1'), src('ml-1'), src('mgz-2')], pause: t.pause, play: t.play };
 ---
 <Base lang={lang} title={t.title} desc={t.desc} path="nouveautes" section="produits" cta={false} night>
-  <section class="nuit" data-nuit={JSON.stringify(conf)}>
-    <h1 class={`w-${lang}`}>{t.words.map((w, i) => <>{i > 0 && ' '}<span>{w}</span></>)}</h1>
+  <section class="nuit" data-pause={t.pause} data-play={t.play}>
+    <noscript><i class="ciel"></i></noscript>
+    <h1 class={`w-${lang}`}>{t.word}</h1>
   </section>
 </Base>
 <script>import '../../scripts/nuit';</script>
-<style>
-  .nuit { position: relative; height: calc(100svh - var(--header)); min-height: 30rem; overflow: hidden; background: #050506; touch-action: pan-y; }
-  h1 { position: absolute; inset: 8% 4% auto; margin: 0; text-align: center; color: #8f939a; font-weight: 700; font-stretch: 125%; letter-spacing: -.03em; line-height: 1; font-size: min(17vw, 38svh); white-space: nowrap; user-select: none; } h1.w-en { font-size: min(11.4vw, 34svh); inset-block-start: 13%; } h1.w-ar { font-size: min(21vw, 42svh); line-height: 1.35; letter-spacing: 0; inset-block-start: 0; }
-  .nuit :global(canvas) { position: absolute; inset: 0; width: 100%; height: 100%; display: block; } .nuit:global(.on) h1 { color: transparent; }
-  .nuit :global(.pz) { position: absolute; z-index: 2; inset-block-end: 1rem; inset-inline-end: 1.25rem; width: 2.9rem; height: 2.9rem; border: 0; border-radius: 50%; background: none; color: #8f939a; display: grid; place-items: center; transition: color .2s, background .2s; } .nuit :global(.pz:hover) { color: #fff; background: #ffffff14; } .nuit :global(.pz:focus-visible) { outline-color: #fff; }
-  .nuit :global(.pz::before) { content: ''; width: .8rem; height: 1rem; border-inline: .26rem solid currentColor; } .nuit :global(.pz[aria-pressed='true']::before) { border: 0; width: 1rem; background: currentColor; clip-path: polygon(8% 0, 100% 50%, 8% 100%); }
-  @media (max-aspect-ratio: 1/1) { h1 { font-size: 21vw; inset-block-start: 19%; } h1.w-en { font-size: 20vw; inset-block-start: 15%; line-height: .98; } h1.w-en span { display: block; } h1.w-ar { font-size: 31vw; inset-block-start: 13%; } }
-</style>

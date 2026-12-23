@@ -48,6 +48,7 @@ npm run check:site
 | Ville de la page Société | `src/components/Reach.astro`, `src/scripts/reach.ts` |
 | Page Produits | `src/pages/[lang]/produits/index.astro`, `src/components/BurnerCard.astro` |
 | Fiche d'un brûleur, avec ses capacités | `src/components/Sheet.astro`, `src/scripts/sheet.ts` |
+| Page noire Nouveautés | `src/pages/[lang]/nouveautes.astro`, `src/scripts/nuit.ts`, `src/scripts/flamme.ts` (dessin), `src/styles/nuit.css` |
 | Textes des trois langues | `src/i18n/fr.ts`, `en.ts`, `ar.ts` |
 | Fiches PDF | `src/pages/fiche/[lang]/[slug].astro`, puis `npm run pdf` |
 | Anciennes adresses | `src/components/Moved.astro`, `public/.htaccess` |

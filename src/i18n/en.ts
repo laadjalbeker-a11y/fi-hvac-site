@@ -115,14 +115,14 @@ const en: Dict = {
   },
   shop: {
     title: 'Products: burners, pumps, solenoid valves | FI HVAC', desc: 'FI HVAC products: gas and oil burners from 11 to 550 kW, pumps and solenoid valves. Quote on request.',
-    h1: 'Products', nav: 'Product families', burners: 'Burners', fioul: 'Oil', gaz: 'Gas', pumps: 'Pumps', valves: 'Solenoid valves', news: 'New products', soon: 'Coming soon',
+    h1: 'Products', nav: 'Product families', burners: 'Burners', fioul: 'Oil', gaz: 'Gas', pumps: 'Pumps', valves: 'Solenoid valves', news: 'New products',
     mode: { oil1: 'One-stage', oil2: 'Two-stage', gas1: 'One-stage', gasM: 'Two-stage or modulating', gas34: 'Two-stage or modulating' },
     full: { oil1: 'ML oil burner', oil2: 'ML 34-44 oil burner', gas1: 'MG gas burner', gasM: 'MG Z-ZM gas burner', gas34: 'MG 34-44 gas burner' },
     pump: 'Pump for oil burner', valve: ['Oil solenoid valve', 'Gas solenoid valve'], ask: 'Request a quote',
     size: 'Capacity', sizes: 'Capacities', quote: 'Quote for the {ref}', pdf: 'PDF sheet', others: 'The other burners', views: 'Photos of the burner',
     metaTitle: '{name}, {range} kW | FI HVAC', metaDesc: '{name}, {mode}, {range} kW. Capacities: {refs}. Output, dimensions, flange and equipment. FI HVAC quote.',
   },
-  night: { title: 'New products, coming soon | FI HVAC', desc: 'A new FI HVAC product is coming soon.', words: ['Coming', 'soon'], pause: 'Pause the animation', play: 'Resume the animation' },
+  night: { title: 'New products, coming soon | FI HVAC', desc: 'A new FI HVAC product is coming soon.', word: 'Coming soon', pause: 'Pause the animation', play: 'Resume the animation' },
   equip: {
     oil1: ['Single-phase motor, 230 V, 50 Hz', 'Aluminium body, ABS cover', 'Stainless steel head cone', 'Pump with filter, pressure regulator and solenoid valve', 'Photocell for flame monitoring', 'Siemens control box, Danfoss nozzle', 'Two oil hoses, flange and gasket supplied', 'IP 40 electrical protection'],
     oil2: ['Single-phase 220-230 V or three-phase 380-400 V', 'Combustion head adjustable to the output', 'Air damper driven by a hydraulic cylinder', 'Gear pump with filter and regulator', 'Photocell for flame monitoring', 'Control box with fault diagnosis', 'Slide bars for maintenance', 'IP 44 electrical protection'],

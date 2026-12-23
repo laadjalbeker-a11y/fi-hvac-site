@@ -29,6 +29,7 @@ const org = {
     <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
     {lang === 'ar' && <link rel="preload" href={cairo} as="font" type="font/woff2" crossorigin />}
     {[org, ...schema].map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+    <script is:inline>addEventListener('pagereveal', (e) => { if (/\/nouveautes\//.test(window.navigation?.activation?.from?.url || document.referrer)) e.viewTransition?.types?.add('jour'); });</script>
     <slot name="head" />
   </head>
   <body>

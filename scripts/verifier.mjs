@@ -24,7 +24,7 @@ for (const [k, v] of Object.entries(titles)) if (v.filter((f) => !/bruleurs-(gaz
 // 2. Rendu
 const srv = await serve('dist');
 const b = await chromium.launch({ channel: 'chrome' }).catch(() => chromium.launch({ channel: 'msedge' }));
-const pages = ['', 'societe/', 'produits/', 'produits/bruleur-gaz-mg/', 'produits/bruleur-gaz-mg-z-zm/', 'produits/bruleur-gaz-mg-34-44/', 'produits/bruleur-mazout-ml/', 'produits/bruleur-mazout-ml-34-44/', 'documentation/', 'contact/', 'devis/', 'mentions-legales/', 'confidentialite/'];
+const pages = ['', 'societe/', 'produits/', 'produits/bruleur-gaz-mg/', 'produits/bruleur-gaz-mg-z-zm/', 'produits/bruleur-gaz-mg-34-44/', 'produits/bruleur-mazout-ml/', 'produits/bruleur-mazout-ml-34-44/', 'nouveautes/', 'documentation/', 'contact/', 'devis/', 'mentions-legales/', 'confidentialite/'];
 if (shots) mkdirSync(shots, { recursive: true });
 const largeurs = [[390, 780], [768, 1024], [1440, 850]];
 await Promise.all(largeurs.flatMap(([w, h]) => ['fr', 'en', 'ar'].map(async (lang) => {

@@ -1,0 +1,15 @@
+/* Page « Nouveautés » : une flamme bleue se lève sur un horizon bleu, blanc, rouge */
+@font-face { font-family: 'Aube'; font-display: swap; src: url('../fonts/aube-latin.woff2') format('woff2'); unicode-range: U+0000-024F; }
+@font-face { font-family: 'Aube'; font-display: swap; src: url('../fonts/aube-arabe.woff2') format('woff2'); unicode-range: U+0600-06FF; }
+.night .head { background: none; }
+.nuit { position: relative; height: 100svh; min-height: 23rem; margin-block-start: calc(-1 * var(--header)); overflow: hidden; background: #050506; touch-action: pan-y; }
+.nuit canvas, .nuit .ciel { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.nuit .ciel, .nuit.fixe { background: #050506 url('/img/aube-large.webp') center / cover no-repeat; }
+.nuit h1 { position: absolute; z-index: 1; inset-inline: 0; top: 71%; transform: translateY(-50%); text-align: center; white-space: nowrap; font: 400 min(10.4vw, 21svh) / 1.15 'Aube', 'Bodoni 72', Didot, Georgia, serif; font-stretch: normal; letter-spacing: -.02em; color: #a7a9af; animation: lever 2.8s .2s cubic-bezier(.3, 0, .3, 1) backwards; }
+.nuit h1.w-en { font-size: min(8.6vw, 19svh); } .nuit h1.w-ar { font-size: min(13.5vw, 25svh); line-height: 1.5; letter-spacing: 0; top: 73.5%; }
+@keyframes lever { from { color: #2b2c31; } }
+.nuit .pz { position: absolute; z-index: 2; inset-block-end: 1rem; inset-inline-end: 1.25rem; width: 2.9rem; height: 2.9rem; border: 0; border-radius: 50%; background: none; color: #8f939a; display: grid; place-items: center; transition: color .2s, background .2s; } .nuit .pz:hover { color: #fff; background: #ffffff14; } .nuit .pz:focus-visible { outline-color: #fff; }
+.nuit .pz::before { content: ''; width: .8rem; height: 1rem; border-inline: .26rem solid currentColor; } .nuit .pz[aria-pressed='true']::before { border: 0; width: 1rem; background: currentColor; clip-path: polygon(8% 0, 100% 50%, 8% 100%); }
+@media (max-aspect-ratio: 1/1) { .nuit .ciel, .nuit.fixe { background-image: url('/img/aube-haute.webp'); } .nuit h1 { top: 60%; font-size: min(21vw, 15svh); } .nuit h1.w-en { font-size: min(14.6vw, 13svh); } .nuit h1.w-ar { font-size: min(30vw, 17svh); top: 60.5%; } }
+@media (prefers-reduced-motion: reduce) { .nuit { background: #050506 url('/img/aube-large.webp') center / cover no-repeat; } .nuit h1 { animation: none; } }
+@media (prefers-reduced-motion: reduce) and (max-aspect-ratio: 1/1) { .nuit { background-image: url('/img/aube-haute.webp'); } }
