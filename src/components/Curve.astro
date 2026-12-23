@@ -41,9 +41,9 @@ const modLabel = p.fuel === 'gaz' ? t.curveMod : t.curveMod2;
   .grid { stroke: var(--steel-200); stroke-width: 1; }
   .other { fill: #8792a026; stroke: var(--steel-400); stroke-width: 1.5; }
   .mod { fill: none; stroke: var(--blue); stroke-width: 2; stroke-dasharray: 7 5; }
-  .zone { fill: #253f8038; } .trace { fill: none; stroke: var(--blue); stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .zone { fill: color-mix(in srgb, var(--blue) 22%, transparent); } .trace { fill: none; stroke: var(--blue); stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
   .me { font-weight: 700; fill: var(--blue-deep) !important; } .o-t { fill: var(--ink-2) !important; }
   .keys { display: flex; flex-wrap: wrap; gap: .3rem 1.25rem; margin-block: .75rem .5rem; } .keys li { display: flex; align-items: center; gap: .5rem; } .keys i { width: 1.5rem; height: .8rem; }
-  .k-me { background: #253f8038; border: 2px solid var(--blue); } .k-o { background: #8792a026; border: 1.5px solid var(--steel-400); } .k-mod { height: 0 !important; border-top: 2px dashed var(--blue); }
+  .k-me { background: color-mix(in srgb, var(--blue) 22%, transparent); border: 2px solid var(--blue); } .k-o { background: #8792a026; border: 1.5px solid var(--steel-400); } .k-mod { height: 0 !important; border-top: 2px dashed var(--blue); }
   @media (max-width: 600px) { .curve text { font-size: 19px; } .curve .me { font-size: 25px; } }
 </style>

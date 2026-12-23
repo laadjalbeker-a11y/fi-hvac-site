@@ -1,0 +1,9 @@
+---
+// Photo détourée d'un brûleur, avec la lueur dans sa bouche quand on la voit
+import Photo from './Photo.astro';
+import type { Shot } from '../data/products';
+interface Props { shot: Shot; alt?: string; eager?: boolean; sizes?: string; vt?: string }
+const { shot, alt = '', eager = false, sizes = '(min-width: 900px) 60vw, 92vw', vt } = Astro.props;
+const { mouth: m, glow: g } = shot;
+---
+<div class="b" style={`${m && g ? `--mx:${m[0] * 100}%;--my:${m[1] * 100}%;--gw:${g[0] * 200}%;--gh:${g[1] * 200}%` : ''}${vt ? `;--vt:${vt}` : ''}`}><Photo name={shot.img} alt={alt} eager={eager} sizes={sizes} />{m && <i class="glow"></i>}</div>

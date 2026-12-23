@@ -26,6 +26,7 @@ export const count = (d: { count0: string; count1: string; count2: string; count
 export const routes = {
   societe: 'societe', fioul: 'bruleurs-fioul', gaz: 'bruleurs-gaz', documentation: 'documentation', services: 'services', contact: 'contact',
 } as const;
+export const burnerPath = (b: { slug: string }) => `produits/${b.slug}`;
 export const link = (lang: string, path = '') => `/${lang}/${path ? `${path}/` : ''}`;
 export const productPath = (p: { fuel: 'fioul' | 'gaz'; slug: string }) => `${routes[p.fuel]}/${p.slug}`;
 export const pdfPath = (lang: string, slug: string) => `/telechargements/${lang}/fi-hvac-${slug}-${lang}.pdf`;

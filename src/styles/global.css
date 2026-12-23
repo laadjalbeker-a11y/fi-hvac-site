@@ -12,6 +12,8 @@
   --lh: 1.6; --lh-head: 1.08; --wdth: 108%; --track: -.022em;
   accent-color: var(--blue);
 }
+/* Bleu et rouge du drapeau français */
+.flag { --blue: #000091; --blue-deep: #00006b; --blue-tint: #e6e6f7; --blue-line: #a3a3dc; --red: #e1000f; }
 [dir='rtl'] { --lh: 1.85; --lh-head: 1.4; --wdth: 100%; --track: 0; --t-3xl: clamp(2rem, 3.9vw, 3.5rem); --t-2xl: clamp(1.7rem, 3vw, 2.6rem); }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -70,6 +72,8 @@ bdi, .ltr { direction: ltr; unicode-bidi: isolate; }
 }
 @media (max-width: 430px) { :root { --header: 4rem; } .logo img { width: 6.4rem; } .head .wrap { gap: .4rem; width: calc(100% - 1.75rem); } .head .btn { padding-inline: .7rem; font-size: .92rem; } .head .langs, .menu summary { padding-inline: .6rem; font-size: .92rem; } }
 
+@media (max-width: 375px) { .logo img { width: 5.6rem; } .head .wrap { gap: .2rem; } .head .langs, .menu summary { padding-inline: .45rem; } }
+
 /* Bandeau devis + pied */
 .cta { background: var(--blue); color: #fff; } .cta .wrap { display: grid; grid-template-columns: 1.4fr auto; gap: var(--s4) var(--s6); align-items: end; padding-block: var(--s6); }
 .cta p { color: #dbe4fa; margin-top: .75rem; }
@@ -109,6 +113,9 @@ table { border-collapse: collapse; width: 100%; } th { text-align: start; font-w
 .t-gasM { --bg: #fff; --fg: var(--ink); --fg2: var(--ink-2); --num: #e9edf1; }
 .t-oil1 { --bg: #182b5a; --fg: #fff; --fg2: #d5ddf0; --num: #263c74; }
 .t-gas1 { --bg: #c8d5ec; --fg: var(--ink); --fg2: #36435c; --num: #b5c6e4; }
+/* Énergie : rouge pour le gaz, bleu pour le mazout */
+.f-gaz, .f-fioul { --fg: #fff; background: var(--bg); color: #fff; } .f-gaz { --bg: #e1000f; } .f-fioul { --bg: #000091; } :is(.f-gaz, .f-fioul) :focus-visible { outline-color: #fff; }
+:is(.f-gaz, .f-fioul) .btn { background: #fff; border-color: #fff; color: #000091; } :is(.f-gaz, .f-fioul) .btn:hover { background: #e6e6f7; } :is(.f-gaz, .f-fioul) .btn.line { background: transparent; color: #fff; } :is(.f-gaz, .f-fioul) .btn.line:hover { background: #fff; color: #000091; }
 [class*='t-'] { background: var(--bg); color: var(--fg); }
 .t-oil1 :focus-visible, .t-oil2 :focus-visible { outline-color: #fff; }
 .t-oil1 .btn, .t-oil2 .btn { background: #fff; border-color: #fff; color: var(--blue-deep); } .t-oil1 .btn:hover, .t-oil2 .btn:hover { background: var(--blue-tint); }
@@ -137,6 +144,7 @@ table { border-collapse: collapse; width: 100%; } th { text-align: start; font-w
 /* Le brûleur et sa lueur */
 .b { position: relative; width: fit-content; } .b picture { display: contents; } .b img { width: auto; max-width: 100%; view-transition-name: var(--vt, none); }
 .glow { position: absolute; left: var(--mx); top: var(--my); width: var(--gw); height: var(--gh); translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, #ffd9a0 0, #ff9a3c 28%, #ff6a1fb0 52%, #ff5a1000 100%); mix-blend-mode: hard-light; opacity: 0; transition: opacity .4s; pointer-events: none; } .lit .glow { opacity: .8; }
+.f-gaz .glow { background: radial-gradient(closest-side, #fff6d8 0, #ffd36b 26%, #ffa02ecc 52%, #ff8a1f00 100%); }
 .roll { display: inline-flex; } .col { display: block; height: 1em; overflow: hidden; } .col.off { width: 0; opacity: 0; } .strip { display: block; transition: transform .45s cubic-bezier(.3, .9, .25, 1); } .strip b { display: block; height: 1em; font-weight: inherit; }
 
 /* Scène à explorer : règle de puissance et listes */

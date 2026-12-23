@@ -1,0 +1,24 @@
+---
+// Un des 5 brûleurs : photo, nom, plage et capacités. Toute la surface ouvre la fiche.
+import Shot from './Shot.astro';
+import { sizesOf, span, type BurnerLine } from '../data/products';
+import { burnerPath, dict, link, routes, type Lang } from '../lib';
+interface Props { b: BurnerLine; lang: Lang; tag?: 'h2' | 'h3'; eager?: boolean; sizes?: string; caps?: boolean }
+const { b, lang, tag: H = 'h3', eager = false, sizes = '(min-width: 900px) 34vw, 92vw', caps = true } = Astro.props;
+const t = dict(lang).shop, ready = b.family === 'gas1'; // les 4 autres fiches viendront après validation
+const href = link(lang, ready ? burnerPath(b) : routes[b.fuel]), of = (slug: string) => (ready ? `${href}?capacite=${slug}` : `${href}${slug}/`);
+---
+<li class={`card f-${b.fuel}`}>
+  <div class="ph" dir="ltr"><Shot shot={b.shots[0]} eager={eager} sizes={sizes} vt={`p-${b.slug}`} /></div>
+  <H class="nm"><a href={href} data-carry={`p-${b.slug}`}>{t.full[b.family]}</a></H>
+  <p>{t.mode[b.family]}{lang === 'ar' ? '، ' : ', '}<bdi>{span(b)} kW</bdi></p>
+  {caps && <ul class="cp" aria-label={t.sizes}>{sizesOf(b).map((p) => <li><a href={of(p.slug)} translate="no"><bdi>{p.model}</bdi></a></li>)}</ul>}
+</li>
+<style>
+  .card { position: relative; display: grid; align-content: start; padding: 1.4rem clamp(1.25rem, 2.4vw, 2.4rem) 1.5rem; min-width: 0; }
+  .ph { height: var(--ph, clamp(12rem, 23vw, 21rem)); display: grid; place-items: center; margin-bottom: 1.3rem; } .ph :global(.b) { transition: transform .5s var(--ease); } .ph :global(img) { max-height: var(--ph, clamp(12rem, 23vw, 21rem)); }
+  .card:hover .ph :global(.b), .card:focus-within .ph :global(.b) { transform: scale(1.045); } .card:hover :global(.glow), .card:focus-within :global(.glow) { opacity: .9; }
+  .nm { font-size: var(--t-xl); line-height: 1.2; } .nm a { color: #fff; text-decoration: none; } .nm a::after { content: ''; position: absolute; inset: 0; } .nm a:focus-visible { outline: none; } .nm a:focus-visible::after { outline: 3px solid #fff; outline-offset: -6px; }
+  .card p bdi { white-space: nowrap; }
+  .cp { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: .15rem 1.1rem; margin-top: .35rem; } .cp a { display: inline-block; color: #fff; font-weight: 640; padding-block: .3rem; text-decoration-color: #ffffff73; } .cp a:hover { text-decoration-color: #fff; }
+</style>

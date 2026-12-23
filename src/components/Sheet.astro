@@ -1,0 +1,90 @@
+---
+// Fiche d'un brûleur : une page, plusieurs capacités
+import Base from '../layouts/Base.astro';
+import BurnerCard from './BurnerCard.astro';
+import Curve from './Curve.astro';
+import Drawing from './Drawing.astro';
+import Parts from './Parts.astro';
+import Photo from './Photo.astro';
+import Shot from './Shot.astro';
+import { burners, imageData, n, range, sizesOf, span, type BurnerLine, type Product } from '../data/products';
+import { burnerPath, dict, fmt, iso, link, modeText, pdfPath, pdfSize, strip, type Lang } from '../lib';
+import site from '../config/site.json';
+interface Props { lang: Lang; b: BurnerLine }
+const { lang, b } = Astro.props;
+const t = dict(lang), q = t.product, s = t.shop, P = sizesOf(b), first = P[0], name = s.full[b.family], path = burnerPath(b);
+const i = (x: string) => (lang === 'ar' ? iso(x) : x);
+const vars = { name, mode: s.mode[b.family], range: span(b), refs: P.map((p) => p.ref).join(', ') };
+const use = (p: Product) => q.uses[p.max <= 60 ? 's' : p.max <= 120 ? 'm' : p.max <= 240 ? 'l' : 'xl'];
+const power = (p: Product): [string, string][] => [[q.power, `${range(p)} kW`], ...(p.flow ? [[q.flow, `${n(p.flow[0])}–${n(p.flow[1])} kg/h`] as [string, string]] : []), [q.mode, modeText(t, p.modes)], ...(b.family === 'oil2' ? [[q.norm, q.normOil] as [string, string]] : [])];
+const side = (p: Product): [string, string][] => [...(p.dims.M ? [[q.gas, p.dims.M] as [string, string]] : []), [q.weight, `${n(p.kg)} kg`], [q.use, use(p)]];
+const keys = Object.keys(first.dims), on = (p: Product) => ({ on: p === first });
+const info = Object.fromEntries(P.map((p) => [p.slug, { ref: p.ref, kw: range(p), max: p.max, pdf: pdfPath(lang, p.slug), kb: pdfSize(lang, p.slug), quote: fmt(s.quote, { ref: p.ref }) }]));
+const unit = lang === 'fr' ? 'Ko' : 'KB', devis = `${link(lang, 'devis')}?modele=`, img = imageData[b.shots[0].img];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'ProductGroup', name: `FI HVAC ${strip(name)}`, productGroupID: b.slug, brand: { '@type': 'Brand', name: 'FI HVAC' }, description: strip(fmt(s.metaDesc, vars)), image: `${site.url}/img/${b.shots[0].img}-${img.width}.webp`, variesBy: 'https://schema.org/size', hasVariant: P.map((p) => ({ '@type': 'Product', name: `FI HVAC ${p.ref}`, sku: p.ref, size: strip(`${range(p)} kW`), weight: { '@type': 'QuantitativeValue', value: p.kg, unitCode: 'KGM' } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[t.nav.accueil, link(lang)], [s.h1, link(lang, 'produits')], [name, link(lang, path)]].map(([x, u], k) => ({ '@type': 'ListItem', position: k + 1, name: strip(x), item: site.url + u })) },
+];
+---
+<Base lang={lang} title={fmt(s.metaTitle, vars)} desc={fmt(s.metaDesc, vars)} path={path} section="produits" schema={schema} flag>
+  <script is:inline slot="head">document.documentElement.classList.add('js');</script>
+  <section class={`top f-${b.fuel}`} data-sheet={JSON.stringify(info)} data-devis={devis} data-unit={unit} data-zoom={q.zoom} data-unzoom={q.unzoom}>
+    <div class="tx">
+      <nav class="crumbs" aria-label={t.nav.fil}><ol><li><a href={link(lang)}>{t.nav.accueil}</a></li><li><a href={link(lang, 'produits')}>{s.h1}</a></li></ol></nav>
+      <h1>{name}</h1><p class="md">{s.mode[b.family]}</p>
+    </div>
+    <div class="ch">
+      <p class="kw"><span class="sr">{q.power} </span><bdi><span data-kw>{range(first)}</span> kW</bdi></p>
+      <fieldset class="caps js-only"><legend>{s.size}</legend><div>{P.map((p, k) => <label><input type="radio" name="capacite" value={p.slug} checked={k === 0} /><span translate="no"><bdi>{p.model}</bdi></span></label>)}</div></fieldset>
+      <p class="sr" aria-live="polite" data-say></p>
+      <div class="btns"><a class="btn" data-quote href={devis + encodeURIComponent(first.ref)}>{fmt(s.quote, { ref: first.ref })}</a><a class="btn line" data-pdf href={pdfPath(lang, first.slug)} download>{s.pdf} <bdi data-kb>({pdfSize(lang, first.slug)} {unit})</bdi></a></div>
+    </div>
+    <div class="shots view" dir="ltr">{b.shots.map((x, k) => <div class:list={['shot', { on: k === 0, lit: k === 0 }]}><div class="cam"><Shot shot={x} eager={k === 0} alt={k === 0 ? strip(name) : ''} vt={k === 0 ? `p-${b.slug}` : undefined} /></div></div>)}</div>
+    <div class="thumbs js-only" role="group" aria-label={s.views}>{b.shots.map((x, k) => <button type="button" aria-label={fmt(q.photoN, { n: k + 1 })} aria-pressed={k === 0 ? 'true' : 'false'}><Photo name={x.img} alt="" sizes="90px" /></button>)}<button type="button" class="z" data-z>{q.zoom}</button></div>
+  </section>
+
+  <div class="tabs" data-tabs data-label={q.tabs}>
+    <div class="bar js-only"><div class="wrap"><div class="pick" role="group" aria-label={s.size}>{P.map((p, k) => <button type="button" data-pick={p.slug} aria-pressed={k === 0 ? 'true' : 'false'} translate="no"><bdi>{p.model}</bdi></button>)}</div><div class="tl" role="tablist" aria-label={q.tabs}></div></div></div>
+    <section id="puissance" data-tab={q.power}><div class="wrap two">
+      <div><h2>{q.curve}</h2>{P.map((p) => <div class:list={['of', on(p)]} data-of={p.slug}><h3><bdi>{p.ref}</bdi></h3><dl class="facts">{power(p).map(([k, v]) => <div><dt>{k}</dt><dd>{i(v)}</dd></div>)}</dl>{p.low && <p>{fmt(q.lowNote, { low: n(p.low), min: n(p.min), max: n(p.max) })}</p>}</div>)}<p>{q.curveText}</p><p class="small">{q.remind}</p></div>
+      <div>{P.map((p) => <div class:list={['of', on(p)]} data-of={p.slug}><Curve p={p} lang={lang} /></div>)}</div>
+    </div></section>
+    <section id="cotes" data-tab={q.dims}><div class="wrap">
+      <h2>{q.dims} <small>{q.dimsUnit}</small></h2>
+      <div class="dims"><div>{P.map((p) => <div class:list={['of', on(p)]} data-of={p.slug}><h3><bdi>{p.ref}</bdi></h3><Drawing p={p} lang={lang} /></div>)}</div>
+        <div class="sc"><table><thead><tr><th scope="col"><span class="sr">{q.letter}</span></th><td></td>{P.map((p) => <th scope="col" class:list={['v', on(p)]} data-of={p.slug}><bdi translate="no">{p.model}</bdi></th>)}</tr></thead><tbody>{keys.map((k) => <tr><th scope="row"><bdi>{k}</bdi></th><td class="ds">{q.dim[k]}</td>{P.map((p) => <td class:list={['v', on(p)]} data-of={p.slug}><bdi>{p.dims[k]}</bdi></td>)}</tr>)}</tbody></table>{first.dims.O && <p class="small af">{q.head}</p>}</div></div>
+    </div></section>
+    <section id="bride" data-tab={q.tabFlange}><div class="wrap">
+      <h2>{q.flange}</h2>
+      {P.map((p) => <div class:list={['of', on(p)]} data-of={p.slug}><h3><bdi>{p.ref}</bdi></h3>{p.flange ? <div class="fl"><Photo name={p.flange.img} alt={strip(fmt(q.flangeAlt, { model: p.model }))} sizes="(min-width: 900px) 460px, 80vw" /><table><tbody>{p.flange.dims.map(([k, v]) => <tr><th scope="row"><bdi>{k}</bdi></th><td class="v"><bdi>{v}</bdi></td></tr>)}</tbody></table></div>
+        : <div class="ask"><p class="cons">{q.flangeNo}</p><p>{fmt(q.flangeNoText, { model: p.model })}</p><a class="btn" href={link(lang, 'contact')}>{t.nav.contact}</a></div>}</div>)}
+    </div></section>
+    <section id="equipement" data-tab={q.equip}><div class="wrap">
+      <div class="two eqp"><div><h2>{q.equip}</h2>{P.map((p) => <div class:list={['of', on(p)]} data-of={p.slug}><h3><bdi>{p.ref}</bdi></h3><dl class="facts">{side(p).map(([k, v]) => <div><dt>{k}</dt><dd>{i(v)}</dd></div>)}</dl></div>)}</div><ul class="eq">{t.equip[b.family].map((e) => <li>{e}</li>)}</ul></div>
+      {b.family === 'gas34' && <div class="pw"><Parts lang={lang} /></div>}
+    </div></section>
+  </div>
+
+  <section class="oth"><h2 class="wrap">{s.others}</h2><ul>{burners.filter((x) => x !== b).sort((x, y) => Number(y.fuel === b.fuel) - Number(x.fuel === b.fuel)).map((x) => <BurnerCard b={x} lang={lang} caps={false} sizes="(min-width: 900px) 25vw, 76vw" />)}</ul><p class="wrap small">{q.photoNote}</p></section>
+</Base>
+<script>import '../scripts/sheet';</script>
+<style>
+  :global(html:not(.js)) .js-only { display: none; } :global(html.js) .of:not(.on) { display: none; } :global(html.js) .of > h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .of + .of { margin-top: 2.5rem; } :global(html.js) .of { margin-top: 0; }
+  .top { position: relative; overflow: hidden; display: grid; grid-template: 'tx' auto 'vw' minmax(12rem, 1fr) 'th' auto 'ch' auto / minmax(0, 1fr); gap: .8rem; min-height: calc(100svh - var(--header)); padding: 1rem 5% 1.3rem; }
+  .tx { grid-area: tx; } .ch { grid-area: ch; display: grid; gap: .9rem; } .view { grid-area: vw; overflow: visible; min-height: 0; } .thumbs { grid-area: th; }
+  .crumbs { margin-bottom: .7rem; } .crumbs, .crumbs a, .crumbs li + li::before { color: #fff; } h1 { font-size: clamp(2.1rem, 9vw, 3rem); line-height: 1.05; } .md { font-size: var(--t-lg); margin-top: .25rem; }
+  .kw { font-size: clamp(2.1rem, 9vw, 3rem); font-weight: 680; font-stretch: var(--wdth); letter-spacing: -.02em; line-height: 1.1; white-space: nowrap; } .kw :global(.ch-) { display: inline-block; }
+  .caps { border: 0; margin: 0; padding: 0; min-width: 0; } .caps legend { padding: 0; font-weight: 620; margin-bottom: .4rem; } .caps > div { display: flex; border: 1.5px solid #fff; border-radius: var(--radius); overflow: hidden; } .caps label { position: relative; flex: 1 1 0; display: grid; place-items: center; min-height: 3rem; font-weight: 640; cursor: pointer; transition: background .18s, color .18s; } .caps label + label { border-inline-start: 1.5px solid #fff; } .caps input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .caps label:hover { background: #ffffff2b; } .caps label:has(:checked) { background: #fff; color: #000091; } .caps label:has(:focus-visible) { outline: 3px solid #fff; outline-offset: -7px; } .caps label:has(:checked:focus-visible) { outline-color: #000091; }
+  .shot { background: none; } .view:global(.many) .shot { background: var(--bg); } .view:global(.many) { overflow: hidden; } .cam { position: absolute; inset: 0; display: grid; place-items: center; transform-origin: 0 0; transition: transform .65s cubic-bezier(.5, 0, .15, 1); } .cam :global(.b) { display: grid; max-height: 100%; } .cam :global(img) { max-height: var(--ih, min(34svh, 60vw)); } .view:global(.zoomed) { overflow: hidden; cursor: zoom-out; } .view { cursor: zoom-in; } .top :global(.lit .glow) { opacity: .95; }
+  .thumbs { display: flex; gap: .45rem; align-items: stretch; } .thumbs button { flex: none; width: 4.2rem; height: 3.1rem; padding: .25rem; border: 0; border-radius: 4px; background: #ffffff; opacity: .72; display: grid; place-items: center; transition: opacity .18s, box-shadow .18s; } .thumbs button:hover, .thumbs [aria-pressed='true'] { opacity: 1; } .thumbs [aria-pressed='true'] { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px #fff; } .thumbs :global(picture) { display: contents; } .thumbs :global(img) { max-height: 2.6rem; width: auto; } .thumbs .z { width: auto; margin-inline-start: auto; padding-inline: .9rem; opacity: 1; color: #000091; font-weight: 620; }
+  .tabs > section { padding-block: clamp(2.5rem, 5vw, 4.5rem); } .tabs h2 { font-size: clamp(2rem, 4vw, 3.4rem); margin-bottom: 1.4rem; } .tabs h2 small { font-size: 1rem; font-weight: 440; color: var(--ink-2); letter-spacing: 0; }
+  .bar { position: sticky; top: calc(var(--header) - 3.4rem); z-index: 20; background: #fff; box-shadow: 0 1px 0 var(--steel-200); } .bar .wrap { display: grid; } .tl { display: flex; position: relative; } .tl :global(button) { border: 0; background: none; min-height: 3.6rem; padding: .5rem clamp(.3rem, 1.6vw, 1.2rem); font-weight: 600; color: var(--ink-2); transition: color .18s; flex: 1 1 auto; } .tl :global(button:hover), .tl :global([aria-selected='true']) { color: var(--ink); } .tl :global(i) { position: absolute; bottom: 0; left: 0; width: 100px; height: 3px; background: var(--red); transform-origin: 0 0; transition: transform .24s var(--ease); }
+  .pick { display: flex; align-items: center; gap: .3rem; height: 3.4rem; overflow-x: auto; scrollbar-width: none; } .pick button { flex: 1 0 auto; min-height: 2.5rem; padding: .3rem .7rem; border: 0; border-radius: var(--radius); background: none; font-weight: 640; color: var(--ink-2); transition: background .18s, color .18s; } .pick button:hover { background: var(--steel-100); color: var(--ink); } .pick [aria-pressed='true'] { background: var(--blue) !important; color: #fff !important; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: center; } .two > div > p, .of > p { margin-top: .9rem; } .eqp { align-items: start; } .facts { display: grid; gap: .7rem; } .facts div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; } dt { color: var(--ink-2); } dd { font-weight: 640; }
+  .dims { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2rem clamp(2rem, 4vw, 4rem); align-items: center; } .sc { overflow-x: auto; } .v { text-align: end; white-space: nowrap; transition: background .18s; } td.v { color: var(--ink-2); } th { width: 2.6rem; color: var(--red); font-weight: 680; } thead th { color: var(--ink-2); font-weight: 640; } .on.v { background: var(--blue-tint); color: var(--ink); font-weight: 680; } .af { margin-top: .8rem; }
+  .fl { display: grid; grid-template-columns: minmax(0, 28rem) minmax(0, 24rem); gap: clamp(2rem, 6vw, 6rem); align-items: center; } .fl .v { font-weight: 640; color: var(--ink); } .ask { display: grid; gap: .8rem; justify-items: start; } .cons { font-size: var(--t-xl); font-weight: 680; } .eq li { padding-block: .55rem; font-size: var(--t-lg); } .pw { margin-top: clamp(3rem, 6vw, 5rem); }
+  .oth h2 { font-size: clamp(2rem, 4vw, 3.4rem); margin-block: 1rem 1.5rem; } .oth > ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); --ph: clamp(9rem, 15vw, 14rem); } .oth > p { margin-block: 1rem 2.5rem; max-width: none; }
+  @media (min-width: 900px) { .top { grid-template: 'tx vw' auto 'ch vw' 1fr '. th' auto / minmax(0, 34%) minmax(0, 1fr); gap: 1.6rem clamp(1.5rem, 3vw, 3rem); padding: 1.4rem clamp(1.5rem, 4.5vw, 5rem) 1.6rem; max-height: 60rem; } .tx { align-self: end; } .crumbs { margin-bottom: clamp(2.5rem, 13svh, 8rem); } .ch { align-content: start; gap: 1.4rem; } h1 { font-size: clamp(2.6rem, 4.2vw, 4.3rem); } .kw { font-size: clamp(2.6rem, 4.2vw, 4.3rem); } .cam :global(img) { --ih: 66svh; } .view { transform: translate(calc(var(--dx, 0) * 26px), calc(var(--dy, 0) * 14px)); } .bar { top: var(--header); } .bar .wrap { grid-template-columns: 1fr auto; } .pick { order: 2; } .tl :global(button) { flex: 0 1 auto; } }
+  .top .btns .btn { gap: .4rem; } @media (max-width: 599px) { .thumbs .z { display: none; } }
+  @media (max-width: 899px) { .two, .dims, .fl { grid-template-columns: minmax(0, 1fr); } .top .btns { flex-wrap: nowrap; } .top .btn { padding-inline: .9rem; flex: 1 1 auto; } .top [data-kb] { display: none; } .oth > ul { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; --ph: 11rem; } .oth > ul > :global(li) { flex: 0 0 78vw; scroll-snap-align: center; } :global(html.js) .sc .v:not(.on) { display: none; } }
+</style>

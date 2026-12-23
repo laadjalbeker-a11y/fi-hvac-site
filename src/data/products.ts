@@ -108,3 +108,17 @@ export const neighbours = (p: Product) => {
 export const KW_MIN = 11;
 export const KW_MAX = 550;
 export const pos = (kw: number) => (Math.log(kw / KW_MIN) / Math.log(KW_MAX / KW_MIN)) * 100;
+
+/** Les 5 brûleurs du catalogue (page 3). Chaque référence est une capacité de l'un d'eux. */
+export interface Shot { img: string; mouth?: [number, number]; glow?: [number, number] }
+export interface BurnerLine { family: Family; fuel: Fuel; slug: string; name: string; shots: Shot[] }
+export const burners: BurnerLine[] = [
+  { family: 'oil1', fuel: 'fioul', slug: 'bruleur-mazout-ml', name: 'ML', shots: [{ img: 'ml-1', mouth: [0.115, 0.21], glow: [0.085, 0.16] }, { img: 'ml-2' }, { img: 'ml-3' }] },
+  { family: 'oil2', fuel: 'fioul', slug: 'bruleur-mazout-ml-34-44', name: 'ML 34-44', shots: [{ img: 'ml34-1', mouth: [0.914, 0.33], glow: [0.065, 0.165] }, { img: 'ml34-3' }, { img: 'ml34-2' }, { img: 'ml34-4' }] },
+  { family: 'gas1', fuel: 'gaz', slug: 'bruleur-gaz-mg', name: 'MG', shots: [{ img: 'mg-1', mouth: [0.72, 0.385], glow: [0.045, 0.15] }, { img: 'mg-2' }, { img: 'mg-3' }] },
+  { family: 'gasM', fuel: 'gaz', slug: 'bruleur-gaz-mg-z-zm', name: 'MG Z-ZM', shots: [{ img: 'mgz-1', mouth: [0.82, 0.295], glow: [0.055, 0.17] }, { img: 'mgz-2' }] },
+  { family: 'gas34', fuel: 'gaz', slug: 'bruleur-gaz-mg-34-44', name: 'MG 34-44', shots: [{ img: 'mg34-1', mouth: [0.935, 0.31], glow: [0.05, 0.15] }, { img: 'mg34-2' }, { img: 'mg34-3' }] },
+];
+export const sizesOf = (b: BurnerLine) => products.filter((p) => p.family === b.family);
+/** Plage du brûleur, toutes capacités comprises. La puissance de 1re allure est donnée capacité par capacité. */
+export const span = (b: BurnerLine) => { const s = sizesOf(b); return `${n(Math.min(...s.map((p) => p.min)))}–${n(Math.max(...s.map((p) => p.max)))}`; };

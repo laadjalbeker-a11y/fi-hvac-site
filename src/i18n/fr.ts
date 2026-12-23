@@ -110,6 +110,15 @@ const fr = {
     remind: 'Le choix dépend de la puissance et de la contre-pression de la chaudière. Faites-le valider par un technicien.',
     uses: { s: 'Maisons, villas, petits commerces', m: 'Grandes villas, petits immeubles, commerces', l: 'Immeubles, hôtels, équipements collectifs', xl: 'Grands bâtiments, petite et moyenne industrie' },
   },
+  shop: {
+    title: 'Produits : brûleurs, pompes, électrovannes | FI HVAC', desc: 'Les produits FI HVAC : brûleurs gaz et mazout de 11 à 550 kW, pompes, électrovannes et sondes de température. Devis sur demande.',
+    h1: 'Produits', nav: 'Familles de produits', burners: 'Brûleurs', fioul: 'Mazout', gaz: 'Gaz', pumps: 'Pompes', valves: 'Électrovannes', probes: 'Sondes de température', soon: 'Coming soon',
+    mode: { oil1: 'Une allure', oil2: 'Deux allures', gas1: 'Une allure', gasM: 'Deux allures ou modulant', gas34: 'Deux allures ou modulant' } as Record<string, string>,
+    full: { oil1: 'Brûleur mazout ML', oil2: 'Brûleur mazout ML 34-44', gas1: 'Brûleur gaz MG', gasM: 'Brûleur gaz MG Z-ZM', gas34: 'Brûleur gaz MG 34-44' } as Record<string, string>,
+    pump: 'Pompe pour brûleur mazout', valve: ['Électrovanne mazout', 'Électrovanne gaz'], ask: 'Demander un devis',
+    size: 'Capacité', sizes: 'Capacités', quote: 'Devis pour le {ref}', pdf: 'Fiche PDF', others: 'Les autres brûleurs', all: 'Toutes les capacités', views: 'Photos du brûleur',
+    metaTitle: '{name}, {range} kW | FI HVAC', metaDesc: '{name}, {mode}, {range} kW. Capacités : {refs}. Puissance, cotes, bride et équipement. Devis FI HVAC.',
+  },
   equip: {
     oil1: ['Moteur monophasé 230 V, 50 Hz', 'Corps en aluminium, capot en ABS', 'Cône de tête en acier inoxydable', 'Pompe avec filtre, régulateur de pression et électrovanne', 'Photocellule pour surveiller la flamme', 'Coffret de contrôle Siemens, gicleur Danfoss', 'Deux flexibles fioul, bride et joint fournis', 'Protection électrique IP 40'],
     oil2: ['Monophasé 220-230 V ou triphasé 380-400 V', 'Tête de combustion réglable selon la puissance', 'Volet d’air commandé par un vérin hydraulique', 'Pompe à engrenages avec filtre et régulateur', 'Photocellule pour surveiller la flamme', 'Coffret de contrôle avec diagnostic des pannes', 'Barres coulissantes pour l’entretien', 'Protection électrique IP 44'],
