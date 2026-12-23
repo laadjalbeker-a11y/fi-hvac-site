@@ -2,22 +2,25 @@
 import Base from '../../layouts/Base.astro';
 import Rows from '../../components/Rows.astro';
 import Reach from '../../components/Reach.astro';
+import Burner from '../../components/Burner.astro';
 import { dict, langPaths, type Lang } from '../../lib';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = dict(lang);
 const s = t.societe;
 ---
-<Base lang={lang} title={s.title} desc={s.desc} path="societe" section="societe">
+<Base lang={lang} title={s.title} desc={s.desc} path="societe" section="societe" ciel>
   <Reach lang={lang} />
-  <section class="wrap story" id="presentation"><h2>{s.pres.t}</h2><p class="first">{s.pres.d}</p>
+  <section class="wrap story" id="presentation"><div class="hd"><h2>{s.pres.t}</h2><p class="first">{s.pres.d}</p></div>
+    <div class="fig lit" dir="ltr" aria-hidden="true"><Burner family="oil2" sizes="(min-width: 900px) 38vw, 80vw" /></div>
     <dl>{s.pres.pts.map((x) => <div><dt>{x.t}</dt><dd>{x.d}</dd></div>)}</dl>
     <p class="end">{s.pres.end}</p>
     <div class="acc"><details><summary>{t.nav.plus}</summary><div class="ps"><p>{t.home.lead}</p>{s.p.map((p) => <p>{p}</p>)}</div></details></div></section>
   <Rows name="qui" title={s.whoTitle} items={s.who.map((x, i) => ({ ...x, img: ['ml34-3', 'mg-2', 'mg34-1'][i], tone: 't-gas34' }))} />
 </Base>
 <style>
-  .story { padding-block: clamp(3.5rem, 8vw, 7rem); display: grid; } h2 { font-size: clamp(2.3rem, 5.4vw, 5rem); } .first { font-size: var(--t-xl); line-height: 1.4; max-width: 34ch; margin-top: 1rem; } :global([dir='rtl']) .first { line-height: 1.7; }
-  dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(2rem, 5vw, 5rem); margin-block: clamp(2.5rem, 5vw, 4.5rem); } dt { font-size: var(--t-xl); font-weight: 660; line-height: 1.25; margin-bottom: .5rem; } dd { color: var(--ink-2); max-width: 34ch; } .end { font-size: var(--t-xl); font-weight: 660; color: var(--blue); max-width: none; } .acc { max-width: 46rem; margin-top: 1.5rem; } .ps { display: grid; gap: 1rem; padding-bottom: 1.5rem; }
-  @media (max-width: 899px) { dl { grid-template-columns: minmax(0, 1fr); } }
+  .story { padding-block: clamp(3.5rem, 8vw, 7rem); display: grid; } h2 { font-size: clamp(2.6rem, 6.6vw, 6rem); } .first { font-size: var(--t-xl); line-height: 1.4; max-width: 34ch; margin-top: 1.2rem; } :global([dir='rtl']) .first { line-height: 1.7; }
+  dl { margin-block: clamp(2rem, 4vw, 3.5rem); border-bottom: 1px solid var(--steel-200); } dl div { display: grid; gap: .3rem 2rem; padding-block: 1.3rem; border-top: 1px solid var(--steel-200); } dt { font-size: var(--t-xl); font-weight: 400; line-height: 1.25; } dd { color: var(--ink-2); max-width: 44ch; } .end { font-size: var(--t-xl); font-weight: 400; color: var(--blue); max-width: none; } .acc { max-width: 46rem; margin-top: 1.5rem; } .ps { display: grid; gap: 1rem; padding-bottom: 1.5rem; }
+  .fig { display: grid; place-items: center; margin-top: 2rem; } .fig :global(img) { max-height: 34svh; }
+  @media (min-width: 900px) { .story { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 5rem); } .hd { grid-column: 1 / -1; } .fig { grid-area: 2 / 2 / 5 / 3; margin-top: 0; align-self: center; } .fig :global(img) { max-height: 56svh; } dl div { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: baseline; } }
 </style>

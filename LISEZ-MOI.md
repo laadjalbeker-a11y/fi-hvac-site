@@ -46,7 +46,9 @@ npm run check:site
 | Présentation à l'entrée du site | `src/components/Entree.astro` |
 | Traversée des séries sur l'accueil | `src/components/Crossing.astro`, `src/scripts/crossing.ts` |
 | Règle de puissance | `src/components/Ruler.astro`, `src/scripts/ruler.ts` |
-| Ville de la page Société | `src/components/Reach.astro`, `src/scripts/reach.ts` |
+| Quatre lumières de la page Société | `src/components/Reach.astro` |
+| Horizon bleu, blanc, rouge | `src/components/Horizon.astro` |
+| Brûleurs dans l'ombre de l'accueil | `node scripts/images.mjs nuit` |
 | Page Produits | `src/pages/[lang]/produits/index.astro`, `src/components/BurnerCard.astro` |
 | Fiche d'un brûleur, avec ses capacités | `src/components/Sheet.astro`, `src/scripts/sheet.ts` |
 | Page noire Nouveautés | `src/pages/[lang]/nouveautes.astro`, `src/scripts/nuit.ts`, `src/scripts/flamme.ts` (dessin), `src/styles/nuit.css` |

@@ -19,7 +19,7 @@ if (show) {
       tx[i].style.opacity = String(Math.min(1 - seg(t, i + 0.12, i + 0.34), i ? seg(t, i - 0.34, i - 0.12) : 1));
     });
     const c = clamp(Math.round(t), 0, last);
-    if (c !== cur) { cur = c; dots.forEach((d, i) => (i === c ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'))); bar.classList.toggle('w', /t-oil/.test(sc[c].className)); sc.forEach((s, i) => { s.inert = i !== c; s.classList.toggle('lit', i === c); }); }
+    if (c !== cur) { cur = c; dots.forEach((d, i) => (i === c ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'))); sc.forEach((s, i) => { s.inert = i !== c; s.classList.toggle('lit', i === c); }); }
   };
   measure();
   const move = scrub(show, pin, draw), go = (i: number) => move.to(clamp(i, 0, last) / last), again = () => { measure(); draw(move.value()); };

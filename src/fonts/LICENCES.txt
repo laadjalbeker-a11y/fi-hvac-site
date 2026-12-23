@@ -1,4 +1,4 @@
-aube-latin.woff2 : extrait de Bodoni Moda. aube-arabe.woff2 : extrait de Scheherazade New. Seules les lettres utiles (entrée du site et page Nouveautés) sont gardées.
+aube-latin.woff2 : extrait de Bodoni Moda. aube-arabe.woff2 : extrait de Scheherazade New. Seules les lettres de la page Nouveautés sont gardées.
 
 Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni) BodoniModa-Italic[opsz,wght].ttf: Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni)
 

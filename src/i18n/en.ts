@@ -19,7 +19,6 @@ const en: Dict = {
     desc: 'FI HVAC exports oil and gas burners from 11 to 550 kW from France to Algeria, for OEMs, installers and industrial users. Quote on request.',
     h1: 'Oil and gas burners for boilers from 11 to 550 kW',
     lead: '5 burners in 17 capacities, exported from France to Algeria, for OEMs, installers and industrial users.',
-    voir: 'See the burners',
     heroAlt: 'FI HVAC MG34 gas burner, with its combustion head and gas train',
     partsTitle: 'The burner, part by part',
     parts: [
@@ -66,7 +65,7 @@ const en: Dict = {
   cta: { t: 'Need to equip a heat generator?', d: 'Send us the output, the fuel and the quantity. We will reply with an offer.', tel: 'Call us' },
   societe: {
     title: 'Our company | FI HVAC', desc: 'FI HVAC, a French company based in Marseille, exports oil and gas burners, components and accessories to Algeria.',
-    reach: { h1: 'From the home to the factory', steps: ['House', 'Apartments', 'Hotel', 'Factory'], end: 'One brand for every need', endText: 'From the home to the factory, from 11 to 550 kW.' },
+    reach: { h1: 'From the home to the factory', steps: ['House', 'Apartments', 'Hotel', 'Factory'], sub: 'One brand for every need, from 11 to 550 kW.' },
     pres: {
       t: 'Mastered energy', d: 'FI HVAC offers professionals heating solutions that support their productivity.',
       pts: [

@@ -17,7 +17,6 @@ const fr = {
     desc: 'FI HVAC exporte de France vers l’Algérie des brûleurs mazout et gaz de 11 à 550 kW pour les OEM, les installateurs et les industriels. Devis sur demande.',
     h1: 'Brûleurs mazout et gaz pour chaudières de 11 à 550 kW',
     lead: '5 brûleurs en 17 capacités, exportés de France vers l’Algérie, pour les OEM, les installateurs et les industriels.',
-    voir: 'Voir les brûleurs',
     heroAlt: 'Brûleur gaz FI HVAC MG34, avec sa tête de combustion et sa rampe gaz',
     partsTitle: 'Le brûleur, pièce par pièce',
     parts: [
@@ -64,7 +63,7 @@ const fr = {
   cta: { t: 'Un générateur de chaleur à équiper ?', d: 'Envoyez-nous la puissance, l’énergie et la quantité. Nous vous répondrons par une offre.', tel: 'Nous appeler' },
   societe: {
     title: 'Notre société | FI HVAC', desc: 'FI HVAC, société française basée à Marseille, exporte des brûleurs mazout et gaz, des composants et des accessoires vers l’Algérie.',
-    reach: { h1: 'De la maison à l’usine', steps: ['Maison', 'Immeuble', 'Hôtel', 'Usine'], end: 'Une marque pour tous les besoins', endText: 'De la maison à l’usine, de 11 à 550 kW.' },
+    reach: { h1: 'De la maison à l’usine', steps: ['Maison', 'Immeuble', 'Hôtel', 'Usine'], sub: 'Une marque pour tous les besoins, de 11 à 550 kW.' },
     pres: {
       t: 'L’énergie maîtrisée', d: 'FI HVAC propose aux professionnels des solutions thermiques au service de leur productivité.',
       pts: [

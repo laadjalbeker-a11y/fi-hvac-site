@@ -50,7 +50,7 @@ const groups: { title?: string; fields: F[] }[] = {
 </div>
 <script>import '../scripts/form';</script>
 <style>
-  fieldset { border: 0; padding: 0; margin: 0 0 2.5rem; min-width: 0; } legend { padding: 0; margin-bottom: 1.1rem; font-size: var(--t-xl); font-weight: 660; font-stretch: var(--wdth); }
+  fieldset { border: 0; padding: 0; margin: 0 0 2.5rem; min-width: 0; } legend { padding: 0; margin-bottom: 1.1rem; font-size: var(--t-xl); font-weight: 400; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1.5rem; } .wide { grid-column: 1 / -1; } .star { color: var(--red); } .hp { position: absolute; inset-inline-start: -200vw; height: 1px; overflow: hidden; }
   :global([dir='rtl']) input[dir='ltr'] { text-align: right; } .sum { margin-top: 1.25rem; } .fail { margin-top: 1.5rem; padding: 1.25rem 1.5rem; background: #fdecee; border: 1px solid #e9a3ad; border-radius: var(--radius); } .fail p { margin-top: .35rem; }
   .go { display: grid; grid-template-columns: auto 1fr; gap: 1rem 1.5rem; align-items: center; margin-top: 1.75rem; } .done { color: var(--ok); } .done h3 { margin-top: 1rem; } .done p { color: var(--ink); margin-block: .5rem 1.5rem; }

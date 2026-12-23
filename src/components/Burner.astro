@@ -2,8 +2,8 @@
 // Photo d'un brûleur, avec la lueur dans sa bouche
 import Photo from './Photo.astro';
 import { photos, type Family } from '../data/products';
-interface Props { family: Family; alt?: string; eager?: boolean; sizes?: string; vt?: string }
-const { family, alt = '', eager = false, sizes = '(min-width: 900px) 760px, 90vw', vt } = Astro.props;
+interface Props { family: Family; alt?: string; eager?: boolean; sizes?: string; vt?: string; nuit?: boolean }
+const { family, alt = '', eager = false, sizes = '(min-width: 900px) 760px, 90vw', vt, nuit = false } = Astro.props;
 const { main, mouth: [x, y], glow: [w, h] } = photos[family];
 ---
-<div class="b" style={`--mx:${x * 100}%;--my:${y * 100}%;--gw:${w * 200}%;--gh:${h * 200}%${vt ? `;--vt:${vt}` : ''}`}><Photo name={main} alt={alt} eager={eager} sizes={sizes} /><i class="glow"></i></div>
+<div class="b" style={`--mx:${x * 100}%;--my:${y * 100}%;--gw:${w * 200}%;--gh:${h * 200}%${vt ? `;--vt:${vt}` : ''}`}><Photo name={nuit ? `nuit-${main}` : main} alt={alt} eager={eager} sizes={sizes} /><i class="glow"></i></div>

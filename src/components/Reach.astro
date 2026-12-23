@@ -1,48 +1,28 @@
 ---
-// Ouverture de la page Société : une ville au trait, de la maison à l'usine. La caméra recule quand la puissance monte.
-import Shot from './Shot.astro';
-import { burners, type Family } from '../data/products';
+// Ouverture de la page Société : quatre lumières grandissent sur l'horizon, de la maison à l'usine
+import Horizon from './Horizon.astro';
 import { dict, iso } from '../lib';
 interface Props { lang: string }
 const { lang } = Astro.props;
-const t = dict(lang), s = t.societe.reach, uses = t.product.uses, kw = (v: number) => (lang === 'ar' ? iso(`${v} kW`) : `${v} kW`);
-const shot = (f: Family) => burners.find((b) => b.family === f)!.shots[0];
-// kw : une puissance réelle du brûleur montré (MG3, ML10, MG20/Z-ZM, MG44)
-const steps = [{ use: uses.s, kw: 11, f: 'gas1' }, { use: uses.m, kw: 120, f: 'oil1' }, { use: uses.l, kw: 220, f: 'gasM' }, { use: uses.xl, kw: 550, f: 'gas34' }] as const;
-const grid = (x: number, y: number, nx: number, ny: number, dx: number, dy: number, w: number, h: number) => Array.from({ length: nx * ny }, (_, i) => ({ x: x + (i % nx) * dx, y: y + Math.floor(i / nx) * dy, w, h }));
-const star = (x: number) => Array.from({ length: 10 }, (_, i) => { const r = i % 2 ? 5.5 : 13, a = (Math.PI * i) / 5 - Math.PI / 2; return `${(x + r * Math.cos(a)).toFixed(1)},${(200 + r * Math.sin(a)).toFixed(1)}`; }).join(' ');
-const town = [
-  { win: [...grid(45, 716, 2, 1, 114, 0, 36, 36), { x: 107, y: 644, w: 26, h: 26 }], d: 'M20 800V676M220 676V800M0 692L120 600L240 692M172 640V592H196V658M100 800V736H140V800M132 768v4' },
-  { win: grid(336, 364, 4, 6, 64, 62, 36, 38), d: 'M310 800V330H590V800M302 330H598M418 330V298H482V330M420 800V744H480V800M450 744V800M330 748H400V790H330ZM500 748H570V790H500Z' },
-  { win: grid(686, 254, 7, 8, 54, 57, 30, 34), d: 'M660 800V222H1080V800M650 222H1090M800 222V176H940V222M752 752L772 730H968L988 752ZM800 752V800M940 752V800M870 752V800' },
-  { win: [...grid(1172, 606, 10, 1, 48, 0, 32, 40), ...grid(1672, 456, 3, 4, 60, 58, 38, 32)], d: 'M1150 800V562L1250 502V562L1350 502V562L1450 502V562L1550 502V562L1650 502V800M1650 420H1850V800M1700 420L1708 96H1742L1750 420M1705 150H1745M1703 200H1747M1776 420L1782 186H1808L1814 420M1780 236H1810M1330 800V694H1470V800M1330 720H1470M1330 746H1470M1330 772H1470' },
-];
+const t = dict(lang), s = t.societe.reach, uses = t.product.uses;
+// une puissance réelle du catalogue pour chaque usage (MG3, ML10, MG20/Z-ZM, MG44)
+const steps = ([[11, uses.s], [120, uses.m], [220, uses.l], [550, uses.xl]] as const).map(([kw, use], i) => ({ kw, use, t: s.steps[i] }));
 ---
-<section class="reach deep" data-reach data-kw={JSON.stringify(steps.map((x) => x.kw))}>
-  <script is:inline>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.currentScript.parentElement.classList.add('live');</script>
-  <div class="pin3">
-    <h1>{s.h1}</h1>
-    <svg class="sky" viewBox="-20 80 1890 740" aria-hidden="true"><g class="cam"><path class="gr" d="M-6000 800H8000" />{town.map((b, k) => <g class="bld" data-b={k}>{b.win.map((w, i) => <rect class="win" x={w.x} y={w.y} width={w.w} height={w.h} style={`--i:${(i * 7) % 11}`} />)}<path d={b.d} />{k === 2 && [830, 870, 910].map((x) => <polygon points={star(x)} />)}</g>)}</g></svg>
-    <p class="now" aria-hidden="true"><bdi><span class="roll" data-num>{steps[0].kw}</span> <span>kW</span></bdi></p>
-    <ol>{steps.map((x, i) => <li class:list={{ on: i === 0 }}><div class="ph" dir="ltr"><Shot shot={shot(x.f)} eager={i === 0} sizes="(min-width: 900px) 36vw, 64vw" /></div><h2>{s.steps[i]}</h2><p class="kwh">{kw(x.kw)}</p><p class="use">{x.use}</p></li>)}</ol>
-    <div class="end"><h2>{s.end}</h2><p>{s.endText}</p></div>
-    <div class="stops" role="group" aria-label={s.h1}>{s.steps.map((x, i) => <button type="button" aria-current={i === 0 ? 'step' : undefined}>{x}</button>)}</div>
-  </div>
+<section class="reach" data-zone="ciel">
+  <Horizon />
+  <div class="tx"><h1>{s.h1}</h1><p>{s.sub}</p></div>
+  <ol dir="ltr">{steps.map((x, i) => <li style={`--i:${i}`}><i aria-hidden="true"></i><h2 dir="auto">{x.t}</h2><p class="kw"><bdi>{x.kw} <span>kW</span></bdi></p><p class="use" dir="auto">{x.use}</p></li>)}</ol>
 </section>
-<script>import '../scripts/reach';</script>
 <style>
-  .pin3 { position: relative; overflow: hidden; } h1, .end h2 { font-size: clamp(2.3rem, 5.6vw, 5.2rem); line-height: 1.04; } :global([dir='rtl']) :is(h1, .end h2) { line-height: 1.3; font-size: clamp(2.2rem, 4.9vw, 4.5rem); }
-  .sky { overflow: visible; } .sky path, .sky polygon { fill: none; stroke: #fff; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; } .win { fill: #ffd98a; stroke: #fff; stroke-width: 1.5; vector-effect: non-scaling-stroke; } .use, .end p { font-size: var(--t-lg); } .kwh, .now { font-size: clamp(2.3rem, 4.2vw, 4.3rem); font-weight: 680; font-stretch: var(--wdth); letter-spacing: -.02em; line-height: 1.1; }
-
-  /* Sans mouvement : la ville entière, puis les quatre temps à lire */
-  .reach:not(:global(.live)) .pin3 { display: grid; gap: 2rem; padding: clamp(2rem, 5vw, 4.5rem) clamp(1.25rem, 4.5vw, 5rem); } .reach:not(:global(.live)) :is(.now, .stops) { display: none; } .reach:not(:global(.live)) ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem; } .reach:not(:global(.live)) .ph { height: 11rem; display: grid; align-items: end; margin-bottom: 1rem; } .reach:not(:global(.live)) .ph :global(img) { max-height: 11rem; } .reach:not(:global(.live)) .end h2 { font-size: var(--t-2xl); } .reach:not(:global(.live)) .kwh { font-size: var(--t-xl); }
-
-  .live { height: calc(100svh - var(--header) + 300svh); } .live .pin3 { position: sticky; top: var(--header); height: calc(100svh - var(--header)); min-height: 33rem; }
-  .live .sky { position: absolute; inset: 0; width: 100%; height: 100%; } .live .win { fill-opacity: 0; transition: fill-opacity .35s calc(var(--i) * 45ms); } .live :global(.bld.warm) .win { fill-opacity: 1; } .live :is(h1, .end, .now, .use, .stops) { position: absolute; z-index: 2; inset-inline: 5%; } .live :is(h2, .kwh):not(.end h2) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .live :is(h1, .end) { top: 4%; transition: opacity .25s; } .live .end { opacity: 0; visibility: hidden; } .live .end p { margin-top: .5rem; } .live:global(.fin) :is(h1, .now) { opacity: 0; } .live:global(.fin) .end { opacity: 1; visibility: visible; }
-  .live .now { top: 20.5%; transition: opacity .2s; } .live .now bdi { display: inline-flex; gap: .25em; } .live :global(.bld) { opacity: .2; transition: opacity .4s; } .live :global(.bld.cur), .live:global(.fin) :global(.bld) { opacity: 1; }
-  .live .use { top: 27.5%; max-width: 24rem; opacity: 0; transition: opacity .22s; } .live li.on .use { opacity: 1; } .live:global(.fin) .use { opacity: 0 !important; }
-  .live .ph { position: absolute; z-index: 1; left: 50%; bottom: 10.5%; width: min(64vw, 22rem); display: grid; justify-items: center; align-items: end; opacity: 0; transform: translateX(-50%) scale(.9); transform-origin: 50% 100%; transition: opacity .24s, transform .45s var(--ease); } .live li.on .ph { opacity: 1; transform: translateX(-50%); } .live:global(.fin) li.on .ph { transform: translateX(-50%) scale(.82); } .live .ph :global(img) { max-height: 25svh; } .live li.on :global(.glow) { opacity: .9; }
-  .stops { bottom: 1.5%; display: flex; justify-content: space-between; } .stops button { flex: 1 1 auto; min-height: 2.9rem; padding: .3rem .2rem; border: 0; background: none; color: #fff; font-weight: 620; position: relative; } .stops button::after { content: ''; position: absolute; inset: auto 0 .35rem; height: 3px; background: #fff; transform: scaleX(0); transition: transform .28s var(--ease); } .stops button[aria-current]::after, .live:global(.fin) .stops button::after { transform: none; } .stops button:hover::after { transform: scaleX(.35); } .stops button[aria-current]:hover::after { transform: none; }
-  @media (min-width: 900px) { .live :is(h1, .end, .now, .use, .stops) { inset-inline: clamp(1.5rem, 4.5vw, 5rem) auto; } .live :is(h1, .end) { top: 8%; width: 40%; } .live .end { width: 62%; } .live .now { top: 41%; } .live .use { top: 51%; max-width: 19rem; } .live .ph { width: 32vw; bottom: 7%; } .live .ph :global(img) { max-height: 40svh; } .stops { bottom: 5%; gap: 1.6rem; } .stops button { flex: none; } }
+  .reach { --sol: clamp(15rem, 37svh, 21rem); --arc: 60rem; --terre: #fff; position: relative; min-height: max(36rem, calc(100svh - var(--header))); overflow: hidden; background: linear-gradient(#00004f, var(--blue) 70%); color: #fff; } :global([data-tete]) .reach, :global(html[data-ciel]) .reach { margin-top: calc(-1 * var(--header)); min-height: max(36rem, 100svh); padding-top: var(--header); }
+  .tx { position: relative; padding: clamp(1.5rem, 7svh, 5rem) 1.25rem 0; text-align: center; } h1 { font-size: clamp(2.7rem, 6.8vw, 6.4rem); line-height: 1.06; } :global([dir='rtl']) h1 { font-size: clamp(2.5rem, 5.6vw, 5.2rem); line-height: 1.35; } .tx p { margin: clamp(.8rem, 2.4svh, 1.6rem) auto 0; font-size: var(--t-lg); color: #dfe0f7; text-wrap: balance; }
+  ol { position: absolute; inset: calc(100% - var(--sol)) 0 0; } li { position: absolute; left: var(--x); top: calc(var(--arc) / 2 * var(--y)); width: 13rem; margin-left: -6.5rem; display: grid; justify-items: center; text-align: center; color: var(--ink); }
+  /* place de chaque lumière sur l'ellipse : largeur de l'arc 164 % en paysage, 250 % en portrait */
+  li:nth-child(1) { --x: 14%; --y: .1010; --d: 7rem; } li:nth-child(2) { --x: 38%; --y: .0108; --d: 10rem; } li:nth-child(3) { --x: 62%; --y: .0108; --d: 14rem; } li:nth-child(4) { --x: 86%; --y: .1010; --d: 20rem; }
+  li i { position: absolute; top: 0; left: 50%; width: var(--d); height: var(--d); translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, #fff 0 9%, #ffe2b8cc 14%, #ffb05c66 34%, #ff8a3414 70%, transparent); pointer-events: none; }
+  li > :not(i) { position: relative; } h2 { order: 2; font-size: var(--t-lg); font-weight: 500; letter-spacing: 0; margin-top: .2rem; } .kw { order: 1; margin-top: 2.1rem; font-size: clamp(2rem, 3.4vw, 3.3rem); font-weight: 300; letter-spacing: -.03em; line-height: 1.1; font-variant-numeric: proportional-nums; white-space: nowrap; } .use { order: 3; color: var(--ink-2); font-size: 1rem; line-height: 1.4; margin-top: .15rem; }
+  @media (max-width: 760px), (max-aspect-ratio: 1/1) { .reach { --arc: 40rem; --sol: clamp(13rem, 34svh, 24rem); } li { width: 24vw; margin-left: -12vw; } li:nth-child(1) { --x: 12.5%; --y: .0461; --d: 4.6rem; } li:nth-child(2) { --x: 37.5%; --y: .0050; --d: 6.4rem; } li:nth-child(3) { --x: 62.5%; --y: .0050; --d: 8.6rem; } li:nth-child(4) { --x: 87.5%; --y: .0461; --d: 12rem; } .kw { margin-top: 1.7rem; font-size: 1.75rem; } .kw span { display: block; font-size: 1.05rem; letter-spacing: 0; font-weight: 400; } h2 { font-size: .95rem; } }
+  @media (max-width: 760px) { .use { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+  @media (max-height: 560px) and (min-aspect-ratio: 1/1) { .reach { --sol: 11.5rem; } .tx { padding-top: .6rem; } h1 { font-size: 2.6rem; } }
+  @media (prefers-reduced-motion: no-preference) { li i { animation: allume 1.1s calc(.7s + var(--i) * .38s) var(--ease) backwards; } @keyframes allume { from { opacity: 0; scale: .2; } } }
 </style>

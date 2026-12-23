@@ -1,0 +1,10 @@
+---
+// L'horizon bleu, blanc, rouge : une lueur, un fil de lumière, un sol. Réglages par --sol (hauteur), --terre (couleur du sol).
+---
+<div class="sky" aria-hidden="true"><i class="halo"></i><i class="fil"></i><i class="sol"></i></div>
+<style>
+  .sky { position: absolute; inset: 0; overflow: hidden; } .sky i { position: absolute; left: -32%; right: -32%; top: calc(100% - var(--sol)); height: var(--arc); border-radius: 50%; }
+  .sol { background: var(--terre); } .halo, .fil { background: linear-gradient(90deg, transparent 21%, #4a63ff 31%, #fff 45% 55%, #ff2436 69%, transparent 79%); } .fil { margin-top: -4px; } .halo { margin-top: -1.6rem; filter: blur(34px); opacity: .8; }
+  @media (max-width: 760px), (max-aspect-ratio: 1/1) { .sky i { left: -75%; right: -75%; } .halo, .fil { background-image: linear-gradient(90deg, transparent 27%, #4a63ff 35%, #fff 46% 54%, #ff2436 65%, transparent 73%); } }
+  @media (prefers-reduced-motion: no-preference) { .halo, .fil { animation: lueur 2.2s .15s cubic-bezier(.3, .1, .2, 1) backwards; } @keyframes lueur { from { clip-path: inset(-20% 50%); } to { clip-path: inset(-20% 0); } } }
+</style>

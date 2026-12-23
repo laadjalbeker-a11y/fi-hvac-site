@@ -1,11 +1,11 @@
 ---
 import '../styles/global.css';
-import archivo from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import outfit from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
 import cairo from '@fontsource-variable/cairo/files/cairo-arabic-wght-normal.woff2?url';
 import site from '../config/site.json';
 import { dict, hreflang, langName, langs, link, routes, type Lang } from '../lib';
-interface Props { lang: Lang; title: string; desc: string; path?: string; noindex?: boolean; cta?: boolean; schema?: object[]; image?: string; section?: string; night?: boolean }
-const { lang, title, desc, path = '', noindex = false, cta = true, schema = [], image = '/partage.jpg', section = '', night = false } = Astro.props;
+interface Props { lang: Lang; title: string; desc: string; path?: string; noindex?: boolean; cta?: boolean; schema?: object[]; image?: string; section?: string; night?: boolean; ciel?: boolean }
+const { lang, title, desc, path = '', noindex = false, cta = true, schema = [], image = '/partage.jpg', section = '', night = false, ciel = false } = Astro.props;
 const t = dict(lang);
 const abs = (l: string) => site.url + link(l, path);
 const nav = (Object.keys(routes) as (keyof typeof routes)[]).map((k) => ({ k, href: link(lang, routes[k]), label: t.nav[k], on: section === k }));
@@ -15,7 +15,7 @@ const org = {
 };
 ---
 <!doctype html>
-<html lang={lang} dir={t.dir} class={night ? 'night' : undefined}>
+<html lang={lang} dir={t.dir} class={night ? 'night' : ciel ? 'ciel' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -26,17 +26,18 @@ const org = {
     <meta property="og:title" content={title} /><meta property="og:description" content={desc} /><meta property="og:type" content="website" /><meta property="og:url" content={abs(lang)} /><meta property="og:image" content={site.url + image} /><meta property="og:locale" content={{ fr: 'fr_DZ', en: 'en_US', ar: 'ar_DZ' }[lang]} />
     <meta name="theme-color" content={night ? '#050506' : '#000091'} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={outfit} as="font" type="font/woff2" crossorigin />
     {lang === 'ar' && <link rel="preload" href={cairo} as="font" type="font/woff2" crossorigin />}
     {[org, ...schema].map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
     <script is:inline>addEventListener('pagereveal', (e) => { if (/\/nouveautes\//.test(window.navigation?.activation?.from?.url || document.referrer)) e.viewTransition?.types?.add('jour'); });</script>
+    {ciel && <script is:inline>document.documentElement.dataset.tete = 'ciel'; document.documentElement.dataset.ciel = '';</script>}
     <slot name="head" />
   </head>
   <body>
     <a class="skip" href="#contenu">{t.nav.passer}</a>
     <header class="head">
       <div class="wrap">
-        <a class="logo" href={link(lang)} aria-label={`FI HVAC, ${t.nav.accueil}`}><img src={night ? '/logo-blanc.svg' : '/logo-court.svg'} width="259" height="68" alt="" /></a>
+        <a class="logo" href={link(lang)} aria-label={`FI HVAC, ${t.nav.accueil}`}>{ciel ? <><img class="jour" src="/logo-court.svg" width="259" height="68" alt="" /><img class="soir" src="/logo-blanc.svg" width="259" height="68" alt="" /></> : <img src={night ? '/logo-blanc.svg' : '/logo-court.svg'} width="259" height="68" alt="" />}</a>
         <nav class="nav" aria-label={t.nav.principal}><ul>{nav.map((i) => <li><a href={i.href} aria-current={i.on ? 'page' : undefined}>{i.label}</a></li>)}</ul></nav>
         <ul class="langs" dir="ltr">{langs.map((l) => <li><a href={link(l, path)} lang={l} hreflang={l} aria-label={langName[l][1]} aria-current={l === lang ? 'true' : undefined} data-lang>{langName[l][0]}</a></li>)}</ul>
         <a class="btn" href={link(lang, 'devis')}>{t.nav.devisCourt}</a>
@@ -67,6 +68,12 @@ const org = {
     <script>
       // changer de langue garde la capacité choisie et l'endroit de la page
       document.querySelectorAll<HTMLAnchorElement>('[data-lang]').forEach((a) => a.addEventListener('click', () => { a.search = location.search; a.hash = location.hash; }));
+      // sur le ciel, le menu prend la couleur de ce qui passe dessous
+      if (document.documentElement.dataset.tete) {
+        const zones = [...document.querySelectorAll<HTMLElement>('main [data-zone]')], ligne = () => document.querySelector<HTMLElement>('.head')!.offsetHeight - 2;
+        const voir = () => { const y = ligne(), z = zones.find((e) => { const r = e.getBoundingClientRect(); return r.top <= y && r.bottom > y; }), v = z?.dataset.zone, d = document.documentElement.dataset; if (d.tete !== v) { if (v) d.tete = v; else delete d.tete; } };
+        addEventListener('scroll', voir, { passive: true }); addEventListener('resize', voir); voir();
+      }
       const menu = document.querySelector<HTMLDetailsElement>('.menu');
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu?.open) { menu.open = false; menu.querySelector('summary')?.focus(); } });
       document.addEventListener('click', (e) => { if (menu?.open && !menu.contains(e.target as Node)) menu.open = false; });
