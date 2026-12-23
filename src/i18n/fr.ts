@@ -43,7 +43,7 @@ const fr = {
       gaz: { t: 'Brûleurs gaz', d: 'Pour les chaudières raccordées au gaz naturel. Dix modèles de 11 à 550 kW, à une allure, à deux allures ou modulants.', cta: 'Voir les brûleurs gaz', alt: 'Brûleur gaz FI HVAC modulant avec sa rampe gaz' },
     },
     access: {
-      produits: 'Brûleurs, pompes, électrovannes et sondes de température.',
+      produits: 'Brûleurs, pompes et électrovannes.',
       societe: 'Qui nous sommes et avec qui nous travaillons.',
       documentation: 'Les fiches techniques en PDF et la lecture des références.',
       contact: 'Conseil, assistance, formulaires et coordonnées.',
@@ -112,8 +112,8 @@ const fr = {
     uses: { s: 'Maisons, villas, petits commerces', m: 'Grandes villas, petits immeubles, commerces', l: 'Immeubles, hôtels, équipements collectifs', xl: 'Grands bâtiments, petite et moyenne industrie' },
   },
   shop: {
-    title: 'Produits : brûleurs, pompes, électrovannes | FI HVAC', desc: 'Les produits FI HVAC : brûleurs gaz et mazout de 11 à 550 kW, pompes, électrovannes et sondes de température. Devis sur demande.',
-    h1: 'Produits', nav: 'Familles de produits', burners: 'Brûleurs', fioul: 'Mazout', gaz: 'Gaz', pumps: 'Pompes', valves: 'Électrovannes', probes: 'Sondes de température', news: 'Nouveautés', soon: 'Bientôt',
+    title: 'Produits : brûleurs, pompes, électrovannes | FI HVAC', desc: 'Les produits FI HVAC : brûleurs gaz et mazout de 11 à 550 kW, pompes et électrovannes. Devis sur demande.',
+    h1: 'Produits', nav: 'Familles de produits', burners: 'Brûleurs', fioul: 'Mazout', gaz: 'Gaz', pumps: 'Pompes', valves: 'Électrovannes', news: 'Nouveautés', soon: 'Bientôt',
     mode: { oil1: 'Une allure', oil2: 'Deux allures', gas1: 'Une allure', gasM: 'Deux allures ou modulant', gas34: 'Deux allures ou modulant' } as Record<string, string>,
     full: { oil1: 'Brûleur mazout ML', oil2: 'Brûleur mazout ML 34-44', gas1: 'Brûleur gaz MG', gasM: 'Brûleur gaz MG Z-ZM', gas34: 'Brûleur gaz MG 34-44' } as Record<string, string>,
     pump: 'Pompe pour brûleur mazout', valve: ['Électrovanne mazout', 'Électrovanne gaz'], ask: 'Demander un devis',

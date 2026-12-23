@@ -90,7 +90,7 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | `home.ranges.gaz.d` | Pour les chaudières raccordées au gaz naturel. Dix modèles de 11 à 550 kW, à une allure, à deux allures ou modulants. | للمراجل الموصولة بالغاز الطبيعي. عشرة طرازات من 11 إلى 550 kW، بمرحلة واحدة أو مرحلتين أو بتعديل مستمر. |
 | `home.ranges.gaz.cta` | Voir les brûleurs gaz | تصفّح حارقات الغاز |
 | `home.ranges.gaz.alt` | Brûleur gaz FI HVAC modulant avec sa rampe gaz | حارق غاز FI HVAC بتعديل مستمر مع خط الغاز |
-| `home.access.produits` | Brûleurs, pompes, électrovannes et sondes de température. | الحارقات والمضخات والصمامات الكهربائية ومجسات الحرارة. |
+| `home.access.produits` | Brûleurs, pompes et électrovannes. | الحارقات والمضخات والصمامات الكهربائية. |
 | `home.access.societe` | Qui nous sommes et avec qui nous travaillons. | من نحن ومع من نعمل. |
 | `home.access.documentation` | Les fiches techniques en PDF et la lecture des références. | البطاقات التقنية بصيغة PDF وطريقة قراءة المراجع. |
 | `home.access.contact` | Conseil, assistance, formulaires et coordonnées. | الاستشارة والمساعدة والنماذج ومعلومات الاتصال. |
@@ -239,7 +239,7 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | Repère | Français | العربية |
 |---|---|---:|
 | `shop.title` | Produits : brûleurs, pompes, électrovannes \| FI HVAC | المنتجات: حارقات ومضخات وصمامات كهربائية \| FI HVAC |
-| `shop.desc` | Les produits FI HVAC : brûleurs gaz et mazout de 11 à 550 kW, pompes, électrovannes et sondes de température. Devis sur demande. | منتجات FI HVAC: حارقات غاز ومازوت من 11 إلى 550 kW، ومضخات، وصمامات كهربائية، ومجسات حرارة. عرض سعر عند الطلب. |
+| `shop.desc` | Les produits FI HVAC : brûleurs gaz et mazout de 11 à 550 kW, pompes et électrovannes. Devis sur demande. | منتجات FI HVAC: حارقات غاز ومازوت من 11 إلى 550 kW، ومضخات، وصمامات كهربائية. عرض سعر عند الطلب. |
 | `shop.h1` | Produits | المنتجات |
 | `shop.nav` | Familles de produits | عائلات المنتجات |
 | `shop.burners` | Brûleurs | الحارقات |
@@ -247,7 +247,6 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | `shop.gaz` | Gaz | غاز |
 | `shop.pumps` | Pompes | المضخات |
 | `shop.valves` | Électrovannes | الصمامات الكهربائية |
-| `shop.probes` | Sondes de température | مجسات الحرارة |
 | `shop.news` | Nouveautés | منتجات جديدة |
 | `shop.soon` | Bientôt | قريبًا |
 | `shop.mode.oil1` | Une allure | مرحلة واحدة |

@@ -7,7 +7,7 @@ import { burnerPath, dict, langPaths, link, strip, type Lang } from '../../../li
 import site from '../../../config/site.json';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang, t = dict(lang).shop, l = dict(lang).list;
-const fams = [['bruleurs', t.burners], ['pompes', t.pumps], ['electrovannes', t.valves], ['sondes', t.probes], ['nouveautes', t.news]];
+const fams = [['bruleurs', t.burners], ['pompes', t.pumps], ['electrovannes', t.valves], ['nouveautes', t.news]];
 const gaz = burners.filter((b) => b.fuel === 'gaz'), fioul = burners.filter((b) => b.fuel === 'fioul');
 const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: strip(t.burners), itemListElement: [...gaz, ...fioul].map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: strip(t.full[b.family]), url: site.url + link(lang, burnerPath(b)) })) }];
 ---
@@ -22,7 +22,6 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: s
     <section id="pompes" class="pumps"><h2>{t.pumps}</h2><ul>{[1, 2, 3, 4].map((k) => <li><Photo name={`pompe-${k}`} alt={k === 1 ? t.pump : ''} sizes="(min-width: 900px) 15vw, 42vw" /></li>)}</ul><a class="btn" href={link(lang, 'devis')}>{t.ask}<span class="sr">, {t.pumps}</span></a></section>
     <section id="electrovannes" class="valves"><h2>{t.valves}</h2><ul>{t.valve.map((v, k) => <li><Photo name={`electrovanne-${k + 1}`} alt="" sizes="(min-width: 900px) 15vw, 42vw" /><span>{v}</span></li>)}</ul><a class="btn" href={link(lang, 'devis')}>{t.ask}<span class="sr">, {t.valves}</span></a></section>
   </div>
-  <section id="sondes" class="wrap line"><h2>{t.probes}</h2><a class="btn" href={link(lang, 'devis')}>{t.ask}<span class="sr">, {t.probes}</span></a></section>
   <section id="nouveautes" class="news"><div class="wrap line"><h2>{t.news}</h2><p>{t.soon}</p></div></section>
 </Base>
 <script>
@@ -36,7 +35,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: s
   .modes { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1.2rem clamp(2rem, 6vw, 6rem); padding-block: clamp(2.8rem, 6vw, 5.5rem); }
   .parts { display: grid; grid-template-columns: 1.7fr 1fr; } .parts section { display: grid; align-content: space-between; justify-items: start; gap: 2rem; padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 4.4vw, 4.8rem); } .pumps { background: var(--steel-100); } .valves { background: var(--steel-200); }
   .parts ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem clamp(1rem, 2.4vw, 2.6rem); width: 100%; } .valves ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .parts li { display: grid; gap: 1rem; align-content: end; justify-items: center; text-align: center; font-weight: 600; line-height: 1.35; } .parts :global(picture) { display: contents; } .parts :global(img) { height: clamp(9rem, 14vw, 13rem); width: auto; max-width: 100%; object-fit: contain; }
-  .line { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.1rem 2rem; padding-block: clamp(2.8rem, 5vw, 4.5rem); } .news { background: var(--steel-100); } .news p { font-size: var(--t-2xl); font-weight: 680; font-stretch: var(--wdth); letter-spacing: var(--track); color: var(--red); line-height: var(--lh-head); }
+  .line { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.1rem 2rem; padding-block: clamp(2.8rem, 5vw, 4.5rem); } .news p { font-size: var(--t-2xl); font-weight: 680; font-stretch: var(--wdth); letter-spacing: var(--track); color: var(--red); line-height: var(--lh-head); }
   @media (max-width: 899px) { .modes { grid-template-columns: minmax(0, 1fr); } .row { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; } .parts { grid-template-columns: minmax(0, 1fr); } .parts ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 600px) and (max-width: 899px) { .row { grid-template-columns: repeat(2, minmax(0, 1fr)); --ph: 30vw; } .row:not(.two) > :global(li:first-child) { grid-column: 1 / -1; --ph: 42vw; } .pumps ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 </style>
