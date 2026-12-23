@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Maquette B, Le curseur</title><meta name="robots" content="noindex"><link rel="icon" href="/public/favicon.svg"><link rel="stylesheet" href="commun.css">
+<style>
+  .play { position: relative; height: calc(100svh - var(--head)); min-height: 36rem; overflow: hidden; color: var(--fg); transition: color .3s; touch-action: pan-y; user-select: none; }
+  .shots { position: absolute; inset: 0; isolation: isolate; }
+  .scene { position: absolute; inset: 0; background: var(--bg); visibility: hidden; } .scene.on { visibility: visible; }
+  .pic { position: absolute; inset: 31% 4% 27%; display: grid; place-items: center; transform: translate(calc(var(--dx, 0) * 34px), calc(var(--dy, 0) * 20px)); } .pic img { max-height: 41svh; }
+  .num { position: absolute; inset: 15% auto auto 3%; font-size: 45vw; color: var(--num); transition: color .4s; transform: translate(calc(var(--dx, 0) * -50px), calc(var(--dy, 0) * -28px)); }
+  .top { position: absolute; z-index: 3; inset: 4.5% 5% auto; display: flex; justify-content: space-between; align-items: start; gap: 1rem; pointer-events: none; } .top h1 { font-size: 1.5rem; max-width: 15ch; line-height: 1.15; }
+  .who { position: absolute; z-index: 3; inset: auto 5% 8.6rem; display: flex; align-items: end; justify-content: space-between; gap: 1rem; } .who strong { display: block; font-size: 2rem; line-height: 1; font-stretch: 108%; letter-spacing: -.02em; white-space: nowrap; } .who span { font-size: 1.0625rem; } .who .btn { white-space: nowrap; }
+  .rail { position: absolute; z-index: 4; inset: auto 0 0; height: 7.4rem; cursor: grab; touch-action: none; overflow: hidden; } .rail:active { cursor: grabbing; } .rail svg { position: absolute; left: 50%; top: 0; height: 100%; overflow: visible; will-change: transform; } .rail line { stroke: currentColor; } .rail text { fill: currentColor; font: 560 15px 'Archivo FI'; text-anchor: middle; } .mark { position: absolute; left: 50%; top: 0; bottom: 2.4rem; width: 3px; margin-left: -1.5px; background: var(--red); } [data-tone^='oil'] .mark { background: #ff5d70; } .rail input { position: absolute; inset: 0; width: 100%; opacity: 0; pointer-events: none; } .rail:has(:focus-visible) { outline: 3px solid currentColor; outline-offset: -4px; }
+  .rest { padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 4rem); display: grid; gap: .3rem; } details { border-bottom: 1px solid #cdd4db; } summary { cursor: pointer; font-size: clamp(1.4rem, 3vw, 2.2rem); font-weight: 660; font-stretch: 106%; padding: 1.2rem 0; list-style: none; display: flex; justify-content: space-between; } summary::after { content: '+'; font-weight: 400; transition: rotate .2s; } details[open] summary::after { rotate: 45deg; } details ul { list-style: none; padding: 0 0 1.5rem; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .3rem 1rem; } details li button { border: 0; background: none; padding: .35rem 0; cursor: pointer; opacity: .55; } details li.on button { opacity: 1; font-weight: 680; color: var(--blue); } details label { display: block; padding-bottom: 1.5rem; } details input { display: block; margin-top: .4rem; min-height: 3rem; width: 12rem; border: 1px solid #8792a0; border-radius: 4px; padding: 0 .8rem; }
+  @media (min-width: 900px) { .top { inset: 6% clamp(1rem, 4vw, 4rem) auto; } .top h1 { font-size: 2.1rem; } .num { font-size: 33vw; inset: auto auto 21% 2.4%; } .pic { inset: 5% 5% 22% 40%; } .pic img { max-height: 66svh; } .who { inset: auto clamp(1rem, 4vw, 4rem) 9.6rem; } .who strong { font-size: 3.4rem; } }
+</style></head><body>
+<header class="head"><img src="/public/logo-court.svg" alt="FI HVAC"><nav><a href="#">Société</a><a href="#">Brûleurs fioul</a><a href="#">Brûleurs gaz</a><a href="#">Documentation</a><a href="#">Services</a><a href="#">Contact</a></nav><a class="t" href="#">العربية</a><a class="btn" href="#">Devis</a><a class="t menu" href="#">Menu</a></header>
+<main>
+  <section class="play" aria-label="Trouver un brûleur par la puissance"><div class="shots"></div>
+    <div class="top"><h1>Brûleurs fioul et gaz pour chaudières de 11 à 550 kW</h1></div>
+    <div class="who"><p aria-live="polite"><strong></strong><span></span></p><a class="btn" href="#">Voir la fiche</a></div>
+    <div class="rail"><svg width="1" height="118" aria-hidden="true"></svg><i class="mark"></i><input type="range" min="0" max="1000" value="860" aria-label="Puissance à fournir"></div>
+  </section>
+  <section class="rest"><details><summary>Les 17 modèles</summary><ul></ul></details><details><summary>Contre-pression du foyer</summary><label>En mbar (facultatif)<input type="number" step="0.1"></label></details></section>
+  <section class="end"><h2>Une chaudière à équiper ?</h2><a class="btn" href="#">Demander un devis</a></section>
+</main><footer></footer>
+<script type="module">
+  import { S, P, burner, roller, depth, mouth, calm, pos, val, best, hits } from './commun.js';
+  const play = document.querySelector('.play'), box = document.querySelector('.shots'), keys = Object.keys(S), rail = document.querySelector('.rail'), svg = rail.querySelector('svg'), rg = rail.querySelector('input'), name = document.querySelector('.who strong'), rng = document.querySelector('.who span'), ul = document.querySelector('ul');
+  box.innerHTML = keys.map((k, i) => `<div class="scene" data-k="${k}" data-tone="${S[k].tone}"><div class="num roll"></div><div class="pic">${burner(k, true)}</div></div>`).join('');
+  const sets = [...box.querySelectorAll('.num')].map(roller), set = (n) => sets.forEach((f) => f(n));
+  const sc = [...box.children], L = () => Math.max(1500, innerWidth * 1.7);
+  // Règle graduée en kW : on la fait glisser sous le repère rouge
+  const ruler = () => { const W = L(), t = []; for (const k of [11, 12, 14, 16, 18, 20, 25, 30, 35, 40, 50, 60, 70, 80, 90, 100, 120, 140, 160, 180, 200, 250, 300, 350, 400, 450, 500, 550]) { const x = pos(k) * W, big = [11, 20, 35, 60, 100, 200, 350, 550].includes(k); t.push(`<line x1="${x}" x2="${x}" y1="0" y2="${big ? 46 : 24}" stroke-width="${big ? 2.5 : 1.5}" opacity="${big ? 1 : 0.55}"/>${big ? `<text x="${x}" y="72">${k}</text>` : ''}`); } svg.innerHTML = t.join(''); };
+  let p = 0.86, cur = -1, z = 1, anim, v = 0, raf = 0;
+  const show = (i) => {
+    if (i === cur) return; const old = cur; cur = i; const el = sc[i], tone = el.dataset.tone; play.dataset.tone = tone;
+    const settle = () => sc.forEach((s, j) => { s.classList.toggle('on', j === cur); s.classList.toggle('lit', j === cur); }); anim?.cancel();
+    if (old < 0 || calm) return settle(); const [x, y] = mouth(play, sc[old]); el.style.zIndex = ++z; el.classList.add('on');
+    anim = el.animate([{ clipPath: `circle(0 at ${x}px ${y}px)` }, { clipPath: `circle(150vmax at ${x}px ${y}px)` }], { duration: 620, easing: 'cubic-bezier(.4, 0, .2, 1)' }); el.querySelector('.b').animate([{ transform: 'scale(.7)' }, { transform: 'none' }], { duration: 620, easing: 'cubic-bezier(.2, .8, .2, 1)' }); anim.onfinish = settle;
+  };
+  const draw = () => { const kw = Math.round(val(p)), m = best(kw) ?? P[0]; svg.style.transform = `translateX(${-p * L()}px)`; set(kw); rg.value = p * 1000; rg.setAttribute('aria-valuetext', `${kw} kW, ${m.ref}`); if (name.textContent !== m.ref) { name.textContent = m.ref; rng.textContent = `${m.fuel === 'gaz' ? 'Gaz' : 'Fioul'}, ${m.low ? m.low + '/' : ''}${String(m.min).replace('.', ',')}–${String(m.max).replace('.', ',')}\u00a0kW`; show(keys.indexOf(m.fam)); const h = hits(kw); [...ul.children].forEach((l, i) => l.classList.toggle('on', h.includes(P[i]))); } };
+  const move = (q) => { p = Math.min(1, Math.max(0, q)); draw(); };
+  const glide = (to) => { cancelAnimationFrame(raf); const f = p, t0 = performance.now(), d = calm ? 0 : 650; const s = (n) => { const k = d ? Math.min(1, (n - t0) / d) : 1; move(f + (to - f) * (1 - (1 - k) ** 3)); if (k < 1) raf = requestAnimationFrame(s); }; raf = requestAnimationFrame(s); };
+  // Glisser avec élan, sur la règle ou sur la photo
+  let drag = null; const down = (e) => { if (e.target.closest('a')) return; cancelAnimationFrame(raf); drag = { x: e.clientX, p, id: e.pointerId, t: performance.now(), on: e.currentTarget === rail }; v = 0; };
+  const mv = (e) => { if (!drag) return; const dx = e.clientX - drag.x; if (!drag.on) { if (Math.abs(dx) < 8) return; drag.on = true; } try { play.setPointerCapture(drag.id); } catch {} const q = drag.p - dx / L(), n = performance.now(); v = 0.7 * v + 0.3 * ((q - p) / Math.max(1, n - drag.t)); drag.t = n; move(q); };
+  const up = () => { if (!drag) return; const was = drag.on; drag = null; if (!was || calm) return; let t = performance.now(); const s = (n) => { const dt = n - t; t = n; v *= 0.994 ** dt; move(p + v * dt); if (Math.abs(v) > 0.00002) raf = requestAnimationFrame(s); }; raf = requestAnimationFrame(s); };
+  rail.addEventListener('pointerdown', (e) => { e.stopPropagation(); down(e); }); play.addEventListener('pointerdown', down); play.addEventListener('pointermove', mv); play.addEventListener('pointerup', up); play.addEventListener('pointercancel', up); play.addEventListener('dragstart', (e) => e.preventDefault());
+  rg.addEventListener('input', () => move(rg.value / 1000));
+  ul.innerHTML = P.map((m) => `<li><button type="button">${m.ref}</button></li>`).join(''); [...ul.children].forEach((l, i) => l.addEventListener('click', () => { scrollTo({ top: 0, behavior: 'smooth' }); glide(pos(Math.sqrt(P[i].min * P[i].max))); }));
+  ruler(); draw(); addEventListener('resize', () => { ruler(); draw(); }); depth(play);
+</script></body></html>

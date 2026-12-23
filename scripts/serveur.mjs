@@ -14,4 +14,4 @@ export const serve = (dir, port = 0) => new Promise((ok) => {
     if (['.html', '.css', '.js', '.svg', '.xml'].includes(e)) { r.writeHead(code, { ...h, 'Content-Encoding': 'gzip' }); createReadStream(f).pipe(createGzip()).pipe(r); } else { r.writeHead(code, h); createReadStream(f).pipe(r); }
   }).listen(port, '127.0.0.1', () => ok({ url: `http://127.0.0.1:${s.address().port}`, close: () => s.close() }));
 });
-if (process.argv[1]?.endsWith('serveur.mjs')) console.log((await serve('dist', 4321)).url);
+if (process.argv[1]?.endsWith('serveur.mjs')) console.log((await serve(process.argv[2] ?? 'dist', Number(process.argv[3] ?? 4321))).url);

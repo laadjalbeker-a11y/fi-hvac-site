@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Maquette A, La traversée</title><meta name="robots" content="noindex"><link rel="icon" href="/public/favicon.svg"><link rel="stylesheet" href="commun.css">
+<style>
+  .track { height: calc((100svh - var(--head)) + 4 * 58svh); } .stage { position: sticky; top: var(--head); height: calc(100svh - var(--head)); overflow: hidden; touch-action: pan-y; }
+  .scene { position: absolute; inset: 0; background: var(--bg); color: var(--fg); overflow: hidden; } .scene + .scene { clip-path: circle(0); }
+  .big { position: absolute; inset: auto -2% 6% auto; color: var(--num); font-size: 47vw; font-weight: 760; font-stretch: 116%; letter-spacing: -.04em; line-height: .8; transform: translate(calc(var(--dx, 0) * -46px), calc(var(--dy, 0) * -26px)); }
+  .txt { position: absolute; z-index: 2; inset: 7% 5% auto; } .txt h1, .txt h2 { font-size: clamp(2.2rem, 9.6vw, 3.1rem); max-width: 12ch; } .txt .kw { font-size: 1.5rem; font-weight: 560; margin-top: .4rem; } .txt .btn { margin-top: 1.4rem; }
+  .pic { position: absolute; inset: 40% 4% 13%; display: grid; place-items: center; transform: translate(calc(var(--dx, 0) * 30px), calc(var(--dy, 0) * 18px)); } .pic .b { transform-origin: var(--mx) var(--my); } .pic img { max-height: 46svh; }
+  .dots { position: absolute; z-index: 5; inset: auto 0 0; display: flex; justify-content: center; gap: .2rem; padding-bottom: .4rem; } .dots button { border: 0; background: none; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; cursor: pointer; } .dots button::before { content: ''; width: .6rem; height: .6rem; border-radius: 1rem; background: currentColor; opacity: .35; transition: width .22s var(--ease), opacity .22s; } .dots [aria-current='true']::before { width: 1.9rem; opacity: 1; } .dots { color: var(--ink); transition: color .2s; } .dots.w { color: #fff; }
+  .sel { min-height: calc(100svh - var(--head)); padding: clamp(2.5rem, 7vw, 6rem) clamp(1rem, 4vw, 4rem); display: grid; align-content: center; gap: 1.4rem; } .sel h2 { font-size: clamp(2.2rem, 6vw, 4.6rem); } .read { display: flex; align-items: baseline; gap: .6rem; font-size: clamp(6rem, 25vw, 15rem); color: var(--blue); } .read small { font-size: 1.6rem; font-weight: 600; } input[type=range] { width: 100%; height: 2.75rem; accent-color: var(--red); cursor: ew-resize; } .ans { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 2rem; } .ans strong { font-size: 1.6rem; } summary { cursor: pointer; font-weight: 600; padding: .7rem 0; } details ul { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .3rem 1rem; } details li { opacity: .5; } details li.on { opacity: 1; font-weight: 680; color: var(--blue); }
+  .more { display: flex; flex-wrap: wrap; gap: 0 2.5rem; } .more details[open] { flex-basis: 100%; } .more label input { display: block; margin-top: .4rem; min-height: 3rem; width: 12rem; border: 1px solid #8792a0; border-radius: 4px; padding: 0 .8rem; }
+  @media (min-width: 900px) { .txt { inset: 0 auto 0 clamp(1rem, 4vw, 4rem); width: 36%; display: grid; align-content: center; justify-items: start; } .txt h1, .txt h2 { font-size: clamp(2.8rem, 4.7vw, 4.8rem); } .txt .kw { font-size: 2.2rem; } .pic { inset: 4% 3% 9% 38%; } .pic img { max-height: 72svh; } .big { font-size: 38vw; inset-block-end: 7%; } }
+  @media (prefers-reduced-motion: reduce) { .track { height: auto; } .stage { position: static; height: auto; } .scene { position: relative; height: 90svh; clip-path: none !important; } .dots { display: none; } }
+</style></head><body>
+<header class="head"><img src="/public/logo-court.svg" alt="FI HVAC"><nav><a href="#">Société</a><a href="#">Brûleurs fioul</a><a href="#">Brûleurs gaz</a><a href="#">Documentation</a><a href="#">Services</a><a href="#">Contact</a></nav><a class="t" href="#">العربية</a><a class="btn" href="#">Devis</a><a class="t menu" href="#">Menu</a></header>
+<main>
+  <section class="track" aria-label="Séries de brûleurs"><div class="stage" tabindex="0"></div></section>
+  <section class="sel" id="sel"><h2>Quel brûleur pour votre chaudière ?</h2>
+    <div class="read"><span class="roll"></span><small>kW</small></div>
+    <input type="range" min="0" max="1000" value="611" aria-label="Puissance à fournir">
+    <div class="ans"><strong></strong><a class="btn" href="#">Demander un devis</a></div>
+    <div class="more"><details><summary>Les 17 modèles</summary><ul></ul></details><details><summary>Contre-pression du foyer (facultatif)</summary><label>En mbar<input type="number" step="0.1"></label></details></div>
+  </section>
+  <section class="end"><h2>Une chaudière à équiper ?</h2><a class="btn" href="#">Demander un devis</a></section>
+</main><footer></footer>
+<script type="module">
+  import { S, P, burner, roller, depth, mouth, calm, val, best, hits } from './commun.js';
+  const stage = document.querySelector('.stage'), track = document.querySelector('.track'), keys = Object.keys(S);
+  stage.innerHTML = keys.map((k, i) => `<div class="scene" data-k="${k}" data-tone="${S[k].tone}"><p class="big" aria-hidden="true">${S[k].max}</p><div class="txt">${i ? `<h2>${S[k].name}</h2><p class="kw">${S[k].min}–${S[k].max} kW</p><a class="btn" href="#">Voir la série</a>` : `<h1>Brûleurs fioul et gaz pour chaudières de 11 à 550 kW</h1><a class="btn" href="#sel">Voir les brûleurs</a>`}</div><div class="pic">${burner(k, i < 2)}</div></div>`).join('') + `<div class="dots">${keys.map((k, i) => `<button aria-label="${S[k].name}" ${i ? '' : 'aria-current="true"'}></button>`).join('')}</div>`;
+  const sc = [...stage.querySelectorAll('.scene')], ph = sc.map((s) => s.querySelector('.b')), tx = sc.map((s) => s.querySelector('.txt')), dots = [...stage.querySelectorAll('.dots button')], bar = stage.querySelector('.dots'), last = sc.length - 1;
+  let M = [], goal = 0, now = 0, cur = -1, raf = 0;
+  const measure = () => { ph.forEach((p) => (p.style.transform = '')); M = sc.map((s) => mouth(stage, s)); };
+  const ease = (t) => t * t * (3 - 2 * t), seg = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+  // t = 2,5 : à mi-chemin entre la 3e et la 4e série. Le passage occupe le milieu du trajet, le reste est un temps de pose.
+  const render = (t) => {
+    const W = stage.clientWidth, H = stage.clientHeight;
+    sc.forEach((s, i) => {
+      const o = i ? ease(seg(t, i - 0.72, i - 0.22)) : 1, out = i < last ? ease(seg(t, i + 0.22, i + 0.78)) : 0, inn = i ? seg(t, i - 0.72, i - 0.12) : 1;
+      if (i) { const [x, y] = M[i - 1], R = Math.hypot(Math.max(x, W - x), Math.max(y, H - y)); s.style.clipPath = o >= 1 ? 'none' : `circle(${(o * R).toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`; }
+      s.style.visibility = o > 0 && t < i + 0.8 ? 'visible' : 'hidden';
+      ph[i].style.transform = `scale(${(1 + out * 0.5) * (0.72 + 0.28 * ease(inn))})`; tx[i].style.opacity = Math.min(1 - seg(t, i + 0.15, i + 0.4), i ? seg(t, i - 0.35, i - 0.12) : 1);
+    });
+    const c = Math.min(last, Math.round(t)); if (c !== cur) { cur = c; dots.forEach((d, i) => (i === c ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'))); bar.classList.toggle('w', S[keys[c]].tone.startsWith('oil')); sc.forEach((s, i) => { s.inert = i !== c; s.classList.toggle('lit', i === c); }); }
+  };
+  const span = () => track.offsetHeight - stage.offsetHeight, read = () => Math.min(last, Math.max(0, ((scrollY - track.offsetTop + document.querySelector('.head').offsetHeight) / span()) * last));
+  const tick = () => { now += (goal - now) * 0.22; if (Math.abs(goal - now) < 0.0015) now = goal; render(now); raf = now === goal ? 0 : requestAnimationFrame(tick); };
+  const go = (i) => { i = Math.min(last, Math.max(0, i)); scrollTo({ top: track.offsetTop - document.querySelector('.head').offsetHeight + (span() * i) / last, behavior: 'smooth' }); };
+  if (calm) sc.forEach((s) => s.classList.add('lit'));
+  else {
+    const start = () => { measure(); goal = now = read(); render(now); };
+    Promise.all([...stage.querySelectorAll('img')].slice(0, 2).map((i) => i.decode().catch(() => 0))).then(start); stage.querySelectorAll('img').forEach((i) => { i.loading = 'eager'; i.addEventListener('load', () => { measure(); render(now); }); });
+    addEventListener('scroll', () => { goal = read(); raf ||= requestAnimationFrame(tick); }, { passive: true }); addEventListener('resize', start);
+    dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+    stage.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(Math.round(goal) + (e.key === 'ArrowRight' ? 1 : -1)); } });
+    let x0 = 0, y0 = 0; stage.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true }); stage.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) go(Math.round(goal) + (dx < 0 ? 1 : -1)); });
+    depth(stage);
+  }
+  const set = roller(document.querySelector('.read .roll')), rg = document.querySelector('[type=range]'), ans = document.querySelector('.ans strong'), ul = document.querySelector('details ul');
+  ul.innerHTML = P.map((p) => `<li>${p.ref}</li>`).join('');
+  const sel = () => { const kw = Math.round(val(rg.value / 1000)), h = hits(kw); set(kw); rg.setAttribute('aria-valuetext', `${kw} kW`); ans.textContent = best(kw)?.ref ?? ''; [...ul.children].forEach((l, i) => l.classList.toggle('on', h.includes(P[i]))); }; rg.addEventListener('input', sel); sel();
+</script></body></html>
