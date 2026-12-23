@@ -90,10 +90,6 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | `home.ranges.gaz.d` | Pour les chaudières raccordées au gaz naturel. Dix modèles de 11 à 550 kW, à une allure, à deux allures ou modulants. | للمراجل الموصولة بالغاز الطبيعي. عشرة طرازات من 11 إلى 550 kW، بمرحلة واحدة أو مرحلتين أو بتعديل مستمر. |
 | `home.ranges.gaz.cta` | Voir les brûleurs gaz | تصفّح حارقات الغاز |
 | `home.ranges.gaz.alt` | Brûleur gaz FI HVAC modulant avec sa rampe gaz | حارق غاز FI HVAC بتعديل مستمر مع خط الغاز |
-| `home.neuf.t` | Nouveauté | جديد |
-| `home.neuf.d` | Un nouveau brûleur gaz | حارق غاز جديد |
-| `home.neuf.soon` | Coming soon | قريبًا |
-| `home.neuf.alt` | Nouveau brûleur gaz FI HVAC, avec sa rampe gaz au-dessus | حارق غاز جديد من FI HVAC مع خط الغاز في الأعلى |
 | `home.access.produits` | Brûleurs, pompes, électrovannes et sondes de température. | الحارقات والمضخات والصمامات الكهربائية ومجسات الحرارة. |
 | `home.access.societe` | Qui nous sommes et avec qui nous travaillons. | من نحن ومع من نعمل. |
 | `home.access.documentation` | Les fiches techniques en PDF et la lecture des références. | البطاقات التقنية بصيغة PDF وطريقة قراءة المراجع. |
@@ -252,7 +248,8 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | `shop.pumps` | Pompes | المضخات |
 | `shop.valves` | Électrovannes | الصمامات الكهربائية |
 | `shop.probes` | Sondes de température | مجسات الحرارة |
-| `shop.soon` | Coming soon | قريبًا |
+| `shop.news` | Nouveautés | منتجات جديدة |
+| `shop.soon` | Bientôt | قريبًا |
 | `shop.mode.oil1` | Une allure | مرحلة واحدة |
 | `shop.mode.oil2` | Deux allures | مرحلتان |
 | `shop.mode.gas1` | Une allure | مرحلة واحدة |

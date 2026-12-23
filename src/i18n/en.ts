@@ -44,7 +44,6 @@ const en: Dict = {
       fioul: { t: 'Oil burners', d: 'For boilers without a gas supply. Seven models from 23.8 to 485 kW, one-stage or two-stage, fitted with a pump and supplied with their hoses.', cta: 'See the oil burners', alt: 'FI HVAC two-stage oil burner' },
       gaz: { t: 'Gas burners', d: 'For boilers connected to natural gas. Ten models from 11 to 550 kW, one-stage, two-stage or modulating.', cta: 'See the gas burners', alt: 'FI HVAC modulating gas burner with its gas train' },
     },
-    neuf: { t: 'New', d: 'A new gas burner', soon: 'Coming soon', alt: 'New FI HVAC gas burner, with its gas train on top' },
     access: {
       produits: 'Burners, pumps, solenoid valves and temperature sensors.',
       societe: 'Who we are and who we work with.',
@@ -116,7 +115,7 @@ const en: Dict = {
   },
   shop: {
     title: 'Products: burners, pumps, solenoid valves | FI HVAC', desc: 'FI HVAC products: gas and oil burners from 11 to 550 kW, pumps, solenoid valves and temperature sensors. Quote on request.',
-    h1: 'Products', nav: 'Product families', burners: 'Burners', fioul: 'Oil', gaz: 'Gas', pumps: 'Pumps', valves: 'Solenoid valves', probes: 'Temperature sensors', soon: 'Coming soon',
+    h1: 'Products', nav: 'Product families', burners: 'Burners', fioul: 'Oil', gaz: 'Gas', pumps: 'Pumps', valves: 'Solenoid valves', probes: 'Temperature sensors', news: 'New products', soon: 'Coming soon',
     mode: { oil1: 'One-stage', oil2: 'Two-stage', gas1: 'One-stage', gasM: 'Two-stage or modulating', gas34: 'Two-stage or modulating' },
     full: { oil1: 'ML oil burner', oil2: 'ML 34-44 oil burner', gas1: 'MG gas burner', gasM: 'MG Z-ZM gas burner', gas34: 'MG 34-44 gas burner' },
     pump: 'Pump for oil burner', valve: ['Oil solenoid valve', 'Gas solenoid valve'], ask: 'Request a quote',

@@ -42,7 +42,6 @@ const fr = {
       fioul: { t: 'Brûleurs mazout', d: 'Pour les chaudières sans raccordement au gaz. Sept modèles de 23,8 à 485 kW, à une ou deux allures, équipés d’une pompe et fournis avec leurs flexibles.', cta: 'Voir les brûleurs mazout', alt: 'Brûleur mazout FI HVAC à deux allures' },
       gaz: { t: 'Brûleurs gaz', d: 'Pour les chaudières raccordées au gaz naturel. Dix modèles de 11 à 550 kW, à une allure, à deux allures ou modulants.', cta: 'Voir les brûleurs gaz', alt: 'Brûleur gaz FI HVAC modulant avec sa rampe gaz' },
     },
-    neuf: { t: 'Nouveauté', d: 'Un nouveau brûleur gaz', soon: 'Coming soon', alt: 'Nouveau brûleur gaz FI HVAC, avec sa rampe gaz au-dessus' },
     access: {
       produits: 'Brûleurs, pompes, électrovannes et sondes de température.',
       societe: 'Qui nous sommes et avec qui nous travaillons.',
@@ -114,7 +113,7 @@ const fr = {
   },
   shop: {
     title: 'Produits : brûleurs, pompes, électrovannes | FI HVAC', desc: 'Les produits FI HVAC : brûleurs gaz et mazout de 11 à 550 kW, pompes, électrovannes et sondes de température. Devis sur demande.',
-    h1: 'Produits', nav: 'Familles de produits', burners: 'Brûleurs', fioul: 'Mazout', gaz: 'Gaz', pumps: 'Pompes', valves: 'Électrovannes', probes: 'Sondes de température', soon: 'Coming soon',
+    h1: 'Produits', nav: 'Familles de produits', burners: 'Brûleurs', fioul: 'Mazout', gaz: 'Gaz', pumps: 'Pompes', valves: 'Électrovannes', probes: 'Sondes de température', news: 'Nouveautés', soon: 'Bientôt',
     mode: { oil1: 'Une allure', oil2: 'Deux allures', gas1: 'Une allure', gasM: 'Deux allures ou modulant', gas34: 'Deux allures ou modulant' } as Record<string, string>,
     full: { oil1: 'Brûleur mazout ML', oil2: 'Brûleur mazout ML 34-44', gas1: 'Brûleur gaz MG', gasM: 'Brûleur gaz MG Z-ZM', gas34: 'Brûleur gaz MG 34-44' } as Record<string, string>,
     pump: 'Pompe pour brûleur mazout', valve: ['Électrovanne mazout', 'Électrovanne gaz'], ask: 'Demander un devis',

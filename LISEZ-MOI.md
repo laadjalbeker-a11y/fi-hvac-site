@@ -49,7 +49,6 @@ npm run check:site
 | Page Produits | `src/pages/[lang]/produits/index.astro`, `src/components/BurnerCard.astro` |
 | Fiche d'un brûleur, avec ses capacités | `src/components/Sheet.astro`, `src/scripts/sheet.ts` |
 | Textes des trois langues | `src/i18n/fr.ts`, `en.ts`, `ar.ts` |
-| Nouveauté de l'accueil | `src/components/Soon.astro` |
 | Fiches PDF | `src/pages/fiche/[lang]/[slug].astro`, puis `npm run pdf` |
 | Anciennes adresses | `src/components/Moved.astro`, `public/.htaccess` |
 | Mouvements partagés, sans bibliothèque externe | `src/scripts/motion.ts` |
