@@ -157,3 +157,7 @@ table { border-collapse: collapse; width: 100%; } th { text-align: start; font-w
 
 /* Ce qui est loin sous l'écran n'est calculé qu'à l'approche */
 .oth { content-visibility: auto; contain-intrinsic-size: auto 24rem; }
+
+/* Page noire des nouveautés */
+.night { background: #050506; } .night body { background: #050506; } .night .head { background: #050506; } .night .head :is(.nav a, .langs a, .menu summary) { color: #a9adb4; } .night .head :is(.nav a, .langs a, .menu summary):hover { color: #fff; background: none; } .night .head [aria-current] { color: #fff; } .night .head .btn { background: none; border-color: #6b7078; color: #d6d8dc; } .night .head .btn:hover { background: #fff; border-color: #fff; color: #050506; } .night .head :focus-visible { outline-color: #fff; }
+@media (max-width: 1120px) { .night .menu nav { background: #0d0d10; border-color: #26272c; } .night .menu nav a:not(.btn) { color: #e4e5e8; } .night .menu nav a small { color: #a9adb4; } .night .menu nav .btn { color: #d6d8dc; } }

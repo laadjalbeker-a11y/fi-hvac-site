@@ -122,6 +122,7 @@ const en: Dict = {
     size: 'Capacity', sizes: 'Capacities', quote: 'Quote for the {ref}', pdf: 'PDF sheet', others: 'The other burners', views: 'Photos of the burner',
     metaTitle: '{name}, {range} kW | FI HVAC', metaDesc: '{name}, {mode}, {range} kW. Capacities: {refs}. Output, dimensions, flange and equipment. FI HVAC quote.',
   },
+  night: { title: 'New products, coming soon | FI HVAC', desc: 'A new FI HVAC product is coming soon.', words: ['Coming', 'soon'], pause: 'Pause the animation', play: 'Resume the animation' },
   equip: {
     oil1: ['Single-phase motor, 230 V, 50 Hz', 'Aluminium body, ABS cover', 'Stainless steel head cone', 'Pump with filter, pressure regulator and solenoid valve', 'Photocell for flame monitoring', 'Siemens control box, Danfoss nozzle', 'Two oil hoses, flange and gasket supplied', 'IP 40 electrical protection'],
     oil2: ['Single-phase 220-230 V or three-phase 380-400 V', 'Combustion head adjustable to the output', 'Air damper driven by a hydraulic cylinder', 'Gear pump with filter and regulator', 'Photocell for flame monitoring', 'Control box with fault diagnosis', 'Slide bars for maintenance', 'IP 44 electrical protection'],

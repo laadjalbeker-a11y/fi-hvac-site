@@ -120,6 +120,7 @@ const fr = {
     size: 'Capacité', sizes: 'Capacités', quote: 'Devis pour le {ref}', pdf: 'Fiche PDF', others: 'Les autres brûleurs', views: 'Photos du brûleur',
     metaTitle: '{name}, {range} kW | FI HVAC', metaDesc: '{name}, {mode}, {range} kW. Capacités : {refs}. Puissance, cotes, bride et équipement. Devis FI HVAC.',
   },
+  night: { title: 'Nouveautés, bientôt | FI HVAC', desc: 'Un nouveau produit FI HVAC arrive bientôt.', words: ['Bientôt'], pause: 'Mettre l’animation en pause', play: 'Relancer l’animation' },
   equip: {
     oil1: ['Moteur monophasé 230 V, 50 Hz', 'Corps en aluminium, capot en ABS', 'Cône de tête en acier inoxydable', 'Pompe avec filtre, régulateur de pression et électrovanne', 'Photocellule pour surveiller la flamme', 'Coffret de contrôle Siemens, gicleur Danfoss', 'Deux flexibles mazout, bride et joint fournis', 'Protection électrique IP 40'],
     oil2: ['Monophasé 220-230 V ou triphasé 380-400 V', 'Tête de combustion réglable selon la puissance', 'Volet d’air commandé par un vérin hydraulique', 'Pompe à engrenages avec filtre et régulateur', 'Photocellule pour surveiller la flamme', 'Coffret de contrôle avec diagnostic des pannes', 'Barres coulissantes pour l’entretien', 'Protection électrique IP 44'],
