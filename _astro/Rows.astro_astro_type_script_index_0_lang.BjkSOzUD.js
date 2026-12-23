@@ -1,0 +1,1 @@
+import{d as e,s as t,u as n}from"./motion.CeWNwuJN.js";document.querySelectorAll(`[data-rows]`).forEach(r=>{let i=[...r.querySelectorAll(`details`)],a=e([...r.querySelectorAll(`.shot`)]),o=0;i.forEach((e,n)=>e.addEventListener(`toggle`,()=>{if(e.open&&n!==o){let e=n>o;o=n,a(n,t?100:0,e?80:20)}})),n(r.querySelector(`.shots`),e=>{let t=i[o+e];t&&(t.open=!0)})});
