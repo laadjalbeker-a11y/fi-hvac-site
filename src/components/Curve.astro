@@ -18,9 +18,9 @@ const me = curves[p.model];
 const modLabel = p.fuel === 'gaz' ? t.curveMod : t.curveMod2;
 ---
 <figure class="curve">
-  <svg class="plan" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={strip(fmt(t.curveAlt, { ref: p.ref, min: n(p.min), max: n(p.max) }))}>
+  <svg class="plan" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={strip(fmt(t.curveAlt, { ref: p.ref, min: n(p.min, lang), max: n(p.max, lang) }))}>
     {ticks(x0, x1, dx).map((v) => <g><line class="grid" x1={X(v)} x2={X(v)} y1={T} y2={H - B} /><text x={X(v)} y={H - B + 20} text-anchor="middle" font-size="13">{v}</text></g>)}
-    {ticks(y0, y1, dy).map((v) => <g><line class="grid" x1={L} x2={W - R} y1={Y(v)} y2={Y(v)} /><text x={L - 10} y={Y(v) + 4} text-anchor="end" font-size="13">{n(v)}</text></g>)}
+    {ticks(y0, y1, dy).map((v) => <g><line class="grid" x1={L} x2={W - R} y1={Y(v)} y2={Y(v)} /><text x={L - 10} y={Y(v) + 4} text-anchor="end" font-size="13">{n(v, lang)}</text></g>)}
     {others.map((m) => <path class="other" d={area(curves[m])} />)}
     {mod && <path class="mod" d={`M${X(mod[0][0])} ${Y(y0)}L${line(mod).slice(1)}`} />}
     <path class="zone" d={area(me)} />

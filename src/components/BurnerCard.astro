@@ -10,7 +10,7 @@ const t = dict(lang).shop, href = link(lang, burnerPath(b));
 <li class={`card f-${b.fuel}`}>
   <div class="ph" dir="ltr"><Shot shot={b.shots[0]} eager={eager} sizes={sizes} vt={`p-${b.slug}`} /></div>
   <H class="nm"><a href={href} data-carry={`p-${b.slug}`}>{t.full[b.family]}</a></H>
-  <p>{t.mode[b.family]}{lang === 'ar' ? '، ' : ', '}<bdi>{span(b)} kW</bdi></p>
+  <p>{t.mode[b.family]}{lang === 'ar' ? '، ' : ', '}<bdi>{span(b, lang)} kW</bdi></p>
   {caps && <ul class="cp" aria-label={t.sizes}>{sizesOf(b).map((p) => <li><a href={`${href}?capacite=${p.slug}`} translate="no"><bdi>{p.model}</bdi></a></li>)}</ul>}
 </li>
 <style>

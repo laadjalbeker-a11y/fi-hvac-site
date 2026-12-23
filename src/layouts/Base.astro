@@ -3,11 +3,10 @@ import '../styles/global.css';
 import archivo from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import cairo from '@fontsource-variable/cairo/files/cairo-arabic-wght-normal.woff2?url';
 import site from '../config/site.json';
-import { dict, link, routes, type Lang } from '../lib';
+import { dict, hreflang, langName, langs, link, routes, type Lang } from '../lib';
 interface Props { lang: Lang; title: string; desc: string; path?: string; noindex?: boolean; cta?: boolean; schema?: object[]; image?: string; section?: string }
 const { lang, title, desc, path = '', noindex = false, cta = true, schema = [], image = '/partage.jpg', section = '' } = Astro.props;
 const t = dict(lang);
-const other: Lang = lang === 'fr' ? 'ar' : 'fr';
 const abs = (l: string) => site.url + link(l, path);
 const nav = (Object.keys(routes) as (keyof typeof routes)[]).map((k) => ({ k, href: link(lang, routes[k]), label: t.nav[k], on: section === k }));
 const org = {
@@ -23,8 +22,8 @@ const org = {
     <title>{title}</title>
     <meta name="description" content={desc} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={abs(lang)} />}
-    {!noindex && <><link rel="alternate" hreflang="fr-DZ" href={abs('fr')} /><link rel="alternate" hreflang="ar-DZ" href={abs('ar')} /><link rel="alternate" hreflang="x-default" href={abs('fr')} /></>}
-    <meta property="og:title" content={title} /><meta property="og:description" content={desc} /><meta property="og:type" content="website" /><meta property="og:url" content={abs(lang)} /><meta property="og:image" content={site.url + image} /><meta property="og:locale" content={lang === 'fr' ? 'fr_DZ' : 'ar_DZ'} />
+    {!noindex && <>{langs.map((l) => <link rel="alternate" hreflang={hreflang[l]} href={abs(l)} />)}<link rel="alternate" hreflang="x-default" href={abs('fr')} /></>}
+    <meta property="og:title" content={title} /><meta property="og:description" content={desc} /><meta property="og:type" content="website" /><meta property="og:url" content={abs(lang)} /><meta property="og:image" content={site.url + image} /><meta property="og:locale" content={{ fr: 'fr_DZ', en: 'en_US', ar: 'ar_DZ' }[lang]} />
     <meta name="theme-color" content="#000091" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
@@ -38,7 +37,7 @@ const org = {
       <div class="wrap">
         <a class="logo" href={link(lang)} aria-label={`FI HVAC, ${t.nav.accueil}`}><img src="/logo-court.svg" width="259" height="68" alt="" /></a>
         <nav class="nav" aria-label={t.nav.principal}><ul>{nav.map((i) => <li><a href={i.href} aria-current={i.on ? 'page' : undefined}>{i.label}</a></li>)}</ul></nav>
-        <a class="langs" href={link(other, path)} lang={other} hreflang={other} dir={other === 'ar' ? 'rtl' : 'ltr'}>{other === 'ar' ? 'العربية' : 'Français'}</a>
+        <ul class="langs" dir="ltr">{langs.map((l) => <li><a href={link(l, path)} lang={l} hreflang={l} aria-label={langName[l][1]} aria-current={l === lang ? 'true' : undefined} data-lang>{langName[l][0]}</a></li>)}</ul>
         <a class="btn" href={link(lang, 'devis')}>{t.nav.devisCourt}</a>
         <details class="menu">
           <summary><span class="o">{t.nav.menu}</span><span class="c">{t.nav.fermer}</span></summary>
@@ -65,6 +64,8 @@ const org = {
       <div class="base"><span><bdi>© {new Date().getFullYear()} FI HVAC</bdi></span><a href={link(lang, 'mentions-legales')}>{t.foot.legal}</a><a href={link(lang, 'confidentialite')}>{t.foot.privacy}</a></div>
     </div></footer>
     <script>
+      // changer de langue garde la capacité choisie et l'endroit de la page
+      document.querySelectorAll<HTMLAnchorElement>('[data-lang]').forEach((a) => a.addEventListener('click', () => { a.search = location.search; a.hash = location.hash; }));
       const menu = document.querySelector<HTMLDetailsElement>('.menu');
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu?.open) { menu.open = false; menu.querySelector('summary')?.focus(); } });
       document.addEventListener('click', (e) => { if (menu?.open && !menu.contains(e.target as Node)) menu.open = false; });

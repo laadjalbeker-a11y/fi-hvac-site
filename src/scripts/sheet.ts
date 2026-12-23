@@ -1,7 +1,7 @@
 import { calm, carry, depth, frame, rtl, swipe, wiper } from './motion';
 type At = [number, number, number] | null;
 const top = document.querySelector<HTMLElement>('[data-sheet]')!, $ = <T extends HTMLElement>(s: string) => top.querySelector<T>(s)!;
-const info: Record<string, { ref: string; kw: string; max: number; pdf: string; kb: number; quote: string }> = JSON.parse(top.dataset.sheet!);
+const info: Record<string, { ref: string; kw: string; max: number; quote: string }> = JSON.parse(top.dataset.sheet!);
 
 // ---------- Capacité : la puissance, les cotes, la bride, la courbe et le devis suivent le choix. L'adresse le garde.
 const radios = [...top.querySelectorAll<HTMLInputElement>('[name=capacite]')], picks = [...document.querySelectorAll<HTMLButtonElement>('[data-pick]')], parts = [...document.querySelectorAll<HTMLElement>('[data-of]')];
@@ -17,7 +17,7 @@ const set = (slug: string, user = true) => {
   const d = info[slug]; if (!d) return; const up = d.max > info[cap].max, same = slug === cap; cap = slug;
   radios.forEach((r) => (r.checked = r.value === slug)); picks.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pick === slug))); parts.forEach((p) => p.classList.toggle('on', p.dataset.of === slug));
   if (!same) roll(d.kw, up);
-  const q = $<HTMLAnchorElement>('[data-quote]'), p = $<HTMLAnchorElement>('[data-pdf]'); q.href = top.dataset.devis + encodeURIComponent(d.ref); q.textContent = d.quote; p.href = d.pdf; $('[data-kb]').textContent = `(${d.kb} ${top.dataset.unit})`;
+  const q = $<HTMLAnchorElement>('[data-quote]'); q.href = top.dataset.devis + encodeURIComponent(d.ref); q.textContent = d.quote;
   if (!user || same) return;
   const u = new URL(location.href); u.searchParams.set('capacite', slug); history.replaceState(null, '', u); $('[data-say]').textContent = `${d.ref}, ${d.kw} kW`; trace(document);
 };

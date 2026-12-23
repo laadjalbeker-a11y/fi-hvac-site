@@ -1,45 +1,61 @@
 ---
+// Fiche PDF d'un brûleur, avec toutes ses capacités : trois pages A4
 import '../../../styles/global.css';
 import Photo from '../../../components/Photo.astro';
 import Curve from '../../../components/Curve.astro';
 import Drawing from '../../../components/Drawing.astro';
-import { n, photos, products, range } from '../../../data/products';
-import { dict, modeText, fmt, iso, langs, strip } from '../../../lib';
+import { burners, n, range, sizesOf, span, type Product } from '../../../data/products';
+import { dict, fmt, iso, langs, type Lang } from '../../../lib';
 import site from '../../../config/site.json';
-export const getStaticPaths = () => (process.env.FICHES ? langs.flatMap((lang) => products.map((p) => ({ params: { lang, slug: p.slug }, props: { p } }))) : []);
-const { lang } = Astro.params;
-const { p } = Astro.props;
-const t = dict(lang), q = t.product, i = (s: string) => (lang === 'ar' ? iso(s) : s);
-const size = p.max <= 60 ? 's' : p.max <= 120 ? 'm' : p.max <= 240 ? 'l' : 'xl';
-const facts = [[q.power, `${range(p)} kW`], p.flow && [q.flow, `${n(p.flow[0])}–${n(p.flow[1])} kg/h`], [q.fuel, t.fuel[p.fuel]], [q.mode, modeText(t, p.modes)], p.dims.M && [q.gas, p.dims.M], [q.weight, `${n(p.kg)} kg`], [q.use, q.uses[size]], p.family === 'oil2' && [q.norm, q.normOil]].filter(Boolean) as [string, string][];
+export const getStaticPaths = () => (process.env.FICHES ? langs.flatMap((lang) => burners.map((b) => ({ params: { lang, slug: b.slug }, props: { b } }))) : []);
+const lang = Astro.params.lang as Lang, { b } = Astro.props;
+const t = dict(lang), q = t.product, s = t.shop, P = sizesOf(b), first = P[0], name = s.full[b.family];
+const i = (x: string) => (lang === 'ar' ? iso(x) : x);
+const use = (p: Product) => q.uses[p.max <= 60 ? 's' : p.max <= 120 ? 'm' : p.max <= 240 ? 'l' : 'xl'];
+const cols: [string, (p: Product) => string][] = [[`${q.power} (kW)`, (p) => range(p, lang)], ...(first.flow ? [[`${q.flow} (kg/h)`, (p: Product) => `${n(p.flow![0], lang)}–${n(p.flow![1], lang)}`] as [string, (p: Product) => string]] : []), ...(first.dims.M ? [[q.gas, (p: Product) => p.dims.M] as [string, (p: Product) => string]] : []), [`${q.weight} (kg)`, (p) => n(p.kg, lang)], [q.use, use]];
+// capacités qui partagent la même bride
+const flanges = P.reduce<{ f: Product['flange']; m: string[] }[]>((a, p) => { const g = a.find((x) => x.f === p.flange); if (g) g.m.push(p.model); else a.push({ f: p.flange, m: [p.model] }); return a; }, []);
+const low = P.filter((p) => p.low);
 ---
 <!doctype html>
-<html lang={lang} dir={t.dir}><head><meta charset="utf-8" /><title>{`FI HVAC ${p.ref} | ${t.sheet.title}`}</title><meta name="robots" content="noindex" /></head><body>
+<html lang={lang} dir={t.dir}><head><meta charset="utf-8" /><title>{`FI HVAC ${name} | ${t.sheet.title}`}</title><meta name="robots" content="noindex" /></head><body class={`x-${b.fuel}`}>
   <div class="pg">
     <header><img src="/logo.svg" width="259" height="84" alt="FI HVAC" /><p>{t.sheet.title}</p></header>
-    <div class="hero"><div><h1><bdi>{p.ref}</bdi></h1><p class="f">{t.family[p.family]}</p><dl>{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{i(v)}</dd></div>)}</dl></div><Photo name={photos[p.family].main} alt={strip(t.family[p.family])} eager sizes="420px" /></div>
-    {p.low && <p class="s">{fmt(q.lowNote, { low: n(p.low), min: n(p.min), max: n(p.max) })}</p>}
-    <div class="two"><section><h2>{q.curve}</h2><Curve p={p} lang={lang!} /></section><section><h2>{q.equip}</h2><ul class="eq">{t.equip[p.family].map((e) => <li>{e}</li>)}</ul></section></div>
-    <h2>{q.flange}</h2>
-    {p.flange ? <div class="fl"><Photo name={p.flange.img} alt="" eager sizes="400px" /><table><tbody>{p.flange.dims.map(([k, v]: [string, string]) => <tr><th><bdi>{k}</bdi></th><td class="v"><bdi>{v}</bdi></td></tr>)}</tbody></table></div> : <p><strong>{q.flangeNo}.</strong> {fmt(q.flangeNoText, { model: p.model })}</p>}
-    <p class="remind">{q.remind}</p>
-    <footer><span>{t.sheet.note}</span><span><bdi dir="ltr">1/2</bdi></span></footer>
+    <div class={`hero f-${b.fuel}`}><div><h1>{name}</h1><p>{s.mode[b.family]}</p><p class="kw"><bdi>{span(b, lang)} kW</bdi></p></div><Photo name={b.shots[0].img} alt="" eager sizes="560px" /></div>
+    <p class="intro">{t.home.seriesText[b.family]}</p>
+    <h2>{s.sizes}</h2>
+    <table class="caps"><thead><tr><th>{t.form.model}</th>{cols.map(([k]) => <th>{k}</th>)}</tr></thead><tbody>{P.map((p) => <tr><th scope="row"><bdi>{p.ref}</bdi></th>{cols.map(([, f], k) => <td>{k === cols.length - 1 ? f(p) : <bdi>{i(f(p))}</bdi>}</td>)}</tr>)}</tbody></table>
+    {low.map((p) => <p class="s"><bdi>{p.model}</bdi>{lang === 'fr' ? ' : ' : ': '}{fmt(q.lowNote, { low: n(p.low!, lang), min: n(p.min, lang), max: n(p.max, lang) })}</p>)}
+    <h2>{q.equip}</h2><ul class="eq">{t.equip[b.family].map((e) => <li>{e}</li>)}</ul>{b.family === 'oil2' && <p class="s">{q.norm}{lang === 'fr' ? ' : ' : ': '}{q.normOil}</p>}
+    <footer><span>{t.sheet.note}</span><bdi dir="ltr">1/3</bdi></footer>
   </div>
   <div class="pg">
-    <header><img src="/logo.svg" width="259" height="84" alt="" /><p><bdi>{p.ref}</bdi></p></header>
-    <h2>{q.dims} <small>({q.dimsUnit})</small></h2><Drawing p={p} lang={lang!} />
-    <table class="d"><tbody>{Object.entries(p.dims).map(([k, v]) => <tr><th><bdi>{k}</bdi></th><td>{q.dim[k]}</td><td class="v"><bdi>{v}</bdi></td></tr>)}</tbody></table>{p.dims.O && <p class="s">{q.head}</p>}
+    <header><img src="/logo.svg" width="259" height="84" alt="" /><p>{name}</p></header>
+    <h2>{q.dims} <small>({q.dimsUnit})</small></h2><Drawing p={first} lang={lang} /><p class="s c"><bdi>{first.model}</bdi></p>
+    <table class="d"><thead><tr><th></th><td></td>{P.map((p) => <th class="v"><bdi>{p.model}</bdi></th>)}</tr></thead><tbody>{Object.keys(first.dims).map((k) => <tr><th scope="row"><bdi>{k}</bdi></th><td>{q.dim[k]}</td>{P.map((p) => <td class="v"><bdi>{p.dims[k]}</bdi></td>)}</tr>)}</tbody></table>{first.dims.O && <p class="s">{q.head}</p>}
+    <h2>{q.flange}</h2>
+    <div class="fls">{flanges.map(({ f, m }) => <div class="fl"><h3><bdi>{m.join(', ')}</bdi></h3>{f ? <><Photo name={f.img} alt="" eager sizes="260px" /><p class="dm">{f.dims.map(([k, v]) => <span><b>{k}</b> <bdi>{v}</bdi></span>)}</p></> : <p><strong>{q.flangeNo}.</strong> {fmt(q.flangeNoText, { model: m.join(', ') })}</p>}</div>)}</div>
+    <footer><span>{t.sheet.note}</span><bdi dir="ltr">2/3</bdi></footer>
+  </div>
+  <div class="pg">
+    <header><img src="/logo.svg" width="259" height="84" alt="" /><p>{name}</p></header>
+    <h2>{q.curve}</h2><p class="intro">{q.curveText}</p>
+    <div class:list={['cv', { one: P.length < 3 }]}>{P.map((p) => <Curve p={p} lang={lang} />)}</div>
+    <p class="remind">{q.remind}</p>
     <div class="ct"><strong>{t.sheet.contact}</strong><bdi dir="ltr">{site.telephone.affiche}</bdi><bdi dir="ltr">{site.email}</bdi><bdi dir="ltr">{site.adresse.rue}, {site.adresse.codePostal} {site.adresse.ville}, {site.adresse.pays}</bdi></div>
-    <footer><span>{t.sheet.note}</span><span><bdi dir="ltr">2/2</bdi></span></footer>
+    <footer><span>{t.sheet.note}</span><bdi dir="ltr">3/3</bdi></footer>
   </div>
 </body></html>
 <style is:global>
-  @page { size: A4; margin: 0; } html { -webkit-print-color-adjust: exact; print-color-adjust: exact; } body { font-size: 9.6pt; line-height: 1.5; width: 210mm; }
-  .pg { width: 210mm; height: 296.5mm; padding: 12mm 15mm 20mm; position: relative; overflow: hidden; break-after: page; } .pg:last-child { break-after: auto; }
-  header { display: flex; justify-content: space-between; align-items: end; border-bottom: 2px solid var(--blue); padding-bottom: 4mm; margin-bottom: 6mm; } header img { width: 40mm; } header p { font-weight: 640; font-size: 11pt; color: var(--blue); }
-  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; align-items: center; } .hero img { max-height: 72mm; width: auto; margin: auto; } h1 { font-size: 27pt; } h2 { font-size: 13.5pt; margin-block: 5mm 2.5mm; } h2 small { font-size: 9.5pt; font-weight: 450; color: var(--ink-2); } .f { font-size: 11pt; color: var(--ink-2); margin-block: 1mm 3mm; }
-  dl div { display: grid; grid-template-columns: 31mm 1fr; gap: 3mm; padding-block: 1.1mm; border-top: 1px solid var(--steel-200); } dt { color: var(--ink-2); } dd { font-weight: 600; } .s { font-size: 8.8pt; color: var(--ink-2); margin-top: 2mm; max-width: none; }
-  .two { display: grid; grid-template-columns: 1.45fr 1fr; gap: 8mm; } .two .small { font-size: 8.2pt; } .eq li { padding-block: 1.25mm; border-bottom: 1px solid var(--steel-200); } .remind { position: absolute; bottom: 16mm; inset-inline: 15mm; padding: 3.5mm 4mm; background: var(--steel-100); font-weight: 560; max-width: none; }
-  .views { max-width: 168mm; margin-inline: auto; } figcaption.small { font-size: 8.5pt; } td, th { padding: 1.1mm 2mm; } th { color: var(--red); width: 12mm; } .v { text-align: end; font-weight: 640; } .d { margin-top: 4mm; } .fl td, .fl th { padding-block: .6mm; } .fl { display: grid; grid-template-columns: 1fr 1.2fr; gap: 10mm; align-items: center; } .fl img { max-height: 46mm; width: auto; margin: auto; }
-  .ct { position: absolute; bottom: 17mm; inset-inline: 15mm; display: flex; flex-wrap: wrap; gap: 1mm 6mm; background: var(--blue); color: #fff; padding: 3.5mm 5mm; } footer { position: absolute; bottom: 8mm; inset-inline: 15mm; display: flex; justify-content: space-between; font-size: 8pt; color: var(--ink-2); }
+  @page { size: A4; margin: 0; } html { -webkit-print-color-adjust: exact; print-color-adjust: exact; } body { font-size: 9.4pt; line-height: 1.5; width: 210mm; }
+  .pg { width: 210mm; height: 296.5mm; padding: 11mm 14mm 18mm; position: relative; overflow: hidden; break-after: page; } .pg:last-child { break-after: auto; }
+  header { display: flex; justify-content: space-between; align-items: end; padding-bottom: 5mm; } header img { width: 38mm; } header p { font-weight: 640; font-size: 11pt; color: var(--blue); }
+  .hero { margin-inline: -14mm; padding: 6mm 14mm; display: grid; grid-template-columns: 1fr 1.15fr; gap: 6mm; align-items: center; } .hero picture { display: block; } .hero img { max-height: 78mm; width: auto; margin-inline-start: auto; } h1 { font-size: 27pt; line-height: 1.1; } .hero p { font-size: 12pt; margin-top: 2mm; } .hero .kw { font-size: 19pt; font-weight: 680; }
+  .pg h2 { font-size: 14pt; margin-block: 5.5mm 2.5mm; } h2 small { font-size: 9.4pt; font-weight: 450; color: var(--ink-2); } .intro { margin-top: 5mm; max-width: none; font-size: 10.4pt; } .pg h2 + .intro { margin-top: 0; }
+  td, th { padding: 1.25mm 2mm; } .caps thead th { color: var(--ink-2); font-size: 8.6pt; } .caps tbody th { color: var(--blue); white-space: nowrap; } .s { font-size: 8.6pt; color: var(--ink-2); margin-top: 2mm; max-width: none; } .c { text-align: center; margin-top: 0; }
+  .eq { columns: 2; column-gap: 10mm; } .eq li { padding-block: 1.1mm; border-bottom: 1px solid var(--steel-200); break-inside: avoid; }
+  .views { max-width: 140mm; margin-inline: auto; } .views figcaption { font-size: 8.4pt; margin-top: 1mm; } .d { margin-top: 3mm; } .d th { color: var(--red); width: 9mm; } .d thead th { color: var(--blue); } .v { text-align: end; font-weight: 620; white-space: nowrap; width: auto !important; }
+  .fls { display: grid; grid-template-columns: repeat(auto-fit, minmax(38mm, 1fr)); gap: 6mm; } .fl h3 { font-size: 10pt; color: var(--blue); margin-bottom: 1.5mm; } .fl picture { display: block; } .fl img { max-height: 36mm; width: auto; } .dm { display: flex; flex-wrap: wrap; gap: .3mm 3.5mm; margin-top: 1.5mm; font-size: 8.8pt; } .dm b { color: var(--red); }
+  .cv { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 8mm; } .cv.one { grid-template-columns: 1fr; max-width: 132mm; margin-inline: auto; gap: 2mm; } .cv .small { font-size: 7.6pt; line-height: 1.35; } .cv .keys { margin-block: 1mm; gap: .5mm 3mm; } .cv.one svg { max-height: 74mm; }
+  .remind { position: absolute; bottom: 37mm; inset-inline: 14mm; font-weight: 560; max-width: none; } .ct { position: absolute; bottom: 16mm; inset-inline: 14mm; display: flex; flex-wrap: wrap; gap: 1mm 6mm; background: var(--blue); color: #fff; padding: 3.5mm 5mm; } footer { position: absolute; bottom: 7mm; inset-inline: 14mm; display: flex; justify-content: space-between; font-size: 7.8pt; color: var(--ink-2); }
 </style>

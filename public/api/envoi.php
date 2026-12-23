@@ -6,7 +6,7 @@ const DESTINATAIRE = 'bs@france-hvac.com';
 const EXPEDITEUR   = 'site@france-hvac.com'; // à créer dans cPanel, sur le même domaine que le site
 
 $json = strpos($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') !== false;
-$langue = ($_POST['langue'] ?? 'fr') === 'ar' ? 'ar' : 'fr';
+$langue = in_array($_POST['langue'] ?? 'fr', ['en', 'ar'], true) ? $_POST['langue'] : 'fr';
 
 function repondre(int $code, bool $ok): void {
     global $json, $langue;
@@ -20,6 +20,7 @@ function repondre(int $code, bool $ok): void {
     }
     $t = [
         'fr' => ['Votre demande est envoyée.', 'La demande n’est pas partie. Revenez en arrière et vérifiez les champs.', 'Retour au site'],
+        'en' => ['Your request has been sent.', 'Your request was not sent. Go back and check the fields.', 'Back to the site'],
         'ar' => ['تم إرسال طلبك.', 'لم يُرسل الطلب. ارجع إلى الخلف وتحقق من الحقول.', 'العودة إلى الموقع'],
     ][$langue];
     header('Content-Type: text/html; charset=utf-8');
@@ -60,7 +61,7 @@ foreach ($libelles as $cle => $_) $v[$cle] = champ($cle, $cle === 'message' ? 40
 foreach ($obligatoires as $cle) if ($v[$cle] === '') repondre(422, false);
 if (!filter_var($v['email'], FILTER_VALIDATE_EMAIL)) repondre(422, false);
 
-$lignes = [$titre . ' reçue depuis le site (' . ($langue === 'ar' ? 'version arabe' : 'version française') . ')', ''];
+$lignes = [$titre . ' reçue depuis le site (' . ['fr' => 'version française', 'en' => 'version anglaise', 'ar' => 'version arabe'][$langue] . ')', ''];
 foreach ($libelles as $cle => $libelle) if ($v[$cle] !== '') $lignes[] = $libelle . ' : ' . ($cle === 'message' ? "\n" . $v[$cle] : $v[$cle]);
 
 $sujet = $titre . ' : ' . ($v['societe'] ?: $v['nom']) . ($v['modele'] !== '' && $v['modele'] !== 'inconnu' ? ' (' . $v['modele'] . ')' : '');

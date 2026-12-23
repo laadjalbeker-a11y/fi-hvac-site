@@ -9,7 +9,7 @@ if (root) {
   const grip = $<HTMLInputElement>('[data-range]'), kwIn = $<HTMLInputElement>('#kw'), mbar = $<HTMLInputElement>('#mbar'), quote = $<HTMLAnchorElement>('[data-quote]'), countEl = $<HTMLElement>('[data-count]'), chart = $<HTMLElement>('.chart');
   const who = $<HTMLElement>('[data-who]'), ref = $<HTMLElement>('[data-ref]'), meta = $<HTMLElement>('[data-meta]'), best = $<HTMLAnchorElement>('[data-best]'), none = $<HTMLElement>('[data-none]'), svg = $<SVGSVGElement>('.rail svg');
   const items = [...chart.children] as HTMLElement[], chips = [...root.querySelectorAll<HTMLButtonElement>('[data-kw]')];
-  const nums = [...root.querySelectorAll<HTMLElement>('.num')].map(roller), scene = stage(play);
+  const nums = [...root.querySelectorAll<HTMLElement>('.num .roll')].map(roller), scene = stage(play);
   const pos = (v: number) => Math.log(v / 11) / Math.log(50), val = (q: number) => 11 * 50 ** q, long = () => Math.max(1500, innerWidth * 1.7);
   let p = pos(120), shown = '', raf = 0;
 

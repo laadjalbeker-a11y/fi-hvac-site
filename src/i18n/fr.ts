@@ -1,7 +1,7 @@
 const fr = {
   lang: 'fr', hreflang: 'fr-DZ', dir: 'ltr' as 'ltr' | 'rtl',
   nav: {
-    societe: 'Société', produits: 'Produits', fioul: 'Brûleurs mazout', gaz: 'Brûleurs gaz', documentation: 'Documentation', services: 'Services', contact: 'Contact',
+    societe: 'Société', produits: 'Produits', documentation: 'Documentation', contact: 'Nous contacter',
     plus: 'En savoir plus', filtrer: 'Filtrer',
     devis: 'Demander un devis', devisCourt: 'Devis', menu: 'Menu', fermer: 'Fermer', accueil: 'Accueil', passer: 'Aller au contenu', principal: 'Navigation principale', fil: 'Fil d’Ariane',
   },
@@ -34,8 +34,7 @@ const fr = {
       gas1: 'Gaz, une allure. Le plus petit modèle commence à 11 kW.',
       gas34: 'Gaz, deux allures ou modulant. Nos modèles gaz les plus puissants.',
     } as Record<string, string>,
-    seriesNav: 'Séries de brûleurs', seriesSee: 'Voir la série', partsAll: 'Vue entière', closeTitle: 'De près',
-    close: ['Tête de combustion, mazout', 'Rampe gaz', 'Tête et bride, 34 et 44', 'Servomoteur', 'Tête et bride, modulant', 'Filtre, régulateur et vanne', 'Tête et bride, mazout'],
+    seriesNav: 'Séries de brûleurs', seriesSee: 'Voir la série', partsAll: 'Vue entière',
     selTitle: 'Quel brûleur pour votre chaudière ?',
     selLead: 'Indiquez la puissance à fournir. Les modèles adaptés s’affichent aussitôt.',
     rangesTitle: 'Deux gammes, selon votre énergie',
@@ -43,13 +42,12 @@ const fr = {
       fioul: { t: 'Brûleurs mazout', d: 'Pour les chaudières sans raccordement au gaz. Sept modèles de 23,8 à 485 kW, à une ou deux allures, équipés d’une pompe et fournis avec leurs flexibles.', cta: 'Voir les brûleurs mazout', alt: 'Brûleur mazout FI HVAC à deux allures' },
       gaz: { t: 'Brûleurs gaz', d: 'Pour les chaudières raccordées au gaz naturel. Dix modèles de 11 à 550 kW, à une allure, à deux allures ou modulants.', cta: 'Voir les brûleurs gaz', alt: 'Brûleur gaz FI HVAC modulant avec sa rampe gaz' },
     },
-    accessTitle: 'Aller plus loin',
+    neuf: { t: 'Nouveauté', d: 'Un nouveau brûleur gaz', soon: 'Coming soon', alt: 'Nouveau brûleur gaz FI HVAC, avec sa rampe gaz au-dessus' },
     access: {
       produits: 'Brûleurs, pompes, électrovannes et sondes de température.',
       societe: 'Qui nous sommes et avec qui nous travaillons.',
-      documentation: 'Les 17 fiches techniques en PDF et la lecture des références.',
-      services: 'Conseil, choix du matériel, mise en service et maintenance.',
-      contact: 'Nos coordonnées, un formulaire et les téléchargements.',
+      documentation: 'Les fiches techniques en PDF et la lecture des références.',
+      contact: 'Conseil, assistance, formulaires et coordonnées.',
     },
   },
   sel: {
@@ -63,10 +61,19 @@ const fr = {
     note: 'Résultat indicatif. Le choix dépend de la puissance et de la contre-pression de la chaudière, et doit être validé par un technicien.',
     quote: 'Demander un devis pour {kw} kW', chart: 'Plages de puissance des 17 capacités',
   },
-  cta: { t: 'Une chaudière à équiper ?', d: 'Envoyez-nous la puissance, l’énergie et la quantité. Nous vous répondrons par une offre.', tel: 'Nous appeler' },
+  cta: { t: 'Un générateur de chaleur à équiper ?', d: 'Envoyez-nous la puissance, l’énergie et la quantité. Nous vous répondrons par une offre.', tel: 'Nous appeler' },
   societe: {
     title: 'Notre société | FI HVAC', desc: 'FI HVAC, société française basée à Marseille, exporte des brûleurs mazout et gaz, des composants et des accessoires vers l’Algérie.',
     reach: { h1: 'De la maison à l’usine', steps: ['Maison', 'Immeuble', 'Hôtel', 'Usine'], end: 'Une marque pour tous les besoins', endText: 'De la maison à l’usine, de 11 à 550 kW.' },
+    pres: {
+      t: 'L’énergie maîtrisée', d: 'FI HVAC propose aux professionnels des solutions thermiques au service de leur productivité.',
+      pts: [
+        { t: 'Puissance adaptée', d: 'Jusqu’à 550 kW, pour répondre à vos installations les plus exigeantes.' },
+        { t: 'Flexibilité totale', d: 'À une allure, à deux allures ou modulants pour le gaz : vous pilotez votre consommation avec précision.' },
+        { t: 'Expertise de terrain', d: 'Nos ingénieurs et nos experts techniques vous suivent, du premier conseil à la commercialisation.' },
+      ],
+      end: 'Optimisez vos rendements. Sécurisez vos installations.',
+    },
     p: [
       'FI HVAC, société française basée à Marseille, propose aux professionnels une gamme complète de brûleurs, de composants et d’accessoires pour les équipements thermiques. Depuis la France, nous exportons nos produits vers l’Algérie.',
       'Notre gamme comprend 5 brûleurs au gaz et au mazout, déclinés en 17 capacités, à une allure, à deux allures ou modulants, jusqu’à 550 kW. Elle répond aux besoins du chauffage domestique, des bâtiments collectifs, des commerces et de l’industrie.',
@@ -82,10 +89,7 @@ const fr = {
     alt: 'Brûleur gaz FI HVAC vu de face, avec sa rampe gaz',
   },
   list: {
-    fioul: { title: 'Brûleurs mazout de 23,8 à 485 kW | FI HVAC', desc: 'Sept brûleurs mazout FI HVAC à une ou deux allures, de 23,8 à 485 kW : puissances, cotes, courbes et fiches PDF. Devis pour l’Algérie.', h1: 'Brûleurs mazout', lead: 'Sept modèles de 23,8 à 485 kW. Les ML3 à ML20 fonctionnent à une allure. Les ML34 et ML44 ont deux allures, pour mieux suivre la demande de chaleur.' },
-    gaz: { title: 'Brûleurs gaz naturel de 11 à 550 kW | FI HVAC', desc: 'Dix brûleurs gaz naturel FI HVAC à une allure, deux allures ou modulants, de 11 à 550 kW : puissances, cotes, courbes et fiches PDF.', h1: 'Brûleurs gaz', lead: 'Dix modèles de 11 à 550 kW. À une allure pour les besoins simples, à deux allures ou modulants quand la demande de chaleur varie.' },
-    power: 'Puissance recherchée', mode: 'Fonctionnement', allModes: 'Tous', reset: 'Effacer les filtres', see: 'Voir la fiche',
-    count0: 'Aucun modèle', count1: '1 modèle', count2: '2 modèles', countN: '{n} modèles', empty: 'Aucun modèle ne correspond à ces filtres.', emptyHelp: 'Effacez les filtres ou demandez-nous conseil.',
+    see: 'Voir la fiche',
     modesTitle: 'Une allure, deux allures ou modulant ?',
     modes: [
       { t: 'Une allure', d: 'Le brûleur fonctionne à une seule puissance, ou s’arrête. Simple, pour une demande régulière.' },
@@ -94,10 +98,8 @@ const fr = {
     ],
   },
   product: {
-    title: '{ref}, {family}, {range} kW | FI HVAC', desc: '{ref} : {family}, {range} kW. Courbe de puissance, cotes, bride, équipement et fiche PDF. Devis FI HVAC pour l’Algérie.',
     fuel: 'Énergie', power: 'Puissance', flow: 'Débit de mazout', mode: 'Fonctionnement', weight: 'Poids emballé', use: 'Usages courants', gas: 'Raccord gaz', norm: 'Norme de la catégorie', normOil: 'EN 267, brûleurs mazout',
     lowNote: '{low} kW est la puissance minimale en 1re allure. Pour choisir le brûleur, retenez la plage utile : de {min} à {max} kW.',
-    quote: 'Demander un devis pour ce modèle', pdf: 'Télécharger la fiche PDF',
     tabFlange: 'Bride', tabs: 'Rubriques de la fiche',
     curve: 'Diagramme de puissance', curveText: 'La zone bleue montre la puissance disponible selon la contre-pression du foyer. Le point de fonctionnement de votre chaudière doit se trouver dans cette zone.',
     curveNote: 'Courbe indicative. Conditions : 20 °C, 1013,5 mbar, altitude 0 m.', curveMod: 'Plage de modulation', curveMod2: 'Plage de 1re allure', axisX: 'Puissance (kW)', axisY: 'Contre-pression (mbar)',
@@ -106,7 +108,7 @@ const fr = {
     dim: { A: 'Largeur du capot', D: 'Hauteur du capot', E: 'Profondeur', F: 'Longueur de la tête', H: 'Diamètre de la tête', I: 'De l’axe de la tête au bas du capot', L: 'Du capot à la bride', M: 'Raccord gaz', N: 'De l’axe du gaz à la bride', O: 'Longueur, brûleur ouvert sur ses barres', V: 'De l’axe de la tête à l’axe du gaz' } as Record<string, string>,
     head: 'Deux valeurs : tête standard, puis tête rallongée.',
     flange: 'Bride de fixation', flangeNo: 'Nous consulter', flangeNoText: 'Les cotes de bride du {model} sont à confirmer. Contactez-nous avant de percer ou de commander.', flangeAlt: 'Schéma de la bride du {model}, avec ses repères',
-    equip: 'Équipement', near: 'Modèles proches', zoom: 'Agrandir la photo', unzoom: 'Réduire la photo', photoN: 'Photo {n}', photoNote: 'Photo de la série. L’aspect peut varier selon la taille.',
+    equip: 'Équipement', zoom: 'Agrandir la photo', unzoom: 'Réduire la photo', photoN: 'Photo {n}', photoNote: 'Photo de la série. L’aspect peut varier selon la taille.',
     remind: 'Le choix dépend de la puissance et de la contre-pression de la chaudière. Faites-le valider par un technicien.',
     uses: { s: 'Maisons, villas, petits commerces', m: 'Grandes villas, petits immeubles, commerces', l: 'Immeubles, hôtels, équipements collectifs', xl: 'Grands bâtiments, petite et moyenne industrie' },
   },
@@ -116,7 +118,7 @@ const fr = {
     mode: { oil1: 'Une allure', oil2: 'Deux allures', gas1: 'Une allure', gasM: 'Deux allures ou modulant', gas34: 'Deux allures ou modulant' } as Record<string, string>,
     full: { oil1: 'Brûleur mazout ML', oil2: 'Brûleur mazout ML 34-44', gas1: 'Brûleur gaz MG', gasM: 'Brûleur gaz MG Z-ZM', gas34: 'Brûleur gaz MG 34-44' } as Record<string, string>,
     pump: 'Pompe pour brûleur mazout', valve: ['Électrovanne mazout', 'Électrovanne gaz'], ask: 'Demander un devis',
-    size: 'Capacité', sizes: 'Capacités', quote: 'Devis pour le {ref}', pdf: 'Fiche PDF', others: 'Les autres brûleurs', all: 'Toutes les capacités', views: 'Photos du brûleur',
+    size: 'Capacité', sizes: 'Capacités', quote: 'Devis pour le {ref}', pdf: 'Fiche PDF', others: 'Les autres brûleurs', views: 'Photos du brûleur',
     metaTitle: '{name}, {range} kW | FI HVAC', metaDesc: '{name}, {mode}, {range} kW. Capacités : {refs}. Puissance, cotes, bride et équipement. Devis FI HVAC.',
   },
   equip: {
@@ -127,16 +129,15 @@ const fr = {
     gas34: ['Monophasé 220-230 V ou triphasé 380-400 V', 'Tête de combustion réglable selon la puissance', 'Servomoteur qui règle l’air et le gaz ensemble', 'Sonde d’ionisation pour surveiller la flamme', 'Pressostat d’air', 'Coffret de contrôle avec diagnostic des pannes', 'Barres coulissantes pour l’entretien', 'Protection électrique IP 40'],
   },
   docs: {
-    title: 'Documentation technique et fiches PDF | FI HVAC', desc: 'Téléchargez les 17 fiches techniques des brûleurs FI HVAC en français et en arabe, et apprenez à lire une référence.',
-    h1: 'Documentation technique', lead: 'Une fiche PDF par brûleur, en français et en arabe : puissance, courbe, cotes, bride et équipement.',
-    ref: 'Référence', power: 'Puissance (kW)', frName: 'Français', arName: 'Arabe', dl: 'Fiche {ref} en PDF',
+    title: 'Documentation technique et fiches PDF | FI HVAC', desc: 'Téléchargez les fiches techniques des brûleurs FI HVAC en français, en anglais et en arabe, et apprenez à lire une référence.',
+    h1: 'Documentation technique', lead: 'Une fiche PDF par brûleur, en trois langues, avec toutes ses capacités : puissance, courbes, cotes, bride et équipement.',
+    burner: 'Brûleur', power: 'Puissance', sheets: 'Fiches PDF', dl: '{name}, fiche PDF, {lang}', langs: { fr: 'français', en: 'anglais', ar: 'arabe' } as Record<string, string>,
     readTitle: 'Lire une référence', readLead: 'Chaque partie du nom donne une information. Exemple avec un brûleur gaz :',
     parts: [['M', 'Série'], ['G', 'Énergie : G pour gaz, L pour mazout'], ['34', 'Taille du brûleur'], ['/1', 'Une allure'], ['Z', 'Deux allures'], ['ZM', 'Modulant']],
     head: 'Pour les tailles 34 et 44, précisez aussi la longueur de tête : TS pour la tête standard, TR pour la tête rallongée.',
     catalogue: 'Catalogue complet',
   },
   services: {
-    title: 'Services et assistance | FI HVAC', desc: 'Conseil technique, choix du brûleur, mise en service et maintenance : contactez l’assistance FI HVAC.',
     h1: 'Services et assistance', lead: 'Nous vous accompagnons avant l’achat, au premier démarrage et pendant l’entretien.',
     items: [
       { t: 'Conseil technique', d: 'Nous répondons à vos questions sur l’énergie, le fonctionnement et le raccordement.' },
@@ -149,9 +150,9 @@ const fr = {
     formTitle: 'Demander une assistance', formLead: 'Indiquez le modèle et ce que vous constatez.',
   },
   contact: {
-    title: 'Contact et téléchargements | FI HVAC', desc: 'Contactez FI HVAC à Marseille par téléphone, e-mail ou formulaire, et téléchargez les fiches techniques des brûleurs.',
-    h1: 'Contact et téléchargements', lead: 'Appelez-nous ou écrivez-nous. Pour un prix, utilisez plutôt la demande de devis.',
-    address: 'Adresse', phone: 'Téléphone', email: 'E-mail', formTitle: 'Nous écrire', dlTitle: 'Téléchargements', dlText: 'Les 17 fiches techniques existent en français et en arabe.', dl: 'Voir toutes les fiches PDF',
+    title: 'Nous contacter : services et assistance | FI HVAC', desc: 'Contactez FI HVAC à Marseille par téléphone, e-mail ou formulaire : conseil technique, choix du brûleur, mise en service et maintenance.',
+    h1: 'Nous contacter', lead: 'Appelez-nous ou écrivez-nous. Pour un prix, utilisez plutôt la demande de devis.', choose: 'Votre demande',
+    address: 'Adresse', phone: 'Téléphone', email: 'E-mail', formTitle: 'Nous écrire', dl: 'Voir toutes les fiches PDF',
   },
   quote: { title: 'Demande de devis | FI HVAC', desc: 'Demandez un devis pour un brûleur mazout ou gaz FI HVAC. Pour les OEM, les installateurs et les industriels.', h1: 'Demande de devis', lead: 'Les champs marqués d’un astérisque sont obligatoires.', you: 'Vos coordonnées', need: 'Votre besoin', aside: 'Vous ne connaissez pas le modèle ?', asideText: 'Choisissez « Je ne sais pas » et donnez la puissance de la chaudière. Nous chercherons avec vous.' },
   form: {

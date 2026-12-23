@@ -19,15 +19,15 @@ for (const f of html) for (const m of readFileSync(f, 'utf8').matchAll(/(?:href|
 for (const t of targets) { const p = join('dist', decodeURIComponent(t)); if (!existsSync(p) || (statSync(p).isDirectory() && !existsSync(join(p, 'index.html')))) errors.push(`lien mort ${t}`); }
 const titles = {}; for (const f of html) { const s = readFileSync(f, 'utf8'), k = s.match(/<title>(.*?)<\/title>/)?.[1]; (titles[k] ??= []).push(f); }
 // les anciennes adresses ne font que rediriger : elles gardent un titre court et ne sont pas indexées
-for (const [k, v] of Object.entries(titles)) if (v.filter((f) => !/bruleurs-(gaz|fioul)/.test(f)).length > 1) errors.push(`titre en double ${k}`);
+for (const [k, v] of Object.entries(titles)) if (v.filter((f) => !/bruleurs-(gaz|fioul)|services/.test(f)).length > 1) errors.push(`titre en double ${k}`);
 
 // 2. Rendu
 const srv = await serve('dist');
 const b = await chromium.launch({ channel: 'chrome' }).catch(() => chromium.launch({ channel: 'msedge' }));
-const pages = ['', 'societe/', 'produits/', 'produits/bruleur-gaz-mg/', 'produits/bruleur-gaz-mg-z-zm/', 'produits/bruleur-gaz-mg-34-44/', 'produits/bruleur-mazout-ml/', 'produits/bruleur-mazout-ml-34-44/', 'documentation/', 'services/', 'contact/', 'devis/', 'mentions-legales/', 'confidentialite/'];
+const pages = ['', 'societe/', 'produits/', 'produits/bruleur-gaz-mg/', 'produits/bruleur-gaz-mg-z-zm/', 'produits/bruleur-gaz-mg-34-44/', 'produits/bruleur-mazout-ml/', 'produits/bruleur-mazout-ml-34-44/', 'documentation/', 'contact/', 'devis/', 'mentions-legales/', 'confidentialite/'];
 if (shots) mkdirSync(shots, { recursive: true });
 const largeurs = [[390, 780], [768, 1024], [1440, 850]];
-await Promise.all(largeurs.flatMap(([w, h]) => ['fr', 'ar'].map(async (lang) => {
+await Promise.all(largeurs.flatMap(([w, h]) => ['fr', 'en', 'ar'].map(async (lang) => {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 500, hasTouch: w < 500 });
   const page = await ctx.newPage(); let id = '';
   page.on('console', (m) => m.type() === 'error' && errors.push(`${id} console : ${m.text()}`)); page.on('pageerror', (e) => errors.push(`${id} script : ${e.message}`));

@@ -1,7 +1,7 @@
 ---
 import Moved from '../../../components/Moved.astro';
-import { dict, langPaths, link } from '../../../lib';
-export const getStaticPaths = langPaths;
+import { dict, link, oldPaths } from '../../../lib';
+export const getStaticPaths = oldPaths;
 const lang = Astro.params.lang!;
 ---
 <Moved lang={lang} to={`${link(lang, 'produits')}#mazout`} label={dict(lang).shop.h1} />

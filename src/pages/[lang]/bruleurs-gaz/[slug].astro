@@ -1,8 +1,8 @@
 ---
 import Moved from '../../../components/Moved.astro';
 import { products } from '../../../data/products';
-import { capLink, langs } from '../../../lib';
-export const getStaticPaths = () => langs.flatMap((lang) => products.filter((p) => p.fuel === 'gaz').map((p) => ({ params: { lang, slug: p.slug }, props: { p } })));
+import { capLink, oldLangs } from '../../../lib';
+export const getStaticPaths = () => oldLangs.flatMap((lang) => products.filter((p) => p.fuel === 'gaz').map((p) => ({ params: { lang, slug: p.slug }, props: { p } })));
 const { p } = Astro.props, lang = Astro.params.lang!;
 ---
 <Moved lang={lang} to={capLink(lang, p)} label={p.ref} />

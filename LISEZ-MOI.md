@@ -1,6 +1,6 @@
 # Site FI HVAC
 
-Site statique en français et en arabe, fait avec Astro. Rien n'est en ligne.
+Site statique en français, en anglais et en arabe, fait avec Astro. Une version d'essai est sur GitHub Pages ; le vrai domaine n'est pas encore branché.
 
 ## Voir le site sur l'ordinateur
 
@@ -33,7 +33,7 @@ npm run build
 npm run check:site
 ```
 
-1. `pdf` refait les 34 fiches PDF (Chrome ou Edge nécessaire).
+1. `pdf` refait les 15 fiches PDF (Chrome ou Edge nécessaire).
 2. `build` crée le site complet dans `dist/`.
 3. `check:site` contrôle les liens, les débordements, les erreurs et les mentions interdites.
 
@@ -48,6 +48,9 @@ npm run check:site
 | Ville de la page Société | `src/components/Reach.astro`, `src/scripts/reach.ts` |
 | Page Produits | `src/pages/[lang]/produits/index.astro`, `src/components/BurnerCard.astro` |
 | Fiche d'un brûleur, avec ses capacités | `src/components/Sheet.astro`, `src/scripts/sheet.ts` |
+| Textes des trois langues | `src/i18n/fr.ts`, `en.ts`, `ar.ts` |
+| Nouveauté de l'accueil | `src/components/Soon.astro` |
+| Fiches PDF | `src/pages/fiche/[lang]/[slug].astro`, puis `npm run pdf` |
 | Anciennes adresses | `src/components/Moved.astro`, `public/.htaccess` |
 | Mouvements partagés, sans bibliothèque externe | `src/scripts/motion.ts` |
 

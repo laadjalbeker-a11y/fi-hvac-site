@@ -8,11 +8,8 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 |---|---|---:|
 | `nav.societe` | Société | الشركة |
 | `nav.produits` | Produits | المنتجات |
-| `nav.fioul` | Brûleurs mazout | حارقات المازوت |
-| `nav.gaz` | Brûleurs gaz | حارقات الغاز |
 | `nav.documentation` | Documentation | الوثائق التقنية |
-| `nav.services` | Services | الخدمات |
-| `nav.contact` | Contact | اتصل بنا |
+| `nav.contact` | Nous contacter | اتصل بنا |
 | `nav.plus` | En savoir plus | اعرف المزيد |
 | `nav.filtrer` | Filtrer | تصفية |
 | `nav.devis` | Demander un devis | اطلب عرض سعر |
@@ -82,14 +79,6 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | `home.seriesNav` | Séries de brûleurs | سلاسل الحارقات |
 | `home.seriesSee` | Voir la série | عرض السلسلة |
 | `home.partsAll` | Vue entière | الصورة كاملة |
-| `home.closeTitle` | De près | عن قرب |
-| `home.close.0` | Tête de combustion, mazout | رأس الاحتراق، مازوت |
-| `home.close.1` | Rampe gaz | خط الغاز |
-| `home.close.2` | Tête et bride, 34 et 44 | الرأس والشفة، 34 و44 |
-| `home.close.3` | Servomoteur | المحرك المؤازر |
-| `home.close.4` | Tête et bride, modulant | الرأس والشفة، تعديل مستمر |
-| `home.close.5` | Filtre, régulateur et vanne | المصفاة والمنظّم والصمام |
-| `home.close.6` | Tête et bride, mazout | الرأس والشفة، مازوت |
 | `home.selTitle` | Quel brûleur pour votre chaudière ? | أي حارق يناسب مرجلك؟ |
 | `home.selLead` | Indiquez la puissance à fournir. Les modèles adaptés s’affichent aussitôt. | أدخل القدرة المطلوبة، وستظهر الطرازات المناسبة مباشرة. |
 | `home.rangesTitle` | Deux gammes, selon votre énergie | مجموعتان حسب نوع الطاقة |
@@ -101,12 +90,14 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | `home.ranges.gaz.d` | Pour les chaudières raccordées au gaz naturel. Dix modèles de 11 à 550 kW, à une allure, à deux allures ou modulants. | للمراجل الموصولة بالغاز الطبيعي. عشرة طرازات من 11 إلى 550 kW، بمرحلة واحدة أو مرحلتين أو بتعديل مستمر. |
 | `home.ranges.gaz.cta` | Voir les brûleurs gaz | تصفّح حارقات الغاز |
 | `home.ranges.gaz.alt` | Brûleur gaz FI HVAC modulant avec sa rampe gaz | حارق غاز FI HVAC بتعديل مستمر مع خط الغاز |
-| `home.accessTitle` | Aller plus loin | لمعرفة المزيد |
+| `home.neuf.t` | Nouveauté | جديد |
+| `home.neuf.d` | Un nouveau brûleur gaz | حارق غاز جديد |
+| `home.neuf.soon` | Coming soon | قريبًا |
+| `home.neuf.alt` | Nouveau brûleur gaz FI HVAC, avec sa rampe gaz au-dessus | حارق غاز جديد من FI HVAC مع خط الغاز في الأعلى |
 | `home.access.produits` | Brûleurs, pompes, électrovannes et sondes de température. | الحارقات والمضخات والصمامات الكهربائية ومجسات الحرارة. |
 | `home.access.societe` | Qui nous sommes et avec qui nous travaillons. | من نحن ومع من نعمل. |
-| `home.access.documentation` | Les 17 fiches techniques en PDF et la lecture des références. | البطاقات التقنية السبع عشرة بصيغة PDF وطريقة قراءة المراجع. |
-| `home.access.services` | Conseil, choix du matériel, mise en service et maintenance. | الاستشارة واختيار العتاد والتشغيل الأول والصيانة. |
-| `home.access.contact` | Nos coordonnées, un formulaire et les téléchargements. | عنواننا ونموذج المراسلة والملفات القابلة للتنزيل. |
+| `home.access.documentation` | Les fiches techniques en PDF et la lecture des références. | البطاقات التقنية بصيغة PDF وطريقة قراءة المراجع. |
+| `home.access.contact` | Conseil, assistance, formulaires et coordonnées. | الاستشارة والمساعدة والنماذج ومعلومات الاتصال. |
 
 ## sel
 
@@ -137,7 +128,7 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 
 | Repère | Français | العربية |
 |---|---|---:|
-| `cta.t` | Une chaudière à équiper ? | هل لديك مرجل تريد تجهيزه؟ |
+| `cta.t` | Un générateur de chaleur à équiper ? | هل لديك مولّد حرارة تريد تجهيزه؟ |
 | `cta.d` | Envoyez-nous la puissance, l’énergie et la quantité. Nous vous répondrons par une offre. | أرسل إلينا القدرة ونوع الطاقة والكمية، وسنرد عليك بعرض سعر. |
 | `cta.tel` | Nous appeler | اتصل بنا |
 
@@ -154,6 +145,15 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | `societe.reach.steps.3` | Usine | مصنع |
 | `societe.reach.end` | Une marque pour tous les besoins | علامة واحدة لكل الاحتياجات |
 | `societe.reach.endText` | De la maison à l’usine, de 11 à 550 kW. | من المنزل إلى المصنع، من 11 إلى 550 kW. |
+| `societe.pres.t` | L’énergie maîtrisée | التحكم في الطاقة |
+| `societe.pres.d` | FI HVAC propose aux professionnels des solutions thermiques au service de leur productivité. | تقدّم FI HVAC للمهنيين حلولًا حرارية تخدم إنتاجيتهم. |
+| `societe.pres.pts.0.t` | Puissance adaptée | قدرة ملائمة |
+| `societe.pres.pts.0.d` | Jusqu’à 550 kW, pour répondre à vos installations les plus exigeantes. | حتى 550 kW لتلبية احتياجات منشآتك الأكثر تطلبًا. |
+| `societe.pres.pts.1.t` | Flexibilité totale | مرونة كاملة |
+| `societe.pres.pts.1.d` | À une allure, à deux allures ou modulants pour le gaz : vous pilotez votre consommation avec précision. | بمرحلة واحدة أو مرحلتين أو بتعديل مستمر للغاز: تتحكم في استهلاكك بدقة. |
+| `societe.pres.pts.2.t` | Expertise de terrain | خبرة ميدانية |
+| `societe.pres.pts.2.d` | Nos ingénieurs et nos experts techniques vous suivent, du premier conseil à la commercialisation. | يرافقك مهندسونا وخبراؤنا التقنيون من أول استشارة إلى التسويق. |
+| `societe.pres.end` | Optimisez vos rendements. Sécurisez vos installations. | حسّن مردودك. وأمّن منشآتك. |
 | `societe.p.0` | FI HVAC, société française basée à Marseille, propose aux professionnels une gamme complète de brûleurs, de composants et d’accessoires pour les équipements thermiques. Depuis la France, nous exportons nos produits vers l’Algérie. | FI HVAC شركة فرنسية مقرها مرسيليا، تقدّم للمهنيين مجموعة كاملة من الحارقات والمكوّنات والملحقات الخاصة بالتجهيزات الحرارية. ومن فرنسا نصدّر منتجاتنا إلى الجزائر. |
 | `societe.p.1` | Notre gamme comprend 5 brûleurs au gaz et au mazout, déclinés en 17 capacités, à une allure, à deux allures ou modulants, jusqu’à 550 kW. Elle répond aux besoins du chauffage domestique, des bâtiments collectifs, des commerces et de l’industrie. | تضم مجموعتنا 5 حارقات للغاز والمازوت بـ 17 قدرة، بمرحلة واحدة أو مرحلتين أو بتعديل مستمر، وتصل قدرتها إلى 550 kW. وهي تلبّي احتياجات التدفئة المنزلية والمباني الجماعية والمحلات التجارية والصناعة. |
 | `societe.p.2` | Nous accompagnons nos clients à chaque étape : conseil technique, choix du matériel, mise en service et maintenance. | نرافق عملاءنا في كل خطوة: الاستشارة التقنية واختيار العتاد والتشغيل الأول والصيانة. |
@@ -171,25 +171,7 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 
 | Repère | Français | العربية |
 |---|---|---:|
-| `list.fioul.title` | Brûleurs mazout de 23,8 à 485 kW \| FI HVAC | حارقات مازوت من 23,8 إلى 485 kW \| FI HVAC |
-| `list.fioul.desc` | Sept brûleurs mazout FI HVAC à une ou deux allures, de 23,8 à 485 kW : puissances, cotes, courbes et fiches PDF. Devis pour l’Algérie. | سبعة حارقات مازوت FI HVAC بمرحلة واحدة أو مرحلتين، من 23,8 إلى 485 kW: القدرات والمقاسات والمنحنيات وبطاقات PDF. |
-| `list.fioul.h1` | Brûleurs mazout | حارقات المازوت |
-| `list.fioul.lead` | Sept modèles de 23,8 à 485 kW. Les ML3 à ML20 fonctionnent à une allure. Les ML34 et ML44 ont deux allures, pour mieux suivre la demande de chaleur. | سبعة طرازات من 23,8 إلى 485 kW. تعمل الطرازات من ML3 إلى ML20 بمرحلة واحدة، أما ML34 وML44 فبمرحلتين لمواكبة الحاجة إلى الحرارة. |
-| `list.gaz.title` | Brûleurs gaz naturel de 11 à 550 kW \| FI HVAC | حارقات غاز طبيعي من 11 إلى 550 kW \| FI HVAC |
-| `list.gaz.desc` | Dix brûleurs gaz naturel FI HVAC à une allure, deux allures ou modulants, de 11 à 550 kW : puissances, cotes, courbes et fiches PDF. | عشرة حارقات غاز طبيعي FI HVAC بمرحلة واحدة أو مرحلتين أو بتعديل مستمر، من 11 إلى 550 kW: القدرات والمقاسات والمنحنيات وبطاقات PDF. |
-| `list.gaz.h1` | Brûleurs gaz | حارقات الغاز |
-| `list.gaz.lead` | Dix modèles de 11 à 550 kW. À une allure pour les besoins simples, à deux allures ou modulants quand la demande de chaleur varie. | عشرة طرازات من 11 إلى 550 kW. مرحلة واحدة للاحتياجات البسيطة، ومرحلتان أو تعديل مستمر عندما تتغيّر الحاجة إلى الحرارة. |
-| `list.power` | Puissance recherchée | القدرة المطلوبة |
-| `list.mode` | Fonctionnement | طريقة العمل |
-| `list.allModes` | Tous | الكل |
-| `list.reset` | Effacer les filtres | امسح عوامل التصفية |
 | `list.see` | Voir la fiche | عرض البطاقة |
-| `list.count0` | Aucun modèle | لا يوجد طراز |
-| `list.count1` | 1 modèle | طراز واحد |
-| `list.count2` | 2 modèles | طرازان |
-| `list.countN` | {n} modèles | عدد الطرازات: {n} |
-| `list.empty` | Aucun modèle ne correspond à ces filtres. | لا يوجد طراز يطابق هذا البحث. |
-| `list.emptyHelp` | Effacez les filtres ou demandez-nous conseil. | امسح عوامل التصفية أو اطلب نصيحتنا. |
 | `list.modesTitle` | Une allure, deux allures ou modulant ? | مرحلة واحدة أم مرحلتان أم تعديل مستمر؟ |
 | `list.modes.0.t` | Une allure | مرحلة واحدة |
 | `list.modes.0.d` | Le brûleur fonctionne à une seule puissance, ou s’arrête. Simple, pour une demande régulière. | يعمل الحارق بقدرة واحدة أو يتوقف. حل بسيط عندما تكون الحاجة منتظمة. |
@@ -202,8 +184,6 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 
 | Repère | Français | العربية |
 |---|---|---:|
-| `product.title` | {ref}, {family}, {range} kW \| FI HVAC | {ref}، {family}، {range} kW \| FI HVAC |
-| `product.desc` | {ref} : {family}, {range} kW. Courbe de puissance, cotes, bride, équipement et fiche PDF. Devis FI HVAC pour l’Algérie. | {ref}: {family}، {range} kW. منحنى القدرة والمقاسات والشفة والتجهيزات وبطاقة PDF. عرض سعر من FI HVAC للجزائر. |
 | `product.fuel` | Énergie | الطاقة |
 | `product.power` | Puissance | القدرة |
 | `product.flow` | Débit de mazout | استهلاك المازوت |
@@ -214,8 +194,6 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | `product.norm` | Norme de la catégorie | المعيار الخاص بهذه الفئة |
 | `product.normOil` | EN 267, brûleurs mazout | EN 267، حارقات المازوت |
 | `product.lowNote` | {low} kW est la puissance minimale en 1re allure. Pour choisir le brûleur, retenez la plage utile : de {min} à {max} kW. | أدنى قدرة في المرحلة الأولى هي {low} kW. لاختيار الحارق اعتمد مجال الاستعمال: من {min} إلى {max} kW. |
-| `product.quote` | Demander un devis pour ce modèle | اطلب عرض سعر لهذا الطراز |
-| `product.pdf` | Télécharger la fiche PDF | نزّل البطاقة بصيغة PDF |
 | `product.tabFlange` | Bride | الشفة |
 | `product.tabs` | Rubriques de la fiche | أقسام البطاقة |
 | `product.curve` | Diagramme de puissance | مخطط القدرة |
@@ -250,7 +228,6 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | `product.flangeNoText` | Les cotes de bride du {model} sont à confirmer. Contactez-nous avant de percer ou de commander. | مقاسات شفة {model} قيد التأكيد. اتصل بنا قبل الثقب أو الطلب. |
 | `product.flangeAlt` | Schéma de la bride du {model}, avec ses repères | رسم شفة {model} مع رموز المقاسات |
 | `product.equip` | Équipement | التجهيزات |
-| `product.near` | Modèles proches | طرازات قريبة |
 | `product.zoom` | Agrandir la photo | كبّر الصورة |
 | `product.unzoom` | Réduire la photo | صغّر الصورة |
 | `product.photoN` | Photo {n} | الصورة {n} |
@@ -295,7 +272,6 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | `shop.quote` | Devis pour le {ref} | عرض سعر للطراز {ref} |
 | `shop.pdf` | Fiche PDF | بطاقة PDF |
 | `shop.others` | Les autres brûleurs | الحارقات الأخرى |
-| `shop.all` | Toutes les capacités | كل القدرات |
 | `shop.views` | Photos du brûleur | صور الحارق |
 | `shop.metaTitle` | {name}, {range} kW \| FI HVAC | {name}، {range} kW \| FI HVAC |
 | `shop.metaDesc` | {name}, {mode}, {range} kW. Capacités : {refs}. Puissance, cotes, bride et équipement. Devis FI HVAC. | {name}، {mode}، {range} kW. القدرات: {refs}. القدرة والمقاسات والشفة والتجهيزات. عرض سعر من FI HVAC. |
@@ -349,14 +325,16 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | Repère | Français | العربية |
 |---|---|---:|
 | `docs.title` | Documentation technique et fiches PDF \| FI HVAC | الوثائق التقنية وبطاقات PDF \| FI HVAC |
-| `docs.desc` | Téléchargez les 17 fiches techniques des brûleurs FI HVAC en français et en arabe, et apprenez à lire une référence. | نزّل البطاقات التقنية السبع عشرة لحارقات FI HVAC بالعربية والفرنسية، وتعلّم قراءة المرجع. |
+| `docs.desc` | Téléchargez les fiches techniques des brûleurs FI HVAC en français, en anglais et en arabe, et apprenez à lire une référence. | نزّل البطاقات التقنية لحارقات FI HVAC بالعربية والفرنسية والإنجليزية، وتعلّم قراءة المرجع. |
 | `docs.h1` | Documentation technique | الوثائق التقنية |
-| `docs.lead` | Une fiche PDF par brûleur, en français et en arabe : puissance, courbe, cotes, bride et équipement. | بطاقة PDF لكل حارق بالعربية والفرنسية: القدرة والمنحنى والمقاسات والشفة والتجهيزات. |
-| `docs.ref` | Référence | المرجع |
-| `docs.power` | Puissance (kW) | القدرة (kW) |
-| `docs.frName` | Français | الفرنسية |
-| `docs.arName` | Arabe | العربية |
-| `docs.dl` | Fiche {ref} en PDF | بطاقة {ref} بصيغة PDF |
+| `docs.lead` | Une fiche PDF par brûleur, en trois langues, avec toutes ses capacités : puissance, courbes, cotes, bride et équipement. | بطاقة PDF لكل حارق، بثلاث لغات، مع كل قدراته: القدرة والمنحنيات والمقاسات والشفة والتجهيزات. |
+| `docs.burner` | Brûleur | الحارق |
+| `docs.power` | Puissance | القدرة |
+| `docs.sheets` | Fiches PDF | بطاقات PDF |
+| `docs.dl` | {name}, fiche PDF, {lang} | {name}، بطاقة PDF، {lang} |
+| `docs.langs.fr` | français | الفرنسية |
+| `docs.langs.en` | anglais | الإنجليزية |
+| `docs.langs.ar` | arabe | العربية |
 | `docs.readTitle` | Lire une référence | كيف تقرأ المرجع؟ |
 | `docs.readLead` | Chaque partie du nom donne une information. Exemple avec un brûleur gaz : | كل جزء من الاسم يعطي معلومة. مثال من حارقات الغاز: |
 | `docs.parts.0.0` | M | M |
@@ -378,8 +356,6 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 
 | Repère | Français | العربية |
 |---|---|---:|
-| `services.title` | Services et assistance \| FI HVAC | الخدمات والمساعدة \| FI HVAC |
-| `services.desc` | Conseil technique, choix du brûleur, mise en service et maintenance : contactez l’assistance FI HVAC. | استشارة تقنية واختيار الحارق والتشغيل الأول والصيانة: اتصل بفريق المساعدة في FI HVAC. |
 | `services.h1` | Services et assistance | الخدمات والمساعدة |
 | `services.lead` | Nous vous accompagnons avant l’achat, au premier démarrage et pendant l’entretien. | نرافقك قبل الشراء وعند التشغيل الأول وأثناء الصيانة. |
 | `services.items.0.t` | Conseil technique | استشارة تقنية |
@@ -399,16 +375,15 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 
 | Repère | Français | العربية |
 |---|---|---:|
-| `contact.title` | Contact et téléchargements \| FI HVAC | اتصل بنا والتنزيلات \| FI HVAC |
-| `contact.desc` | Contactez FI HVAC à Marseille par téléphone, e-mail ou formulaire, et téléchargez les fiches techniques des brûleurs. | اتصل بشركة FI HVAC في مرسيليا بالهاتف أو البريد الإلكتروني أو عبر النموذج، ونزّل البطاقات التقنية للحارقات. |
-| `contact.h1` | Contact et téléchargements | الاتصال والتنزيلات |
+| `contact.title` | Nous contacter : services et assistance \| FI HVAC | اتصل بنا: الخدمات والمساعدة \| FI HVAC |
+| `contact.desc` | Contactez FI HVAC à Marseille par téléphone, e-mail ou formulaire : conseil technique, choix du brûleur, mise en service et maintenance. | اتصل بشركة FI HVAC في مرسيليا بالهاتف أو البريد الإلكتروني أو عبر النموذج: استشارة تقنية واختيار الحارق والتشغيل الأول والصيانة. |
+| `contact.h1` | Nous contacter | اتصل بنا |
 | `contact.lead` | Appelez-nous ou écrivez-nous. Pour un prix, utilisez plutôt la demande de devis. | اتصل بنا أو راسلنا. وللحصول على سعر، استعمل نموذج طلب عرض السعر. |
+| `contact.choose` | Votre demande | نوع طلبك |
 | `contact.address` | Adresse | العنوان |
 | `contact.phone` | Téléphone | الهاتف |
 | `contact.email` | E-mail | البريد الإلكتروني |
 | `contact.formTitle` | Nous écrire | راسلنا |
-| `contact.dlTitle` | Téléchargements | التنزيلات |
-| `contact.dlText` | Les 17 fiches techniques existent en français et en arabe. | البطاقات التقنية السبع عشرة متوفرة بالعربية والفرنسية. |
 | `contact.dl` | Voir toutes les fiches PDF | عرض كل بطاقات PDF |
 
 ## quote

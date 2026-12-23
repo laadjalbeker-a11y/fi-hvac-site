@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSy
 import { join } from 'node:path';
 import { serve } from './serveur.mjs';
 const files = (d) => readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? files(join(d, n)) : [join(d, n)]));
-const pages = files('dist').filter((f) => /[\\/](fr|ar)[\\/].*index\.html$/.test(f)).map((f) => '/' + f.replace(/\\/g, '/').replace(/^dist\//, '').replace('index.html', '')).sort();
+const pages = files('dist').filter((f) => /[\\/](fr|en|ar)[\\/].*index\.html$/.test(f)).map((f) => '/' + f.replace(/\\/g, '/').replace(/^dist\//, '').replace('index.html', '')).sort();
 const srv = await serve('dist'), b = await chromium.launch({ channel: 'chrome' });
 const ctx = await b.newContext({ javaScriptEnabled: false }), page = await ctx.newPage(); // sans JavaScript : tout le contenu est dans la page
 const inv = {};

@@ -2,31 +2,52 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Form from '../../components/Form.astro';
+import Rows from '../../components/Rows.astro';
 import site from '../../config/site.json';
 import { dict, langPaths, link, type Lang } from '../../lib';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = dict(lang);
-const c = t.contact, a = site.adresse;
+const c = t.contact, s = t.services, a = site.adresse;
 const cat = site.catalogue as Record<string, string | null>;
 ---
 <Base lang={lang} title={c.title} desc={c.desc} path="contact" section="contact" cta={false}>
   <PageHead lang={lang} h1={c.h1} lead={c.lead} family="oil2">
     <a class="telbig" href={`tel:${site.telephone.lien}`}><span class="sr">{c.phone} </span><bdi dir="ltr">{site.telephone.affiche}</bdi></a>
-    <div class="btns"><a class="btn" href="#ecrire">{c.formTitle}</a><a class="btn line" href={link(lang, 'devis')}>{t.nav.devis}</a></div>
+    <div class="btns"><a class="btn" href="#ecrire">{c.formTitle}</a><a class="btn line" href="#assistance">{s.formTitle}</a><a class="btn line" href={link(lang, 'devis')}>{t.nav.devis}</a></div>
   </PageHead>
-  <div class="wrap two" id="ecrire">
-    <div><h2>{c.formTitle}</h2>
-      <dl><div><dt>{c.email}</dt><dd><a href={`mailto:${site.email}`}><bdi dir="ltr">{site.email}</bdi></a></dd></div>
-        {site.whatsapp && <div><dt>WhatsApp</dt><dd><a href={`https://wa.me/${String(site.whatsapp).replace(/\D/g, '')}`}><bdi dir="ltr">{site.whatsapp}</bdi></a></dd></div>}
-        <div><dt>{c.address}</dt><dd><address><bdi dir="ltr">{a.rue}<br />{a.codePostal} {a.ville}<br />{a.pays}</bdi></address></dd></div></dl>
-      <div class="acc"><details><summary>{c.dlTitle}</summary><div class="dl"><p>{c.dlText}</p><a href={link(lang, 'documentation')}>{c.dl}</a>{cat[lang] && <a href={cat[lang]!} download>{t.docs.catalogue}</a>}</div></details></div>
-    </div>
-    <Form lang={lang} kind="contact" />
+  <div class="wrap duo" data-duo data-label={c.choose}>
+    <section class="two" id="ecrire" data-tab={c.formTitle}>
+      <div><h2>{c.formTitle}</h2>
+        <dl><div><dt>{c.email}</dt><dd><a href={`mailto:${site.email}`}><bdi dir="ltr">{site.email}</bdi></a></dd></div>
+          {site.whatsapp && <div><dt>WhatsApp</dt><dd><a href={`https://wa.me/${String(site.whatsapp).replace(/\D/g, '')}`}><bdi dir="ltr">{site.whatsapp}</bdi></a></dd></div>}
+          <div><dt>{c.address}</dt><dd><address><bdi dir="ltr">{a.rue}<br />{a.codePostal} {a.ville}<br />{a.pays}</bdi></address></dd></div></dl>
+        <p><a href={link(lang, 'documentation')}>{c.dl}</a></p>{cat[lang] && <p><a href={cat[lang]!} download>{t.docs.catalogue}</a></p>}
+      </div>
+      <Form lang={lang} kind="contact" />
+    </section>
+    <section class="two" id="assistance" data-tab={s.formTitle}>
+      <div><h2>{s.formTitle}</h2><p class="lead">{s.formLead}</p><div class="safe"><h3>{s.safetyTitle}</h3><p>{s.safety}</p></div></div>
+      <Form lang={lang} kind="assistance" />
+    </section>
   </div>
+  <div id="services"><Rows name="services" title={s.h1} lead={s.lead} items={s.items.map((x, i) => ({ ...x, img: ['mg-1', 'ml34-1', 'mgz-1', 'mg34-1'][i], tone: ['f-gaz', 'f-fioul', 'f-gaz', 't-gas34'][i] }))} /></div>
 </Base>
+<script>
+  // Un seul formulaire à la fois. Sans JavaScript, les deux se suivent.
+  const duo = document.querySelector<HTMLElement>('[data-duo]')!, pans = [...duo.querySelectorAll<HTMLElement>(':scope > section')], bar = document.createElement('div');
+  bar.className = 'sw'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', duo.dataset.label!);
+  const btns = pans.map((p, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = p.dataset.tab!; b.addEventListener('click', () => { show(i); history.replaceState(null, '', `#${p.id}`); }); bar.append(b); return b; });
+  const show = (i: number) => { pans.forEach((p, j) => (p.hidden = j !== i)); btns.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i))); };
+  const read = () => { const i = pans.findIndex((p) => `#${p.id}` === location.hash); if (i < 0) return false; show(i); return true; };
+  duo.prepend(bar); if (read()) duo.scrollIntoView({ behavior: 'instant' }); else show(0);
+  document.querySelectorAll<HTMLAnchorElement>('.page-head a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); history.pushState(null, '', a.hash); read(); duo.scrollIntoView(); }));
+  addEventListener('popstate', read);
+</script>
 <style>
   .telbig { display: block; margin-top: 1.6rem; color: inherit; font-size: clamp(1.7rem, 4vw, 3.2rem); font-weight: 680; letter-spacing: -.02em; line-height: 1.2; text-decoration-thickness: 2px; white-space: nowrap; } .btns { margin-top: 1.5rem; }
-  .two { display: grid; grid-template-columns: 1fr 1.6fr; gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: start; padding-block: clamp(3rem, 7vw, 6rem); } h2 { font-size: clamp(2rem, 4vw, 3.4rem); margin-bottom: 1.2rem; } dl { display: grid; gap: 1rem; margin-bottom: 1rem; } dt { color: var(--ink-2); } dd { font-weight: 600; } address { font-style: normal; } .dl { display: grid; gap: .6rem; padding-bottom: 1.3rem; }
-  @media (max-width: 899px) { .two { grid-template-columns: minmax(0, 1fr); } }
+  .duo { padding-block: clamp(2rem, 4vw, 3.5rem) clamp(3rem, 6vw, 5rem); } .duo :global(.sw) { display: flex; border-bottom: 1px solid var(--steel-200); margin-bottom: clamp(1.8rem, 4vw, 3rem); } .duo :global(.sw button) { border: 0; background: none; min-height: 3.6rem; padding: .5rem clamp(.6rem, 2vw, 1.4rem); font-weight: 640; color: var(--ink-2); box-shadow: inset 0 -3px 0 transparent; transition: color .18s, box-shadow .2s; } .duo :global(.sw button:hover), .duo :global(.sw [aria-pressed='true']) { color: var(--ink); } .duo :global(.sw [aria-pressed='true']) { box-shadow: inset 0 -3px 0 var(--red); }
+  .two { display: grid; grid-template-columns: 1fr 1.6fr; gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: start; } .two + .two { margin-top: 4rem; } .duo:has(> :global(.sw)) .two + .two { margin-top: 0; } h2 { font-size: clamp(2rem, 4vw, 3.4rem); margin-bottom: 1.2rem; } dl { display: grid; gap: 1rem; margin-bottom: 1.4rem; } dt { color: var(--ink-2); } dd { font-weight: 600; } address { font-style: normal; }
+  .safe { margin-top: 1.6rem; border: 1px solid var(--red); border-radius: var(--radius); padding: 1.25rem 1.4rem; } .safe h3 { font-size: 1.15rem; margin-bottom: .5rem; }
+  @media (max-width: 899px) { .two { grid-template-columns: minmax(0, 1fr); } .duo :global(.sw button) { flex: 1 1 0; } }
 </style>

@@ -88,9 +88,9 @@ export const series: { family: Family; max: number; min: number }[] = [
 ];
 export const imageData = images as Record<string, { width: number; height: number; widths: number[] }>;
 
-/** Virgule décimale, en français comme en arabe technique algérien */
-export const n = (v: number) => String(v).replace('.', ',');
-export const range = (p: Product) => `${p.low ? `${n(p.low)}/` : ''}${n(p.min)}–${n(p.max)}`;
+/** Virgule décimale en français et en arabe technique algérien, point en anglais */
+export const n = (v: number, lang = 'fr') => (lang === 'en' ? String(v) : String(v).replace('.', ','));
+export const range = (p: Product, lang = 'fr') => `${p.low ? `${n(p.low, lang)}/` : ''}${n(p.min, lang)}–${n(p.max, lang)}`;
 /** Échelle logarithmique 11–550 kW, en pourcentage */
 export const KW_MIN = 11;
 export const KW_MAX = 550;
@@ -108,6 +108,6 @@ export const burners: BurnerLine[] = [
 ];
 export const sizesOf = (b: BurnerLine) => products.filter((p) => p.family === b.family);
 /** Plage du brûleur, toutes capacités comprises. La puissance de 1re allure est donnée capacité par capacité. */
-export const span = (b: BurnerLine) => { const s = sizesOf(b); return `${n(Math.min(...s.map((p) => p.min)))}–${n(Math.max(...s.map((p) => p.max)))}`; };
+export const span = (b: BurnerLine, lang = 'fr') => { const s = sizesOf(b); return `${n(Math.min(...s.map((p) => p.min)), lang)}–${n(Math.max(...s.map((p) => p.max)), lang)}`; };
 /** Photo principale de chaque brûleur, avec la position de sa bouche */
 export const photos = Object.fromEntries(burners.map((b) => [b.family, { main: b.shots[0].img, mouth: b.shots[0].mouth!, glow: b.shots[0].glow! }])) as Record<Family, { main: string; mouth: [number, number]; glow: [number, number] }>;

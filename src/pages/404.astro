@@ -1,9 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import { dict, link } from '../lib';
-const f = dict('fr').e404, a = dict('ar').e404;
+const f = dict('fr').e404, e = dict('en').e404, a = dict('ar').e404;
 ---
 <Base lang="fr" title={f.title} desc={f.d} noindex cta={false}>
-  <div class="wrap section two"><div><h1>{f.h1}</h1><p>{f.d}</p><a class="btn" href={link('fr')}>{f.home}</a></div><div lang="ar" dir="rtl"><h2>{a.h1}</h2><p>{a.d}</p><a class="btn line" href={link('ar')}>{a.home}</a></div></div>
+  <div class="wrap section two"><div><h1>{f.h1}</h1><p>{f.d}</p><a class="btn" href={link('fr')}>{f.home}</a></div><div lang="en"><h2>{e.h1}</h2><p>{e.d}</p><a class="btn line" href={link('en')}>{e.home}</a></div><div lang="ar" dir="rtl"><h2>{a.h1}</h2><p>{a.d}</p><a class="btn line" href={link('ar')}>{a.home}</a></div></div>
 </Base>
-<style>.two { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; } h1, h2 { font-size: var(--t-2xl); } p { margin-block: 1rem 1.5rem; } @media (max-width: 800px) { .two { grid-template-columns: 1fr; } }</style>
+<style>.two { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; } h1, h2 { font-size: var(--t-2xl); } p { margin-block: 1rem 1.5rem; } @media (max-width: 800px) { .two { grid-template-columns: 1fr; } }</style>

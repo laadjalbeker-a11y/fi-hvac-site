@@ -12,12 +12,12 @@ const rows = [...products].sort((a, b) => a.min - b.min || a.max - b.max);
 const hits = rows.filter((p) => start >= p.min && start <= p.max);
 const gap = (p: { min: number; max: number }) => Math.abs(Math.log((p.min * p.max) / start ** 2));
 const best = [...hits].sort((a, b) => gap(a) - gap(b))[0];
-const meta = (p: (typeof rows)[0]) => `${t.fuel[p.fuel]}${lang === 'ar' ? '،' : ','} ${i(`${range(p)}\u00a0kW`)}`;
+const meta = (p: (typeof rows)[0]) => `${t.fuel[p.fuel]}${lang === 'ar' ? '،' : ','} ${i(`${range(p, lang)}\u00a0kW`)}`;
 const payload = { rows: rows.map((p) => ({ min: p.min, max: p.max, fuel: p.fuel, c: curves[p.model], ref: p.ref, slug: burners.find((b) => b.family === p.family)!.slug, href: capLink(lang, p), fam: fams.indexOf(p.family), meta: meta(p) })), txt: { count0: s.count0, count1: s.count1, count2: s.count2, countN: s.countN, quote: i(s.quote) }, quoteUrl: link(lang, 'devis') };
 ---
 <section class="ruler" id="selecteur" data-ruler={JSON.stringify(payload)}>
   <div class="play">
-    <div class="shots" dir="ltr">{fams.map((f) => <div class:list={['shot', `t-${f}`, { on: f === best.family }]} data-tone={`t-${f}`} data-mouth={photos[f].mouth.join()}><p class="num big roll" aria-hidden="true">{start}</p><div class="pic"><Burner family={f} /></div></div>)}</div>
+    <div class="shots" dir="ltr">{fams.map((f) => <div class:list={['shot', `t-${f}`, { on: f === best.family }]} data-tone={`t-${f}`} data-mouth={photos[f].mouth.join()}><p class="num" aria-hidden="true"><span class="roll">{start}</span> kW</p><div class="pic"><Burner family={f} /></div></div>)}</div>
     <div class={`ui t-${best.family}`}>
       <div class="top"><h2>{h.selTitle}</h2>
         <div class="chips" role="group" aria-label={s.presets}><button type="button" data-kw="30">{s.maison}</button><button type="button" data-kw="150">{s.immeuble}</button><button type="button" data-kw="400">{s.industrie}</button></div></div>
@@ -35,7 +35,7 @@ const payload = { rows: rows.map((p) => ({ min: p.min, max: p.max, fuel: p.fuel,
         <div class="ctl"><div class="field"><label for="kw">{s.power}</label><span class="unit" dir="ltr"><input id="kw" type="number" autocomplete="off" inputmode="decimal" min="11" max="550" step="1" value={start} /><span aria-hidden="true">kW</span></span></div>
           <fieldset><legend class="legend">{s.fuel}</legend><div class="seg">{[['', s.all], ['fioul', t.fuel.fioul], ['gaz', t.fuel.gaz]].map(([v, l], k) => <label><input type="radio" name="fuel" value={v} checked={k === 0} />{l}</label>)}</div></fieldset></div>
         <p class="result" aria-live="polite"><strong data-count>{count(s, hits.length)}</strong></p>
-        <ul class="chart" dir="ltr" style={`--p:${pos(start)}%`}>{rows.map((p) => <li class:list={{ hit: hits.includes(p) }}><a href={capLink(lang, p)}><bdi translate="no">{p.ref}</bdi><span class="sr">, {t.fuel[p.fuel]}, {range(p)} kW</span></a><div aria-hidden="true">{p.low && <i class="low" style={`left:${pos(p.low)}%;width:${pos(p.min) - pos(p.low)}%`}></i>}<i class="bar" style={`left:${pos(p.min)}%;width:${pos(p.max) - pos(p.min)}%`}></i></div></li>)}</ul>
+        <ul class="chart" dir="ltr" style={`--p:${pos(start)}%`}>{rows.map((p) => <li class:list={{ hit: hits.includes(p) }}><a href={capLink(lang, p)}><bdi translate="no">{p.ref}</bdi><span class="sr">, {t.fuel[p.fuel]}, {range(p, lang)} kW</span></a><div aria-hidden="true">{p.low && <i class="low" style={`left:${pos(p.low)}%;width:${pos(p.min) - pos(p.low)}%`}></i>}<i class="bar" style={`left:${pos(p.min)}%;width:${pos(p.max) - pos(p.min)}%`}></i></div></li>)}</ul>
         <ul class="keys small"><li><i class="bar"></i>{s.legendUse} (kW)</li><li><i class="low"></i>{s.legendLow}</li></ul>
       </div></details>
       <details><summary>{s.pressure}</summary><div class="in"><div class="field"><span class="unit" dir="ltr"><input id="mbar" type="number" autocomplete="off" inputmode="decimal" min="0" max="8" step="0.1" aria-label={s.pressure} aria-describedby="mbar-h" /><span aria-hidden="true">mbar</span></span><span class="small" id="mbar-h">{s.pressureHelp}</span></div><p class="small">{s.note}</p></div></details>

@@ -1,21 +1,7 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Rows from '../../components/Rows.astro';
-import Form from '../../components/Form.astro';
-import { dict, langPaths, link, type Lang } from '../../lib';
-export const getStaticPaths = langPaths;
-const lang = Astro.params.lang as Lang;
-const t = dict(lang);
-const s = t.services;
+import Moved from '../../components/Moved.astro';
+import { dict, link, oldPaths } from '../../lib';
+export const getStaticPaths = oldPaths;
+const lang = Astro.params.lang!;
 ---
-<Base lang={lang} title={s.title} desc={s.desc} path="services" section="services" cta={false}>
-  <Rows h1 name="services" title={s.h1} lead={s.lead} items={s.items.map((x, i) => ({ ...x, img: ['mg-1', 'ml34-1', 'mgz-1', 'mg34-1'][i], tone: ['t-gas1', 't-oil2', 't-gasM', 't-gas34'][i] }))} />
-  <section class="section steel"><div class="wrap two">
-    <div><h2>{s.formTitle}</h2><p class="lead">{s.formLead}</p><div class="safe"><h3>{s.safetyTitle}</h3><p>{s.safety}</p></div></div>
-    <Form lang={lang} kind="assistance" />
-  </div></section>
-</Base>
-<style>
-  .two { display: grid; grid-template-columns: 1fr 1.6fr; gap: var(--s5) clamp(2rem, 6vw, 6rem); align-items: start; } .two .lead { margin-top: .8rem; } .safe { margin-top: 2rem; background: #fff; border: 1px solid var(--red); border-radius: var(--radius); padding: 1.25rem 1.4rem; } .safe h3 { font-size: 1.15rem; margin-bottom: .5rem; }
-  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
-</style>
+<Moved lang={lang} to={`${link(lang, 'contact')}#services`} label={dict(lang).contact.h1} />
