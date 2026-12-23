@@ -9,7 +9,7 @@ const { lang, title, desc, path = '', noindex = false, cta = true, schema = [], 
 const t = dict(lang);
 const other: Lang = lang === 'fr' ? 'ar' : 'fr';
 const abs = (l: string) => site.url + link(l, path);
-const nav = (Object.keys(routes) as (keyof typeof routes)[]).map((k) => ({ href: link(lang, routes[k]), label: t.nav[k], on: section === k }));
+const nav = (Object.keys(routes) as (keyof typeof routes)[]).map((k) => ({ k, href: link(lang, routes[k]), label: t.nav[k], on: section === k }));
 const org = {
   '@context': 'https://schema.org', '@type': 'Organization', name: site.nom, legalName: site.legal.societe, url: site.url, logo: `${site.url}/logo.svg`, email: site.email, telephone: site.telephone.lien, vatID: site.legal.tva, areaServed: { '@type': 'Country', name: 'Algérie' },
   address: { '@type': 'PostalAddress', streetAddress: site.adresse.rue, postalCode: site.adresse.codePostal, addressLocality: site.adresse.ville, addressCountry: 'FR' },
@@ -42,7 +42,7 @@ const org = {
         <a class="btn" href={link(lang, 'devis')}>{t.nav.devisCourt}</a>
         <details class="menu">
           <summary><span class="o">{t.nav.menu}</span><span class="c">{t.nav.fermer}</span></summary>
-          <nav aria-label={t.nav.principal}><ul>{nav.map((i) => <li><a href={i.href} aria-current={i.on ? 'page' : undefined}>{i.label}</a></li>)}</ul><a class="btn" href={link(lang, 'devis')}>{t.nav.devis}</a></nav>
+          <nav aria-label={t.nav.principal}><ul>{nav.filter((i) => i.k === 'fioul' || i.k === 'gaz').map((i) => <li><a href={i.href} aria-current={i.on ? 'page' : undefined}>{i.label}</a></li>)}</ul><h2>{t.home.accessTitle}</h2><ul>{nav.filter((i) => i.k !== 'fioul' && i.k !== 'gaz').map((i) => <li><a href={i.href} aria-current={i.on ? 'page' : undefined}>{i.label}<small>{t.home.access[i.k as 'contact']}</small></a></li>)}</ul><a class="btn" href={link(lang, 'devis')}>{t.nav.devis}</a></nav>
         </details>
       </div>
     </header>

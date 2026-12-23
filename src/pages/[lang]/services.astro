@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/PageHead.astro';
-import Swap from '../../components/Swap.astro';
+import Rows from '../../components/Rows.astro';
 import Form from '../../components/Form.astro';
 import { dict, langPaths, link, type Lang } from '../../lib';
 export const getStaticPaths = langPaths;
@@ -10,8 +9,7 @@ const t = dict(lang);
 const s = t.services;
 ---
 <Base lang={lang} title={s.title} desc={s.desc} path="services" section="services" cta={false}>
-  <PageHead lang={lang} h1={s.h1} lead={s.lead} tone="t-oil1" />
-  <Swap items={s.items.map((x, i) => ({ ...x, img: ['gaz-1-allure', 'fioul-2-allures', 'detail-gaz-modulant-servo', 'detail-gaz-34-rampe'][i], tone: ['t-gas1', 't-oil2', 't-gasM', 't-gasM'][i] }))} />
+  <Rows h1 name="services" title={s.h1} lead={s.lead} items={s.items.map((x, i) => ({ ...x, img: ['gaz-1-allure', 'fioul-2-allures', 'gaz-modulant', 'gaz-34-44'][i], tone: ['t-gas1', 't-oil2', 't-gasM', 't-gas34'][i] }))} />
   <section class="section steel"><div class="wrap two">
     <div><h2>{s.formTitle}</h2><p class="lead">{s.formLead}</p><div class="safe"><h3>{s.safetyTitle}</h3><p>{s.safety}</p></div></div>
     <Form lang={lang} kind="assistance" />

@@ -1,22 +1,20 @@
 ---
-import Photo from './Photo.astro';
+import Burner from './Burner.astro';
+import type { Family } from '../data/products';
 import { dict, link } from '../lib';
-interface Props { lang: string; h1: string; lead?: string; trail?: [string, string][]; img?: string; tone?: string; mouth?: [number, number] }
-const { lang, h1, lead, trail = [], img, tone = 't-gas34', mouth = [0.6, 0.4] } = Astro.props;
+interface Props { lang: string; h1: string; lead?: string; family?: Family; tone?: string }
+const { lang, h1, lead, family, tone = family ? `t-${family}` : 't-gas34' } = Astro.props;
 const t = dict(lang);
 ---
-<div class:list={['page-head', tone, { pic: img }]}><div class="wrap g">
+<div class:list={['page-head', tone, { pic: family }]}><div class="wrap g">
   <div class="tx">
-    <nav class="crumbs" aria-label={t.nav.fil}><ol><li><a href={link(lang)}>{t.nav.accueil}</a></li>{trail.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ol></nav>
-    <h1>{h1}</h1>
-    {lead && <p class="lead">{lead}</p>}
-    <slot />
+    <nav class="crumbs" aria-label={t.nav.fil}><ol><li><a href={link(lang)}>{t.nav.accueil}</a></li></ol></nav>
+    <h1>{h1}</h1>{lead && <p class="lead">{lead}</p>}<slot />
   </div>
-  {img && <div class="im" dir="ltr" style={`--mx:${mouth[0] * 100}%;--my:${mouth[1] * 100}%`}><Photo name={img} alt="" eager sizes="(min-width: 900px) 620px, 80vw" /></div>}
+  {family && <div class="im lit" dir="ltr" aria-hidden="true"><Burner family={family} eager sizes="(min-width: 900px) 620px, 80vw" /></div>}
 </div></div>
 <style>
-  .page-head { padding-block: clamp(2rem, 4vw, 3.5rem) clamp(2.5rem, 6vw, 5.5rem); position: relative; } h1 { font-size: clamp(2.5rem, 6.4vw, 5.8rem); line-height: 1; } :global([dir='rtl']) h1 { font-size: clamp(2.3rem, 5.2vw, 4.6rem); line-height: 1.3; } .lead { margin-top: 1.4rem; color: var(--fg2); } .crumbs a { color: var(--fg2); }
-  .pic .g { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem clamp(1.5rem, 4vw, 4rem); align-items: center; } .im { margin-block-end: clamp(-9rem, -10vw, -5rem); position: relative; z-index: 2; } .im :global(picture) { display: contents; } .im :global(img) { max-height: 30rem; width: auto; margin-inline: auto; }
-  @media (prefers-reduced-motion: no-preference) { .im { animation: ouvre .9s cubic-bezier(.45, 0, .2, 1) both; } }
-  @media (max-width: 899px) { .pic .g { grid-template-columns: minmax(0, 1fr); } .im { margin-block-end: -5rem; } .im :global(img) { max-height: 15rem; margin-inline: 0; } :global([dir='rtl']) .im { direction: rtl; } }
+  .page-head { padding-block: 1.6rem clamp(2rem, 4vw, 3.5rem); } h1 { font-size: clamp(2.3rem, 6vw, 5.2rem); line-height: 1.02; } :global([dir='rtl']) h1 { font-size: clamp(2.1rem, 5vw, 4.3rem); line-height: 1.3; } .lead { margin-top: 1.1rem; color: var(--fg2); } .crumbs a { color: var(--fg2); }
+  .pic .g { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 4vw, 4rem); align-items: center; } .im { display: grid; place-items: center; } .im :global(img) { max-height: 44svh; }
+  @media (max-width: 899px) { .pic .g { grid-template-columns: minmax(0, 1fr); } .im :global(img) { max-height: 24svh; } }
 </style>

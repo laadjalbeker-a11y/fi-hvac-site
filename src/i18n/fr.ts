@@ -2,6 +2,7 @@ const fr = {
   lang: 'fr', hreflang: 'fr-DZ', dir: 'ltr' as 'ltr' | 'rtl',
   nav: {
     societe: 'Société', fioul: 'Brûleurs fioul', gaz: 'Brûleurs gaz', documentation: 'Documentation', services: 'Services', contact: 'Contact',
+    plus: 'En savoir plus', filtrer: 'Filtrer',
     devis: 'Demander un devis', devisCourt: 'Devis', menu: 'Menu', fermer: 'Fermer', accueil: 'Accueil', passer: 'Aller au contenu', principal: 'Navigation principale', fil: 'Fil d’Ariane',
   },
   fuel: { fioul: 'Fioul', gaz: 'Gaz naturel' },
@@ -97,6 +98,7 @@ const fr = {
     fuel: 'Énergie', power: 'Puissance', flow: 'Débit de fioul', mode: 'Fonctionnement', weight: 'Poids emballé', use: 'Usages courants', gas: 'Raccord gaz', norm: 'Norme de la catégorie', normOil: 'EN 267, brûleurs fioul',
     lowNote: '{low} kW est la puissance minimale en 1re allure. Pour choisir le brûleur, retenez la plage utile : de {min} à {max} kW.',
     quote: 'Demander un devis pour ce modèle', pdf: 'Télécharger la fiche PDF',
+    tabFlange: 'Bride', tabs: 'Rubriques de la fiche',
     curve: 'Diagramme de puissance', curveText: 'La zone bleue montre la puissance disponible selon la contre-pression du foyer. Le point de fonctionnement de votre chaudière doit se trouver dans cette zone.',
     curveNote: 'Courbe indicative. Conditions : 20 °C, 1013,5 mbar, altitude 0 m.', curveMod: 'Plage de modulation', curveMod2: 'Plage de 1re allure', axisX: 'Puissance (kW)', axisY: 'Contre-pression (mbar)',
     curveAlt: 'Diagramme de puissance du {ref}, de {min} à {max} kW.', others: 'Autres modèles de la série',

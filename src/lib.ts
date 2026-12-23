@@ -7,7 +7,7 @@ export const langs: Lang[] = ['fr', 'ar'];
 export const langPaths = () => langs.map((lang) => ({ params: { lang } }));
 
 /** En arabe, isole de gauche à droite les références, nombres et unités (« 550 kW », « MG34/1-Z-ZM »). */
-const LTR = /[A-Za-z0-9{][A-Za-z0-9{}.,/&°"'\-–+ ]*[A-Za-z0-9}"]/g;
+const LTR = /[A-Za-z0-9{][A-Za-z0-9{}.,/&°"'\-–+ \u00a0]*[A-Za-z0-9}"]/g;
 export const iso = (s: string) => (s.includes('\u2066') ? s : s.replace(LTR, (m) => (/^\d+$/.test(m) || /^[A-Za-z]+$/.test(m) ? m : `\u2066${m}\u2069`)));
 const walk = (v: any, key = ''): any => {
   if (typeof v === 'string') return ['title', 'desc', 'lang', 'hreflang', 'dir'].includes(key) ? v : iso(v);

@@ -82,13 +82,13 @@ export const charts: Record<string, { models: string[]; x: [number, number, numb
   gasXL: { models: ['MG34', 'MG44'], x: [0, 600, 100], y: [-1, 9, 1] },
 };
 
-export interface View { img: string; thumb?: string; at?: [number, number, number] } // at : centre x, centre y, agrandissement
-export const photos: Record<Family, { main: string; mouth: [number, number]; views: View[] }> = {
-  oil1: { main: 'fioul-1-allure', mouth: [0.1, 0.235], views: [{ img: 'fioul-1-allure' }, { img: 'fioul-1-allure', thumb: 'detail-fioul-1-tete', at: [0.22, 0.27, 1.8] }] },
-  oil2: { main: 'fioul-2-allures', mouth: [0.93, 0.32], views: [{ img: 'fioul-2-allures' }, { img: 'fioul-2-allures', thumb: 'detail-fioul-2-tete', at: [0.74, 0.3, 1.7] }] },
-  gas1: { main: 'gaz-1-allure', mouth: [0.745, 0.36], views: [{ img: 'gaz-1-allure' }, { img: 'gaz-1-allure-profil' }, { img: 'gaz-1-allure-face' }, { img: 'gaz-1-allure', thumb: 'detail-gaz-1-rampe', at: [0.76, 0.55, 1.8] }] },
-  gasM: { main: 'gaz-modulant', mouth: [0.815, 0.27], views: [{ img: 'gaz-modulant' }, { img: 'gaz-modulant-face' }, { img: 'gaz-modulant', thumb: 'detail-gaz-modulant-tete', at: [0.62, 0.3, 1.7] }, { img: 'gaz-modulant', thumb: 'detail-gaz-modulant-servo', at: [0.14, 0.6, 1.8] }] },
-  gas34: { main: 'gaz-34-44', mouth: [0.945, 0.33], views: [{ img: 'gaz-34-44' }, { img: 'gaz-34-44', thumb: 'detail-gaz-34-tete', at: [0.78, 0.3, 1.6] }, { img: 'gaz-34-44', thumb: 'detail-gaz-34-rampe', at: [0.28, 0.66, 1.6] }] },
+export interface View { label?: number; img: string; thumb?: string; at?: [number, number, number] } // at : centre x, centre y, agrandissement
+export const photos: Record<Family, { main: string; mouth: [number, number]; glow: [number, number]; views: View[] }> = {
+  oil1: { main: 'fioul-1-allure', mouth: [0.1, 0.235], glow: [0.08, 0.14], views: [{ img: 'fioul-1-allure' }, { img: 'fioul-1-allure', label: 0, thumb: 'detail-fioul-1-tete', at: [0.22, 0.27, 1.8] }] },
+  oil2: { main: 'fioul-2-allures', mouth: [0.93, 0.32], glow: [0.07, 0.17], views: [{ img: 'fioul-2-allures' }, { img: 'fioul-2-allures', label: 6, thumb: 'detail-fioul-2-tete', at: [0.74, 0.3, 1.7] }] },
+  gas1: { main: 'gaz-1-allure', mouth: [0.745, 0.36], glow: [0.05, 0.13], views: [{ img: 'gaz-1-allure' }, { img: 'gaz-1-allure-profil' }, { img: 'gaz-1-allure-face' }, { img: 'gaz-1-allure', label: 1, thumb: 'detail-gaz-1-rampe', at: [0.76, 0.55, 1.8] }] },
+  gasM: { main: 'gaz-modulant', mouth: [0.815, 0.27], glow: [0.07, 0.17], views: [{ img: 'gaz-modulant' }, { img: 'gaz-modulant-face' }, { img: 'gaz-modulant', label: 4, thumb: 'detail-gaz-modulant-tete', at: [0.62, 0.3, 1.7] }, { img: 'gaz-modulant', label: 3, thumb: 'detail-gaz-modulant-servo', at: [0.14, 0.6, 1.8] }] },
+  gas34: { main: 'gaz-34-44', mouth: [0.945, 0.33], glow: [0.055, 0.13], views: [{ img: 'gaz-34-44' }, { img: 'gaz-34-44', label: 2, thumb: 'detail-gaz-34-tete', at: [0.78, 0.3, 1.6] }, { img: 'gaz-34-44', label: 5, thumb: 'detail-gaz-34-rampe', at: [0.28, 0.66, 1.6] }] },
 };
 /** Séries présentées sur l'accueil, dans l'ordre de passage */
 export const series: { family: Family; max: number; min: number }[] = [

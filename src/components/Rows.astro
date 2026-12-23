@@ -1,0 +1,29 @@
+---
+// Lignes qui s'ouvrent une par une, avec une photo qui suit la ligne ouverte
+import Photo from './Photo.astro';
+interface Item { t: string; d: string; img: string; tone: string }
+interface Props { title: string; lead?: string; items: Item[]; h1?: boolean; name: string }
+const { title, lead, items, h1 = false, name } = Astro.props;
+const H = h1 ? 'h1' : 'h2';
+---
+<section class="rows" data-rows>
+  <div class="side">
+    <H class="ti">{title}</H>{lead && <p class="lead">{lead}</p>}
+    <div class="acc">{items.map((i, k) => <details name={name}><summary>{i.t}</summary><p>{i.d}</p></details>)}</div>
+  </div>
+  <div class="shots" aria-hidden="true" dir="ltr">{items.map((i, k) => <div class:list={['shot', i.tone, { on: k === 0 }]}><Photo name={i.img} alt="" sizes="(min-width: 900px) 50vw, 90vw" /></div>)}</div>
+</section>
+<script>
+  import { rtl, swipe, wiper } from '../scripts/motion';
+  document.querySelectorAll<HTMLElement>('[data-rows]').forEach((box) => {
+    const rows = [...box.querySelectorAll('details')], go = wiper([...box.querySelectorAll<HTMLElement>('.shot')]); let cur = 0;
+    rows.forEach((r, i) => r.addEventListener('toggle', () => { if (r.open && i !== cur) { const down = i > cur; cur = i; go(i, rtl ? 100 : 0, down ? 80 : 20); } }));
+    swipe(box.querySelector('.shots')!, (s) => { const n = rows[cur + s]; if (n) n.open = true; });
+  });
+</script>
+<style>
+  .rows { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: calc(100svh - var(--header)); } .side { align-self: center; justify-self: end; width: min(100%, 41rem); padding: 3rem clamp(1.5rem, 5vw, 5rem) 3rem 1.25rem; } :global([dir='rtl']) .side { padding-inline: 1.25rem clamp(1.5rem, 5vw, 5rem); }
+  .ti { font-size: clamp(2.2rem, 5vw, 4.4rem); } .lead { margin-top: 1rem; } .acc { margin-top: 2rem; }
+  .shots { min-height: 100%; } .shot { display: grid; place-items: center; padding: 9%; } .shot :global(img) { max-height: min(70svh, 100%); width: auto; max-width: 100%; min-height: 0; object-fit: contain; }
+  @media (max-width: 899px) { .rows { grid-template-columns: minmax(0, 1fr); } .side { justify-self: stretch; width: auto; padding: 2.5rem 1.25rem 2rem !important; } .shots { min-height: 38svh; order: -1; } .shot { padding: 5% 9%; } .shot :global(img) { max-height: 32svh; } .acc { margin-top: 1.2rem; } }
+</style>

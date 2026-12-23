@@ -1,0 +1,59 @@
+---
+// Sélecteur : on tire une règle en kW, le brûleur adapté apparaît
+import Burner from './Burner.astro';
+import { products, pos, range, curves, photos, type Family } from '../data/products';
+import { dict, link, productPath, routes, count, fmt, iso } from '../lib';
+interface Props { lang: string }
+const { lang } = Astro.props;
+const t = dict(lang), s = t.sel, h = t.home;
+const start = 120, i = (x: string) => (lang === 'ar' ? iso(x) : x);
+const fams: Family[] = ['gas1', 'oil1', 'gasM', 'oil2', 'gas34'];
+const rows = [...products].sort((a, b) => a.min - b.min || a.max - b.max);
+const hits = rows.filter((p) => start >= p.min && start <= p.max);
+const gap = (p: { min: number; max: number }) => Math.abs(Math.log((p.min * p.max) / start ** 2));
+const best = [...hits].sort((a, b) => gap(a) - gap(b))[0];
+const meta = (p: (typeof rows)[0]) => `${t.fuel[p.fuel]}${lang === 'ar' ? '،' : ','} ${i(`${range(p)}\u00a0kW`)}`;
+const payload = { rows: rows.map((p) => ({ min: p.min, max: p.max, fuel: p.fuel, c: curves[p.model], ref: p.ref, slug: p.slug, href: link(lang, productPath(p)), fam: fams.indexOf(p.family), meta: meta(p) })), txt: { count0: s.count0, count1: s.count1, count2: s.count2, countN: s.countN, quote: i(s.quote) }, quoteUrl: link(lang, 'devis') };
+---
+<section class="ruler" id="selecteur" data-ruler={JSON.stringify(payload)}>
+  <div class="play">
+    <div class="shots" dir="ltr">{fams.map((f) => <div class:list={['shot', `t-${f}`, { on: f === best.family }]} data-tone={`t-${f}`} data-mouth={photos[f].mouth.join()}><p class="num big roll" aria-hidden="true">{start}</p><div class="pic"><Burner family={f} /></div></div>)}</div>
+    <div class={`ui t-${best.family}`}>
+      <div class="top"><h2>{h.selTitle}</h2>
+        <div class="chips" role="group" aria-label={s.presets}><button type="button" data-kw="30">{s.maison}</button><button type="button" data-kw="150">{s.immeuble}</button><button type="button" data-kw="400">{s.industrie}</button></div></div>
+      <div class="who" data-who><p aria-live="polite"><span class="sr">{s.shown} </span><strong><bdi data-ref translate="no">{best.ref}</bdi></strong><span data-meta>{meta(best)}</span></p><a class="btn" data-best href={link(lang, productPath(best))}>{t.list.see}</a></div>
+      <p class="none" data-none hidden>{s.none}</p>
+      <div class="rail" dir="ltr"><svg width="1" height="100%" aria-hidden="true"></svg><i class="mark"></i></div>
+    </div>
+    <input class="grip" type="range" min="0" max="1000" step="1" value={Math.round(pos(start) * 10)} aria-label={s.power} aria-valuetext={`${start} kW`} data-range />
+  </div>
+  <div class="wrap rest">
+    <a class="btn" data-quote href={`${link(lang, 'devis')}?puissance=${start}`}>{fmt(s.quote, { kw: start })}</a>
+    <div class="acc">
+      <details><summary>{s.chart}</summary><div class="in">
+        <p class="lead">{h.selLead}</p>
+        <div class="ctl"><div class="field"><label for="kw">{s.power}</label><span class="unit" dir="ltr"><input id="kw" type="number" autocomplete="off" inputmode="decimal" min="11" max="550" step="1" value={start} /><span aria-hidden="true">kW</span></span></div>
+          <fieldset><legend class="legend">{s.fuel}</legend><div class="seg">{[['', s.all], ['fioul', t.fuel.fioul], ['gaz', t.fuel.gaz]].map(([v, l], k) => <label><input type="radio" name="fuel" value={v} checked={k === 0} />{l}</label>)}</div></fieldset></div>
+        <p class="result" aria-live="polite"><strong data-count>{count(s, hits.length)}</strong></p>
+        <ul class="chart" dir="ltr" style={`--p:${pos(start)}%`}>{rows.map((p) => <li class:list={{ hit: hits.includes(p) }}><a href={link(lang, productPath(p))}><bdi translate="no">{p.ref}</bdi><span class="sr">, {t.fuel[p.fuel]}, {range(p)} kW</span></a><div aria-hidden="true">{p.low && <i class="low" style={`left:${pos(p.low)}%;width:${pos(p.min) - pos(p.low)}%`}></i>}<i class="bar" style={`left:${pos(p.min)}%;width:${pos(p.max) - pos(p.min)}%`}></i></div></li>)}</ul>
+        <ul class="keys small"><li><i class="bar"></i>{s.legendUse} (kW)</li><li><i class="low"></i>{s.legendLow}</li></ul>
+      </div></details>
+      <details><summary>{s.pressure}</summary><div class="in"><div class="field"><span class="unit" dir="ltr"><input id="mbar" type="number" autocomplete="off" inputmode="decimal" min="0" max="8" step="0.1" aria-label={s.pressure} aria-describedby="mbar-h" /><span aria-hidden="true">mbar</span></span><span class="small" id="mbar-h">{s.pressureHelp}</span></div><p class="small">{s.note}</p></div></details>
+      <details><summary>{h.rangesTitle}</summary><div class="in two">{(['fioul', 'gaz'] as const).map((f) => <div><h3>{h.ranges[f].t}</h3><p>{h.ranges[f].d}</p><a href={link(lang, routes[f])}>{h.ranges[f].cta}</a></div>)}</div></details>
+    </div>
+  </div>
+</section>
+<script>import '../scripts/ruler';</script>
+<style>
+  .top { position: absolute; inset: 4.5% 5% auto; display: grid; gap: .9rem; justify-items: start; } h2 { font-size: 1.5rem; max-width: 18ch; line-height: 1.15; } :global([dir='rtl']) h2 { line-height: 1.45; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; } .chips button { min-height: 2.75rem; padding: .3rem .72rem; font-size: .92rem; border: 1.5px solid currentColor; border-radius: 2rem; background: none; font-weight: 580; line-height: 1.2; transition: background .18s, color .18s; } .chips button:hover { background: color-mix(in srgb, currentColor 12%, transparent); } .chips [aria-pressed='true'] { background: var(--fg); color: var(--bg); }
+  .none { position: absolute; inset: auto 5% 8.4rem; font-weight: 560; }
+  .rail { position: absolute; inset: auto 0 0; height: 6.9rem; overflow: hidden; cursor: grab; pointer-events: auto; } .rail:active { cursor: grabbing; } .rail svg { position: absolute; left: 50%; top: 0; overflow: visible; max-width: none; } .rail :global(line) { stroke: currentColor; } .rail :global(text) { fill: currentColor; font: 580 15px 'Archivo FI', sans-serif; text-anchor: middle; } .mark { position: absolute; left: 50%; top: 0; height: 3.4rem; width: 3px; margin-left: -1.5px; background: var(--red); } .t-oil1 .mark, .t-oil2 .mark { background: #ff6b7b; }
+  .grip { position: absolute; z-index: 6; inset: auto 0 0; width: 100%; height: 6.9rem; margin: 0; opacity: 0; pointer-events: none; } .play:has(.grip:focus-visible) .rail { outline: 3px solid currentColor; outline-offset: -5px; }
+  .rest { padding-block: 2.5rem 3.5rem; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.5rem clamp(2rem, 7vw, 7rem); align-items: start; } .in { padding-bottom: 1.75rem; display: grid; gap: 1.25rem; } .ctl { display: flex; flex-wrap: wrap; gap: 1.25rem 2.5rem; } fieldset { border: 0; margin: 0; padding: 0; } legend { padding: 0; margin-bottom: .35rem; } .unit { position: relative; display: block; width: 13rem; } .unit span { position: absolute; right: .9rem; top: 50%; translate: 0 -50%; color: var(--ink-2); } .result { font-size: var(--t-lg); }
+  .chart { --ref: 7.6rem; position: relative; } .chart::after { content: ''; position: absolute; inset-block: 0; left: calc(var(--ref) + (100% - var(--ref)) * var(--p-n, .612)); width: 2px; background: var(--red); } .chart li { display: grid; grid-template-columns: var(--ref) 1fr; min-height: 1.9rem; align-items: center; } .chart a { text-decoration: none; color: var(--ink-2); font-weight: 540; line-height: 1.9rem; } .chart a:hover { text-decoration: underline; } .chart div { position: relative; height: .6rem; } .chart i { position: absolute; inset-block: 0; transition: background-color .2s; } .bar { background: #c3ccd5; } .low { background: #c3ccd566; } .hit .bar { background: var(--blue); } .hit .low { background: var(--blue-line); } .chart .hit a { color: var(--blue); font-weight: 700; } .chart li:global(.out) { opacity: .35; }
+  .keys { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; } .keys li { display: flex; align-items: center; gap: .5rem; } .keys i { width: 1.6rem; height: .7rem; } .keys .bar { background: var(--blue); } .keys .low { background: var(--blue-line); }
+  .two { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2rem; } .two p { margin-block: .4rem .8rem; }
+  @media (min-width: 900px) { .top { inset: 6% clamp(1.5rem, 4.5vw, 5rem) auto; gap: 1.3rem; } h2 { font-size: clamp(2rem, 3.2vw, 3.2rem); } .none { inset-inline: clamp(1.5rem, 4.5vw, 5rem); max-width: 30rem; } .rail, .grip { height: 7.4rem; } .chips button { padding-inline: 1.1rem; font-size: 1rem; } }
+  @media (max-width: 899px) { .rest { grid-template-columns: minmax(0, 1fr); } .rest > .btn { justify-self: stretch; } }
+</style>

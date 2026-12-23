@@ -1,0 +1,16 @@
+---
+import Photo from './Photo.astro';
+import { dict } from '../lib';
+const { lang } = Astro.props;
+const h = dict(lang).home;
+const at = [[0.84, 0.33, 1.6], [0.72, 0.22, 1.7], [0.27, 0.66, 1.5], [0.25, 0.26, 1.5]];
+---
+<div class="parts" data-parts={JSON.stringify(at)}>
+  <div><h2>{h.partsTitle}</h2><div class="acc">{h.parts.map((p) => <details name="pieces"><summary>{p.t}</summary><p>{p.d}</p></details>)}</div><div class="f"><button type="button" class="btn line" data-all hidden>{h.partsAll}</button><p class="small">{h.partsNote}</p></div></div>
+  <div class="pst t-gas34" dir="ltr"><div class="cam"><Photo name="gaz-34-44" alt={h.heroAlt} sizes="(min-width: 1000px) 900px, 94vw" /></div></div>
+</div>
+<style>
+  .parts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 2rem clamp(1.5rem, 5vw, 5rem); align-items: center; } h2 { font-size: var(--t-2xl); margin-bottom: 1rem; } .f { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.2rem; min-height: 3rem; }
+  .pst { position: relative; overflow: hidden; height: min(64svh, 34rem); border-radius: 6px; } .cam { position: absolute; inset: 6%; display: grid; place-items: center; transform-origin: 0 0; transition: transform .7s cubic-bezier(.5, 0, .15, 1); } .cam :global(picture) { display: contents; } .cam :global(img) { max-height: 100%; width: auto; min-height: 0; }
+  @media (max-width: 899px) { .parts { grid-template-columns: minmax(0, 1fr); } .pst { height: 62vw; order: -1; } }
+</style>

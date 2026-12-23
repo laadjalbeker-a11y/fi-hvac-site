@@ -17,10 +17,10 @@ for (const p of pages) {
     const blocs = 'h1,h2,h3,p,dt,dd,th,td,li,button,label,legend,option,figcaption,summary,a,strong';
     const textes = [...document.querySelectorAll(blocs)].filter((e) => !e.closest('script,style,svg,[aria-hidden=true]') && !e.querySelector(blocs)).map((e) => clean(e.textContent));
     return {
-      titre: document.title, description: document.querySelector('meta[name=description]')?.content,
+      noms: uniq([...document.querySelectorAll('[aria-label]')].map((e) => clean(e.getAttribute('aria-label')))), tout: [clean(document.querySelector('main').textContent)], titre: document.title, description: document.querySelector('meta[name=description]')?.content,
       textes: uniq(textes), liens: uniq([...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')).filter((h) => h !== '#')),
       images: uniq([...document.querySelectorAll('main img')].map((i) => i.getAttribute('src').replace(/-\d+\.webp$/, ''))), schemas: uniq([...document.querySelectorAll('svg[aria-label]')].map((s) => clean(s.getAttribute('aria-label')) + ' : ' + clean(s.textContent))),
-      champs: uniq([...document.querySelectorAll('form [name]')].map((c) => c.name + (c.required ? '*' : ''))),
+      champs: uniq([...document.querySelectorAll('main input[name], main select[name], main textarea[name]')].map((c) => c.name + (c.required ? '*' : ''))),
     };
   });
 }
@@ -30,10 +30,10 @@ if (process.argv.includes('--comparer')) {
   const old = JSON.parse(readFileSync('controle/inventaire.json', 'utf8')); let perte = 0;
   for (const lang of ['fr', 'ar']) {
     for (const p of Object.keys(old).filter((x) => x.startsWith(`/${lang}/`))) if (!inv[p]) { perte++; console.log('page disparue', p); }
-    const now = [...tot(lang, 'textes')].join(' ¦ ');
+    const now = [...tot(lang, 'textes'), ...tot(lang, 'noms'), ...tot(lang, 'tout')].join(' ¦ '), dit = (x) => x.split(/(?<=[.!?؟]) /).every((f) => now.includes(f.trim())); // phrase par phrase : un texte peut être découpé
     for (const k of ['textes', 'liens', 'images', 'schemas', 'champs']) {
       const a = new Set(Object.entries(old).filter(([p]) => p.startsWith(`/${lang}/`)).flatMap(([, v]) => v[k])), c = tot(lang, k);
-      const lost = [...a].filter((x) => !c.has(x) && !(k === 'textes' && now.includes(x))); perte += lost.length;
+      const lost = [...a].filter((x) => !c.has(x) && !(k === 'textes' && dit(x))); perte += lost.length;
       console.log(`${lang} ${k} : ${a.size} avant, ${lost.length} perdu(s)`); lost.slice(0, 40).forEach((x) => console.log('   -', x));
     }
   }

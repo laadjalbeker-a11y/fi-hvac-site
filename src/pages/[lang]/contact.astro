@@ -11,20 +11,22 @@ const c = t.contact, a = site.adresse;
 const cat = site.catalogue as Record<string, string | null>;
 ---
 <Base lang={lang} title={c.title} desc={c.desc} path="contact" section="contact" cta={false}>
-  <PageHead lang={lang} h1={c.h1} lead={c.lead} img="fioul-2-allures" tone="t-oil2" mouth={[0.93, 0.32]}><div class="btns" style="margin-top:1.5rem"><a class="btn" href={link(lang, 'devis')}>{t.nav.devis}</a></div></PageHead>
-  <div class="wrap section two" style="padding-top:clamp(7rem,11vw,9rem)">
-    <div>
-      <dl><div><dt>{c.phone}</dt><dd><a class="telbig" href={`tel:${site.telephone.lien}`}><bdi dir="ltr">{site.telephone.affiche}</bdi></a></dd></div>
-        <div><dt>{c.email}</dt><dd><a href={`mailto:${site.email}`}><bdi dir="ltr">{site.email}</bdi></a></dd></div>
+  <PageHead lang={lang} h1={c.h1} lead={c.lead} family="oil2">
+    <a class="telbig" href={`tel:${site.telephone.lien}`}><span class="sr">{c.phone} </span><bdi dir="ltr">{site.telephone.affiche}</bdi></a>
+    <div class="btns"><a class="btn" href="#ecrire">{c.formTitle}</a><a class="btn line" href={link(lang, 'devis')}>{t.nav.devis}</a></div>
+  </PageHead>
+  <div class="wrap two" id="ecrire">
+    <div><h2>{c.formTitle}</h2>
+      <dl><div><dt>{c.email}</dt><dd><a href={`mailto:${site.email}`}><bdi dir="ltr">{site.email}</bdi></a></dd></div>
         {site.whatsapp && <div><dt>WhatsApp</dt><dd><a href={`https://wa.me/${String(site.whatsapp).replace(/\D/g, '')}`}><bdi dir="ltr">{site.whatsapp}</bdi></a></dd></div>}
         <div><dt>{c.address}</dt><dd><address><bdi dir="ltr">{a.rue}<br />{a.codePostal} {a.ville}<br />{a.pays}</bdi></address></dd></div></dl>
-      <section class="dl"><h2>{c.dlTitle}</h2><p>{c.dlText}</p><a class="btn line" href={link(lang, 'documentation')}>{c.dl}</a>{cat[lang] && <a class="btn line" href={cat[lang]!} download>{t.docs.catalogue}</a>}</section>
+      <div class="acc"><details><summary>{c.dlTitle}</summary><div class="dl"><p>{c.dlText}</p><a href={link(lang, 'documentation')}>{c.dl}</a>{cat[lang] && <a href={cat[lang]!} download>{t.docs.catalogue}</a>}</div></details></div>
     </div>
-    <section><h2 class="ft">{c.formTitle}</h2><Form lang={lang} kind="contact" /></section>
+    <Form lang={lang} kind="contact" />
   </div>
 </Base>
 <style>
-  .two { display: grid; grid-template-columns: 1fr 1.6fr; gap: var(--s5) clamp(2rem, 6vw, 6rem); align-items: start; } dl > div { padding-block: 1rem; border-top: 1px solid var(--steel-200); } dt { color: var(--ink-2); } dd { font-weight: 600; } .telbig { font-size: var(--t-xl); } address { font-style: normal; }
-  .dl { background: var(--steel-100); padding: 1.5rem; margin-top: 1.5rem; border-radius: var(--radius); } .dl h2 { font-size: var(--t-xl); } .dl p { margin-block: .5rem 1.1rem; } .ft { margin-bottom: 1.5rem; }
-  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+  .telbig { display: block; margin-top: 1.6rem; color: inherit; font-size: clamp(1.7rem, 4vw, 3.2rem); font-weight: 680; letter-spacing: -.02em; line-height: 1.2; text-decoration-thickness: 2px; white-space: nowrap; } .btns { margin-top: 1.5rem; }
+  .two { display: grid; grid-template-columns: 1fr 1.6fr; gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: start; padding-block: clamp(3rem, 7vw, 6rem); } h2 { font-size: clamp(2rem, 4vw, 3.4rem); margin-bottom: 1.2rem; } dl { display: grid; gap: 1rem; margin-bottom: 1rem; } dt { color: var(--ink-2); } dd { font-weight: 600; } address { font-style: normal; } .dl { display: grid; gap: .6rem; padding-bottom: 1.3rem; }
+  @media (max-width: 899px) { .two { grid-template-columns: minmax(0, 1fr); } }
 </style>

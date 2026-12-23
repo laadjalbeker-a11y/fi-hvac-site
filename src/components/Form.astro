@@ -35,7 +35,7 @@ const groups: { title?: string; fields: F[] }[] = {
             <label for={id}>{x.label}{x.req && <span aria-hidden="true" class="star"> *</span>}</label>
             {x.opts ? <select {...a}><option value="">{f.choose}</option>{x.opts.map(([v, l]) => <option value={v}>{l}</option>)}</select>
               : x.area ? <textarea {...a} rows="5" maxlength="4000"></textarea>
-              : <input {...a} type={x.type ?? 'text'} autocomplete={x.auto ?? 'off'} min={x.min} max={x.max} maxlength={x.type === 'number' ? undefined : 160} inputmode={x.type === 'number' ? 'numeric' : undefined} value={x.k === 'quantite' ? '1' : undefined} />}
+              : <input {...a} type={x.type ?? 'text'} autocomplete={x.auto ?? 'off'} spellcheck={x.type === 'email' ? 'false' : undefined} min={x.min} max={x.max} maxlength={x.type === 'number' ? undefined : 160} inputmode={x.type === 'number' ? 'numeric' : undefined} value={x.k === 'quantite' ? '1' : undefined} />}
             <span class="err" id={`${id}-e`} hidden></span>
           </div>
         );

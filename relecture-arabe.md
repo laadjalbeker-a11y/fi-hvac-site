@@ -12,6 +12,8 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | `nav.documentation` | Documentation | الوثائق التقنية |
 | `nav.services` | Services | الخدمات |
 | `nav.contact` | Contact | اتصل بنا |
+| `nav.plus` | En savoir plus | اعرف المزيد |
+| `nav.filtrer` | Filtrer | تصفية |
 | `nav.devis` | Demander un devis | اطلب عرض سعر |
 | `nav.devisCourt` | Devis | عرض سعر |
 | `nav.menu` | Menu | القائمة |
@@ -208,6 +210,8 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | `product.lowNote` | {low} kW est la puissance minimale en 1re allure. Pour choisir le brûleur, retenez la plage utile : de {min} à {max} kW. | أدنى قدرة في المرحلة الأولى هي {low} kW. لاختيار الحارق اعتمد مجال الاستعمال: من {min} إلى {max} kW. |
 | `product.quote` | Demander un devis pour ce modèle | اطلب عرض سعر لهذا الطراز |
 | `product.pdf` | Télécharger la fiche PDF | نزّل البطاقة بصيغة PDF |
+| `product.tabFlange` | Bride | الشفة |
+| `product.tabs` | Rubriques de la fiche | أقسام البطاقة |
 | `product.curve` | Diagramme de puissance | مخطط القدرة |
 | `product.curveText` | La zone bleue montre la puissance disponible selon la contre-pression du foyer. Le point de fonctionnement de votre chaudière doit se trouver dans cette zone. | تبيّن المنطقة الزرقاء القدرة المتاحة حسب الضغط المعاكس لغرفة الاحتراق. يجب أن تقع نقطة عمل مرجلك داخل هذه المنطقة. |
 | `product.curveNote` | Courbe indicative. Conditions : 20 °C, 1013,5 mbar, altitude 0 m. | منحنى للاسترشاد. الشروط: 20 °C، ضغط 1013,5 mbar، ارتفاع 0 م. |

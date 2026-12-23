@@ -12,14 +12,14 @@ const cat = site.catalogue as Record<string, string | null>;
 const cell = (l: 'fr' | 'ar', slug: string) => ({ href: pdfPath(l, slug), kb: pdfSize(l, slug) });
 ---
 <Base lang={lang} title={d.title} desc={d.desc} path="documentation" section="documentation">
-  <PageHead lang={lang} h1={d.h1} lead={d.lead} img="gaz-modulant-face" tone="t-gas34" mouth={[0.36, 0.28]} />
-  <div class="wrap section" style="padding-top:clamp(7rem,11vw,9rem)">
+  <PageHead lang={lang} h1={d.h1} lead={d.lead} family="gasM" tone="t-gas34" />
+  <div class="wrap acc lst">
     {cat[lang] && <p class="note"><a href={cat[lang]!} download>{d.catalogue}</a></p>}
     {(['fioul', 'gaz'] as const).map((f) => (
-      <section class="grp"><h2 id={`t-${f}`}>{t.nav[f]}</h2>
+      <details name="docs"><summary id={`t-${f}`}>{t.nav[f]}</summary>
         <table aria-labelledby={`t-${f}`}><thead><tr><th scope="col">{d.ref}</th><th scope="col" class="pw">{d.power}</th><th scope="col">{d.frName}</th><th scope="col">{d.arName}</th></tr></thead>
-          <tbody>{products.filter((p) => p.fuel === f).map((p) => <tr><th scope="row"><a href={link(lang, productPath(p))}><bdi>{p.ref}</bdi></a></th><td class="pw"><bdi>{range(p)}</bdi></td>{(['fr', 'ar'] as const).map((l) => { const c = cell(l, p.slug); return <td><a href={c.href} hreflang={l} download aria-label={`${fmt(d.dl, { ref: p.ref })}, ${l === 'fr' ? d.frName : d.arName}`}>PDF</a> <bdi class="small" dir="ltr">{c.kb} {lang === 'fr' ? 'Ko' : 'KB'}</bdi></td>; })}</tr>)}</tbody></table>
-      </section>
+          <tbody>{products.filter((p) => p.fuel === f).map((p) => <tr><th scope="row"><a href={link(lang, productPath(p))}><bdi translate="no">{p.ref}</bdi></a></th><td class="pw"><bdi>{range(p)}</bdi></td>{(['fr', 'ar'] as const).map((l) => { const c = cell(l, p.slug); return <td><a href={c.href} hreflang={l} download aria-label={`${fmt(d.dl, { ref: p.ref })}, ${l === 'fr' ? d.frName : d.arName}`}>PDF</a> <bdi class="small" dir="ltr">{c.kb} {lang === 'fr' ? 'Ko' : 'KB'}</bdi></td>; })}</tr>)}</tbody></table>
+      </details>
     ))}
   </div>
   <section class="section steel"><div class="wrap">
@@ -29,7 +29,7 @@ const cell = (l: 'fr' | 'ar', slug: string) => ({ href: pdfPath(l, slug), kb: pd
   </div></section>
 </Base>
 <style>
-  .grp + .grp { margin-top: var(--s6); } h2 { margin-bottom: 1rem; } table { table-layout: fixed; } tbody tr { transition: background .2s; } tbody tr:hover { background: var(--steel-50); } thead th { color: var(--ink-2); font-size: .95rem; }
+  .lst { padding-block: 1.5rem clamp(2.5rem, 5vw, 4rem); } .lst table { margin-bottom: 1.5rem; } h2 { margin-bottom: 1rem; } table { table-layout: fixed; } tbody tr { transition: background .2s; } tbody tr:hover { background: var(--steel-50); } thead th { color: var(--ink-2); font-size: .95rem; }
   .read { display: grid; grid-template-columns: repeat(6, auto); justify-content: start; gap: 0; margin-block: 2.25rem 2rem; direction: ltr; } .read li { display: grid; gap: .8rem; align-content: start; } .read bdi { font-size: clamp(2.6rem, 6vw, 5rem); font-weight: 700; font-stretch: 112%; line-height: 1; padding-inline: .12em; } .read span { max-width: 11rem; min-width: 7.5rem; padding: .7rem .8rem 0; margin-inline: .12em; border-top: 2px solid var(--red); font-size: 1rem; line-height: 1.45; } :global([dir='rtl']) .read span { direction: rtl; }
   @media (max-width: 860px) { .read { grid-template-columns: 1fr; direction: inherit; } .read li { grid-template-columns: 6rem 1fr; align-items: center; padding-block: .5rem; border-top: 1px solid var(--steel-400); } .read span { border: 0; padding: 0; max-width: none; } .read bdi { font-size: 2.2rem; } }
   @media (max-width: 560px) { td, th { padding-inline: .3rem; font-size: .95rem; } td .small { display: block; } }

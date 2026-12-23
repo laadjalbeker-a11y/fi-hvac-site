@@ -39,6 +39,18 @@ npm run check:site
 
 `npm run relecture` refait `relecture-arabe.md`, les textes français et arabes côte à côte.
 
+## Comment le site est construit
+
+| Élément | Fichier |
+|---|---|
+| Traversée des séries sur l'accueil | `src/components/Crossing.astro`, `src/scripts/crossing.ts` |
+| Règle de puissance | `src/components/Ruler.astro`, `src/scripts/ruler.ts` |
+| Listes fioul et gaz | `src/components/List.astro`, `src/scripts/list.ts` |
+| Fiches produits et onglets | `src/components/Product.astro`, `src/scripts/product.ts` |
+| Mouvements partagés, sans bibliothèque externe | `src/scripts/motion.ts` |
+
+`node scripts/inventaire.mjs --comparer` vérifie qu'aucune information n'a disparu par rapport à `controle/inventaire.json`.
+
 ## Version d'essai à partager
 
 https://laadjalbeker-a11y.github.io/fi-hvac-site/ (GitHub Pages, branche `gh-pages`). Elle se prépare avec `npm run build` puis `node scripts/apercu.mjs`. Les formulaires n'y envoient pas d'e-mail.
