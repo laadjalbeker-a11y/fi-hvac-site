@@ -43,6 +43,7 @@ npm run check:site
 
 | Élément | Fichier |
 |---|---|
+| Présentation à l'entrée du site | `src/components/Entree.astro` |
 | Traversée des séries sur l'accueil | `src/components/Crossing.astro`, `src/scripts/crossing.ts` |
 | Règle de puissance | `src/components/Ruler.astro`, `src/scripts/ruler.ts` |
 | Ville de la page Société | `src/components/Reach.astro`, `src/scripts/reach.ts` |

@@ -14,7 +14,7 @@ const kw = (a: number, b: number) => (lang === 'ar' ? iso(`${n(a)}–${n(b)} kW`
     {series.map((s, i) => (
       <div class:list={['scene', `t-${s.family}`, { lit: i === 0 }]}>
         <div class="copy">
-          {i === 0 ? <><h1>{h.h1}</h1><a class="btn" href="#selecteur">{h.voir}</a></>
+          {i === 0 ? <><h2>{h.h1}</h2><a class="btn" href="#selecteur">{h.voir}</a></>
             : <><h2>{h.series[s.family]}</h2><p class="kw">{kw(s.min, s.max)}</p><a class="btn" href={link(lang, burnerPath(burners.find((b) => b.family === s.family)!))}>{h.seriesSee}</a></>}
         </div>
         <div class="pic" dir="ltr"><Burner family={s.family} eager={i === 0} alt={i === 0 ? h.heroAlt : `${t.family[s.family]} FI HVAC`} /></div>
@@ -26,12 +26,12 @@ const kw = (a: number, b: number) => (lang === 'ar' ? iso(`${n(a)}–${n(b)} kW`
 <script>import '../scripts/crossing';</script>
 <style>
   .scene { position: relative; min-height: 36rem; height: calc(100svh - var(--header)); overflow: hidden; }
-  .copy { position: absolute; z-index: 2; inset: 7% 5% auto; } h1, .copy h2 { font-size: clamp(2.2rem, 9.4vw, 3rem); max-width: 12ch; } .kw { font-size: 1.5rem; font-weight: 560; margin-top: .3rem; line-height: 1.35; } .copy .btn { margin-top: 1.4rem; }
+  .copy { position: absolute; z-index: 2; inset: 7% 5% auto; } .copy h2 { font-size: min(clamp(2.2rem, 9.4vw, 3rem), 7.4svh); max-width: 12ch; } .kw { font-size: 1.5rem; font-weight: 560; margin-top: .3rem; line-height: 1.35; } .copy .btn { margin-top: 1.4rem; }
   .pic { position: absolute; inset: 40% 4% 12%; display: grid; place-items: center; transform: translate(calc(var(--dx, 0) * 30px), calc(var(--dy, 0) * 18px)); } .pic :global(.b) { transform-origin: var(--mx) var(--my); } .pic :global(img) { max-height: 44svh; }
   .dots { display: none; }
   .show.live { height: calc(100svh - var(--header) + 4 * 56svh); } .live .pin { position: sticky; top: var(--header); height: calc(100svh - var(--header)); overflow: hidden; touch-action: pan-y; } .live .scene { position: absolute; inset: 0; height: auto; min-height: 0; } .live .scene + .scene { clip-path: circle(0); }
   .live .dots { position: absolute; z-index: 9; inset: auto 0 0; display: flex; justify-content: center; padding-bottom: .3rem; color: var(--ink); transition: color .2s; } .live .dots:global(.w) { color: #fff; } .dots button { border: 0; background: none; padding: 0; width: 2.9rem; height: 2.9rem; display: grid; place-items: center; color: inherit; } .dots button::before { content: ''; width: .6rem; height: .6rem; border-radius: 1rem; background: currentColor; opacity: .4; transition: transform .2s var(--ease), opacity .2s; } .dots [aria-current]::before { transform: scaleX(3); border-radius: .3rem / 1rem; opacity: 1; } .dots button:hover::before { opacity: .8; }
-  @media (min-width: 900px) { .copy { inset-block: 0; inset-inline: clamp(1.5rem, 4.5vw, 5rem) auto; width: 36%; display: grid; align-content: center; justify-items: start; } h1, .copy h2 { font-size: clamp(2.7rem, 4.7vw, 4.8rem); } .kw { font-size: 2.1rem; } .pic { inset: 4% 3% 9% 38%; } :global([dir='rtl']) .pic { inset: 4% 38% 9% 3%; } .pic :global(img) { max-height: 72svh; } }
-  :global([dir='rtl']) h1, :global([dir='rtl']) .copy h2 { font-size: clamp(2rem, 8.4vw, 2.7rem); max-width: 14ch; }
-  @media (min-width: 900px) { :global([dir='rtl']) h1, :global([dir='rtl']) .copy h2 { font-size: clamp(2.4rem, 4vw, 4.1rem); } }
+  @media (min-width: 900px) { .copy { inset-block: 0; inset-inline: clamp(1.5rem, 4.5vw, 5rem) auto; width: 36%; display: grid; align-content: center; justify-items: start; } .copy h2 { font-size: clamp(2.7rem, 4.7vw, 4.8rem); } .kw { font-size: 2.1rem; } .pic { inset: 4% 3% 9% 38%; } :global([dir='rtl']) .pic { inset: 4% 38% 9% 3%; } .pic :global(img) { max-height: 72svh; } }
+  :global([dir='rtl']) .copy h2 { font-size: min(clamp(2rem, 8.4vw, 2.7rem), 6.6svh); max-width: 14ch; }
+  @media (min-width: 900px) { :global([dir='rtl']) .copy h2 { font-size: clamp(2.4rem, 4vw, 4.1rem); } }
 </style>

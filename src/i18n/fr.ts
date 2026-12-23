@@ -12,6 +12,7 @@ const fr = {
     gasM: 'Brûleur gaz à deux allures ou modulant', gas34: 'Brûleur gaz à deux allures ou modulant',
   },
   home: {
+    entree: { d: 'Société française basée à Marseille, FI HVAC exporte des brûleurs gaz et mazout de 11 à 550 kW, de la maison à l’usine. Nos équipes suivent chaque client, du choix du matériel à la mise en service.', lien: 'Découvrir la société' },
     title: 'FI HVAC | Brûleurs mazout et gaz de 11 à 550 kW pour l’Algérie',
     desc: 'FI HVAC exporte de France vers l’Algérie des brûleurs mazout et gaz de 11 à 550 kW pour les OEM, les installateurs et les industriels. Devis sur demande.',
     h1: 'Brûleurs mazout et gaz pour chaudières de 11 à 550 kW',

@@ -1,0 +1,28 @@
+---
+// Entrée du site : le nom de la société dans le ciel bleu, et un horizon tricolore dont le sol est déjà la section suivante
+import '../styles/aube.css';
+import { dict, link } from '../lib';
+interface Props { lang: string }
+const { lang } = Astro.props;
+const e = dict(lang).home.entree;
+---
+<section class="entree">
+  <div class="sky" aria-hidden="true"><i class="halo"></i><i class="fil"></i><i class="sol"></i></div>
+  <div class="mot"><h1 lang="fr" dir="ltr"><span>France</span> <span>International</span> <span>HVAC</span></h1><p>{e.d}</p><a class="btn light line" href={link(lang, 'societe')}>{e.lien}</a></div>
+</section>
+<style>
+  .entree { --sol: clamp(4.5rem, 15.5svh, 10rem); position: relative; min-height: max(31rem, calc(100svh - var(--header))); display: grid; overflow: hidden; background: linear-gradient(#00004f, var(--blue) 78%); color: #fff; }
+  .mot { position: relative; display: grid; justify-items: center; align-content: center; gap: clamp(1.2rem, 3svh, 2rem); padding: clamp(1.5rem, 4svh, 3rem) 1.25rem calc(var(--sol) + clamp(2rem, 8svh, 5.5rem)); text-align: center; }
+  h1 { font: 400 min(7vw, 15svh) / 1 'Aube', 'Bodoni 72', Didot, Georgia, serif; font-stretch: normal; letter-spacing: -.02em; white-space: nowrap; } p { font-size: var(--t-lg); max-width: 52ch; color: #dfe0f7; text-wrap: balance; } .entree :global(:focus-visible) { outline-color: #fff; }
+  /* trois ellipses superposées : la lueur, le fil de lumière, le sol */
+  .sky { position: absolute; inset: 0; overflow: hidden; } .sky i { position: absolute; left: -32%; right: -32%; top: calc(100% - var(--sol)); height: calc(var(--sol) * 6.4); border-radius: 50%; }
+  .sol { background: var(--steel-100); } .halo, .fil { background: linear-gradient(90deg, transparent 21%, #4a63ff 31%, #fff 45% 55%, #ff2436 69%, transparent 79%); } .fil { margin-top: -4px; } .halo { margin-top: -1.6rem; filter: blur(34px); opacity: .8; }
+  @media (max-width: 760px), (max-aspect-ratio: 1/1) { h1 { font-size: min(14.6vw, 11.5svh); } h1 span { display: block; } .sky i { left: -75%; right: -75%; } .halo, .fil { background-image: linear-gradient(90deg, transparent 27%, #4a63ff 35%, #fff 46% 54%, #ff2436 65%, transparent 73%); } }
+  @media (max-height: 480px) and (min-aspect-ratio: 1/1) { .entree { --sol: 2.6rem; min-height: calc(100svh - var(--header)); } .mot { gap: .8rem; padding-block: 1rem 4.2rem; } p { font-size: 1rem; line-height: 1.5; } }
+  @media (prefers-reduced-motion: no-preference) {
+    /* une seule entrée : la lumière part du centre et gagne les deux bords */
+    .halo, .fil { animation: lueur 2.2s .15s cubic-bezier(.3, .1, .2, 1) backwards; } @keyframes lueur { from { clip-path: inset(-20% 50%); } to { clip-path: inset(-20% 0); } }
+    /* en descendant, l'horizon s'aplanit et le jour gagne */
+    @supports (animation-timeline: view()) { .sky { transform-origin: 50% 100%; animation: plat linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; } @keyframes plat { to { translate: 0 calc(var(--sol) * -.55); } } }
+  }
+</style>

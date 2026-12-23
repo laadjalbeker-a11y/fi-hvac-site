@@ -14,6 +14,7 @@ const en: Dict = {
     gasM: 'Two-stage or modulating gas burner', gas34: 'Two-stage or modulating gas burner',
   },
   home: {
+    entree: { d: 'A French company based in Marseille, FI HVAC exports gas and oil burners from 11 to 550 kW, from the home to the factory. Our teams support every customer, from choosing the equipment to commissioning.', lien: 'Discover the company' },
     title: 'FI HVAC | Oil and gas burners from 11 to 550 kW for Algeria',
     desc: 'FI HVAC exports oil and gas burners from 11 to 550 kW from France to Algeria, for OEMs, installers and industrial users. Quote on request.',
     h1: 'Oil and gas burners for boilers from 11 to 550 kW',

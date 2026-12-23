@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Entree from '../../components/Entree.astro';
 import Crossing from '../../components/Crossing.astro';
 import Ruler from '../../components/Ruler.astro';
 import { dict, langPaths, type Lang } from '../../lib';
@@ -8,6 +9,7 @@ const lang = Astro.params.lang as Lang;
 const h = dict(lang).home;
 ---
 <Base lang={lang} title={h.title} desc={h.desc}>
+  <Entree lang={lang} />
   <Crossing lang={lang} />
   <Ruler lang={lang} />
 </Base>
