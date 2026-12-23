@@ -1,8 +1,8 @@
 ---
 // Sélecteur : on tire une règle en kW, le brûleur adapté apparaît
 import Burner from './Burner.astro';
-import { products, pos, range, curves, photos, type Family } from '../data/products';
-import { dict, link, productPath, routes, count, fmt, iso } from '../lib';
+import { burners, products, pos, range, curves, photos, type Family } from '../data/products';
+import { dict, capLink, link, count, fmt, iso } from '../lib';
 interface Props { lang: string }
 const { lang } = Astro.props;
 const t = dict(lang), s = t.sel, h = t.home;
@@ -13,7 +13,7 @@ const hits = rows.filter((p) => start >= p.min && start <= p.max);
 const gap = (p: { min: number; max: number }) => Math.abs(Math.log((p.min * p.max) / start ** 2));
 const best = [...hits].sort((a, b) => gap(a) - gap(b))[0];
 const meta = (p: (typeof rows)[0]) => `${t.fuel[p.fuel]}${lang === 'ar' ? '،' : ','} ${i(`${range(p)}\u00a0kW`)}`;
-const payload = { rows: rows.map((p) => ({ min: p.min, max: p.max, fuel: p.fuel, c: curves[p.model], ref: p.ref, slug: p.slug, href: link(lang, productPath(p)), fam: fams.indexOf(p.family), meta: meta(p) })), txt: { count0: s.count0, count1: s.count1, count2: s.count2, countN: s.countN, quote: i(s.quote) }, quoteUrl: link(lang, 'devis') };
+const payload = { rows: rows.map((p) => ({ min: p.min, max: p.max, fuel: p.fuel, c: curves[p.model], ref: p.ref, slug: burners.find((b) => b.family === p.family)!.slug, href: capLink(lang, p), fam: fams.indexOf(p.family), meta: meta(p) })), txt: { count0: s.count0, count1: s.count1, count2: s.count2, countN: s.countN, quote: i(s.quote) }, quoteUrl: link(lang, 'devis') };
 ---
 <section class="ruler" id="selecteur" data-ruler={JSON.stringify(payload)}>
   <div class="play">
@@ -21,7 +21,7 @@ const payload = { rows: rows.map((p) => ({ min: p.min, max: p.max, fuel: p.fuel,
     <div class={`ui t-${best.family}`}>
       <div class="top"><h2>{h.selTitle}</h2>
         <div class="chips" role="group" aria-label={s.presets}><button type="button" data-kw="30">{s.maison}</button><button type="button" data-kw="150">{s.immeuble}</button><button type="button" data-kw="400">{s.industrie}</button></div></div>
-      <div class="who" data-who><p aria-live="polite"><span class="sr">{s.shown} </span><strong><bdi data-ref translate="no">{best.ref}</bdi></strong><span data-meta>{meta(best)}</span></p><a class="btn" data-best href={link(lang, productPath(best))}>{t.list.see}</a></div>
+      <div class="who" data-who><p aria-live="polite"><span class="sr">{s.shown} </span><strong><bdi data-ref translate="no">{best.ref}</bdi></strong><span data-meta>{meta(best)}</span></p><a class="btn" data-best href={capLink(lang, best)}>{t.list.see}</a></div>
       <p class="none" data-none hidden>{s.none}</p>
       <div class="rail" dir="ltr"><svg width="1" height="100%" aria-hidden="true"></svg><i class="mark"></i></div>
     </div>
@@ -35,11 +35,11 @@ const payload = { rows: rows.map((p) => ({ min: p.min, max: p.max, fuel: p.fuel,
         <div class="ctl"><div class="field"><label for="kw">{s.power}</label><span class="unit" dir="ltr"><input id="kw" type="number" autocomplete="off" inputmode="decimal" min="11" max="550" step="1" value={start} /><span aria-hidden="true">kW</span></span></div>
           <fieldset><legend class="legend">{s.fuel}</legend><div class="seg">{[['', s.all], ['fioul', t.fuel.fioul], ['gaz', t.fuel.gaz]].map(([v, l], k) => <label><input type="radio" name="fuel" value={v} checked={k === 0} />{l}</label>)}</div></fieldset></div>
         <p class="result" aria-live="polite"><strong data-count>{count(s, hits.length)}</strong></p>
-        <ul class="chart" dir="ltr" style={`--p:${pos(start)}%`}>{rows.map((p) => <li class:list={{ hit: hits.includes(p) }}><a href={link(lang, productPath(p))}><bdi translate="no">{p.ref}</bdi><span class="sr">, {t.fuel[p.fuel]}, {range(p)} kW</span></a><div aria-hidden="true">{p.low && <i class="low" style={`left:${pos(p.low)}%;width:${pos(p.min) - pos(p.low)}%`}></i>}<i class="bar" style={`left:${pos(p.min)}%;width:${pos(p.max) - pos(p.min)}%`}></i></div></li>)}</ul>
+        <ul class="chart" dir="ltr" style={`--p:${pos(start)}%`}>{rows.map((p) => <li class:list={{ hit: hits.includes(p) }}><a href={capLink(lang, p)}><bdi translate="no">{p.ref}</bdi><span class="sr">, {t.fuel[p.fuel]}, {range(p)} kW</span></a><div aria-hidden="true">{p.low && <i class="low" style={`left:${pos(p.low)}%;width:${pos(p.min) - pos(p.low)}%`}></i>}<i class="bar" style={`left:${pos(p.min)}%;width:${pos(p.max) - pos(p.min)}%`}></i></div></li>)}</ul>
         <ul class="keys small"><li><i class="bar"></i>{s.legendUse} (kW)</li><li><i class="low"></i>{s.legendLow}</li></ul>
       </div></details>
       <details><summary>{s.pressure}</summary><div class="in"><div class="field"><span class="unit" dir="ltr"><input id="mbar" type="number" autocomplete="off" inputmode="decimal" min="0" max="8" step="0.1" aria-label={s.pressure} aria-describedby="mbar-h" /><span aria-hidden="true">mbar</span></span><span class="small" id="mbar-h">{s.pressureHelp}</span></div><p class="small">{s.note}</p></div></details>
-      <details><summary>{h.rangesTitle}</summary><div class="in two">{(['fioul', 'gaz'] as const).map((f) => <div><h3>{h.ranges[f].t}</h3><p>{h.ranges[f].d}</p><a href={link(lang, routes[f])}>{h.ranges[f].cta}</a></div>)}</div></details>
+      <details><summary>{h.rangesTitle}</summary><div class="in two">{(['fioul', 'gaz'] as const).map((f) => <div><h3>{h.ranges[f].t}</h3><p>{h.ranges[f].d}</p><a href={`${link(lang, 'produits')}#${f === 'gaz' ? 'gaz' : 'mazout'}`}>{h.ranges[f].cta}</a></div>)}</div></details>
     </div>
   </div>
 </section>

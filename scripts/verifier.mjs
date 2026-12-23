@@ -18,12 +18,13 @@ const targets = new Set();
 for (const f of html) for (const m of readFileSync(f, 'utf8').matchAll(/(?:href|src|action)="(\/[^"#]*)(#[^"]*)?"/g)) targets.add(m[1].split('?')[0]);
 for (const t of targets) { const p = join('dist', decodeURIComponent(t)); if (!existsSync(p) || (statSync(p).isDirectory() && !existsSync(join(p, 'index.html')))) errors.push(`lien mort ${t}`); }
 const titles = {}; for (const f of html) { const s = readFileSync(f, 'utf8'), k = s.match(/<title>(.*?)<\/title>/)?.[1]; (titles[k] ??= []).push(f); }
-for (const [k, v] of Object.entries(titles)) if (v.length > 1) errors.push(`titre en double ${k}`);
+// les anciennes adresses ne font que rediriger : elles gardent un titre court et ne sont pas indexées
+for (const [k, v] of Object.entries(titles)) if (v.filter((f) => !/bruleurs-(gaz|fioul)/.test(f)).length > 1) errors.push(`titre en double ${k}`);
 
 // 2. Rendu
 const srv = await serve('dist');
 const b = await chromium.launch({ channel: 'chrome' }).catch(() => chromium.launch({ channel: 'msedge' }));
-const pages = ['', 'societe/', 'bruleurs-fioul/', 'bruleurs-gaz/', 'bruleurs-gaz/mg34-1-z-zm/', 'bruleurs-fioul/ml5-1/', 'bruleurs-gaz/mg10-1/', 'documentation/', 'services/', 'contact/', 'devis/', 'mentions-legales/', 'confidentialite/'];
+const pages = ['', 'societe/', 'produits/', 'produits/bruleur-gaz-mg/', 'produits/bruleur-gaz-mg-z-zm/', 'produits/bruleur-gaz-mg-34-44/', 'produits/bruleur-mazout-ml/', 'produits/bruleur-mazout-ml-34-44/', 'documentation/', 'services/', 'contact/', 'devis/', 'mentions-legales/', 'confidentialite/'];
 if (shots) mkdirSync(shots, { recursive: true });
 const largeurs = [[390, 780], [768, 1024], [1440, 850]];
 await Promise.all(largeurs.flatMap(([w, h]) => ['fr', 'ar'].map(async (lang) => {
@@ -35,7 +36,7 @@ await Promise.all(largeurs.flatMap(([w, h]) => ['fr', 'ar'].map(async (lang) => 
     const over = await page.evaluate(() => {
       const W = document.documentElement.clientWidth, out = [];
       if (document.documentElement.scrollWidth > W) out.push(`largeur ${document.documentElement.scrollWidth}`);
-      for (const e of document.querySelectorAll('main *, header *, footer *')) { if (e.closest('svg') && e.tagName !== 'svg') continue; const r = e.getBoundingClientRect(); if (r.width && r.height && (r.right > W + 1 || r.left < -1) && !e.closest('.big, .sr, .hp, .skip, .view, .cam, .rail, .strip-m, .nearby ul, .thumbs, .city, .go2, .scene, .shots, .menu:not([open]) nav') && e.checkVisibility({ visibilityProperty: true })) { out.push(`${e.tagName}.${e.getAttribute('class') ?? ''} ${Math.round(r.left)}..${Math.round(r.right)}`); if (out.length > 3) break; } }
+      for (const e of document.querySelectorAll('main *, header *, footer *')) { if (e.closest('svg') && e.tagName !== 'svg') continue; const r = e.getBoundingClientRect(); if (r.width && r.height && (r.right > W + 1 || r.left < -1) && !e.closest('.big, .sr, .hp, .skip, .view, .cam, .rail, .strip-m, .nearby ul, .thumbs, .city, .go2, .scene, .shots, .sky, .oth ul, .sc, .pick, .menu:not([open]) nav') && e.checkVisibility({ visibilityProperty: true })) { out.push(`${e.tagName}.${e.getAttribute('class') ?? ''} ${Math.round(r.left)}..${Math.round(r.right)}`); if (out.length > 3) break; } }
       return out;
     });
     if (over.length) errors.push(`${id} débordement : ${over.join(' | ')}`);

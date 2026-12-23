@@ -1,4 +1,13 @@
 ErrorDocument 404 /404.html
+# Anciennes adresses : une page par brûleur, avec la capacité choisie
+<IfModule mod_alias.c>
+  RedirectMatch 301 ^/(fr|ar)/bruleurs-gaz/(mg34-1-z-zm|mg44-z-zm)/?$ /$1/produits/bruleur-gaz-mg-34-44/?capacite=$2
+  RedirectMatch 301 ^/(fr|ar)/bruleurs-gaz/(mg(?:10|15|20)-z-zm)/?$ /$1/produits/bruleur-gaz-mg-z-zm/?capacite=$2
+  RedirectMatch 301 ^/(fr|ar)/bruleurs-gaz/(mg(?:3|5|10|15|20)-1)/?$ /$1/produits/bruleur-gaz-mg/?capacite=$2
+  RedirectMatch 301 ^/(fr|ar)/bruleurs-fioul/(ml34-1-z|ml44-z)/?$ /$1/produits/bruleur-mazout-ml-34-44/?capacite=$2
+  RedirectMatch 301 ^/(fr|ar)/bruleurs-fioul/(ml(?:3|5|10|15|20)-1)/?$ /$1/produits/bruleur-mazout-ml/?capacite=$2
+  RedirectMatch 301 ^/(fr|ar)/bruleurs-(?:gaz|fioul)/?$ /$1/produits/
+</IfModule>
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType image/avif "access plus 1 month"

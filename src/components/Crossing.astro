@@ -1,12 +1,11 @@
 ---
 // Ouverture de l'accueil : on traverse les cinq séries de brûleurs
 import Burner from './Burner.astro';
-import { n, series } from '../data/products';
-import { dict, iso, link, routes } from '../lib';
+import { burners, n, series } from '../data/products';
+import { burnerPath, dict, iso, link } from '../lib';
 interface Props { lang: string }
 const { lang } = Astro.props;
 const t = dict(lang), h = t.home;
-const fuelOf = (f: string) => (f.startsWith('oil') ? 'fioul' : 'gaz') as 'fioul' | 'gaz';
 const kw = (a: number, b: number) => (lang === 'ar' ? iso(`${n(a)}–${n(b)} kW`) : `${n(a)}–${n(b)} kW`);
 ---
 <section class="show" data-show aria-label={h.seriesNav}>
@@ -17,7 +16,7 @@ const kw = (a: number, b: number) => (lang === 'ar' ? iso(`${n(a)}–${n(b)} kW`
         <p class="big" aria-hidden="true" dir="ltr">{s.max}</p>
         <div class="copy">
           {i === 0 ? <><h1>{h.h1}</h1><a class="btn" href="#selecteur">{h.voir}</a></>
-            : <><h2>{h.series[s.family]}</h2><p class="kw">{kw(s.min, s.max)}</p><a class="btn" href={`${link(lang, routes[fuelOf(s.family)])}#${s.family}`}>{h.seriesSee}</a></>}
+            : <><h2>{h.series[s.family]}</h2><p class="kw">{kw(s.min, s.max)}</p><a class="btn" href={link(lang, burnerPath(burners.find((b) => b.family === s.family)!))}>{h.seriesSee}</a></>}
         </div>
         <div class="pic" dir="ltr"><Burner family={s.family} eager={i === 0} alt={i === 0 ? h.heroAlt : `${t.family[s.family]} FI HVAC`} /></div>
       </div>

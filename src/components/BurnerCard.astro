@@ -2,17 +2,16 @@
 // Un des 5 brûleurs : photo, nom, plage et capacités. Toute la surface ouvre la fiche.
 import Shot from './Shot.astro';
 import { sizesOf, span, type BurnerLine } from '../data/products';
-import { burnerPath, dict, link, routes, type Lang } from '../lib';
+import { burnerPath, dict, link, type Lang } from '../lib';
 interface Props { b: BurnerLine; lang: Lang; tag?: 'h2' | 'h3'; eager?: boolean; sizes?: string; caps?: boolean }
 const { b, lang, tag: H = 'h3', eager = false, sizes = '(min-width: 900px) 34vw, 92vw', caps = true } = Astro.props;
-const t = dict(lang).shop, ready = b.family === 'gas1'; // les 4 autres fiches viendront après validation
-const href = link(lang, ready ? burnerPath(b) : routes[b.fuel]), of = (slug: string) => (ready ? `${href}?capacite=${slug}` : `${href}${slug}/`);
+const t = dict(lang).shop, href = link(lang, burnerPath(b));
 ---
 <li class={`card f-${b.fuel}`}>
   <div class="ph" dir="ltr"><Shot shot={b.shots[0]} eager={eager} sizes={sizes} vt={`p-${b.slug}`} /></div>
   <H class="nm"><a href={href} data-carry={`p-${b.slug}`}>{t.full[b.family]}</a></H>
   <p>{t.mode[b.family]}{lang === 'ar' ? '، ' : ', '}<bdi>{span(b)} kW</bdi></p>
-  {caps && <ul class="cp" aria-label={t.sizes}>{sizesOf(b).map((p) => <li><a href={of(p.slug)} translate="no"><bdi>{p.model}</bdi></a></li>)}</ul>}
+  {caps && <ul class="cp" aria-label={t.sizes}>{sizesOf(b).map((p) => <li><a href={`${href}?capacite=${p.slug}`} translate="no"><bdi>{p.model}</bdi></a></li>)}</ul>}
 </li>
 <style>
   .card { position: relative; display: grid; align-content: start; padding: 1.4rem clamp(1.25rem, 2.4vw, 2.4rem) 1.5rem; min-width: 0; }

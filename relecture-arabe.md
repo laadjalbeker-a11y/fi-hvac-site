@@ -7,7 +7,8 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | Repère | Français | العربية |
 |---|---|---:|
 | `nav.societe` | Société | الشركة |
-| `nav.fioul` | Brûleurs fioul | حارقات المازوت |
+| `nav.produits` | Produits | المنتجات |
+| `nav.fioul` | Brûleurs mazout | حارقات المازوت |
 | `nav.gaz` | Brûleurs gaz | حارقات الغاز |
 | `nav.documentation` | Documentation | الوثائق التقنية |
 | `nav.services` | Services | الخدمات |
@@ -27,7 +28,7 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 
 | Repère | Français | العربية |
 |---|---|---:|
-| `fuel.fioul` | Fioul | مازوت |
+| `fuel.fioul` | Mazout | مازوت |
 | `fuel.gaz` | Gaz naturel | غاز طبيعي |
 
 ## mode
@@ -42,8 +43,8 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 
 | Repère | Français | العربية |
 |---|---|---:|
-| `family.oil1` | Brûleur fioul à une allure | حارق مازوت بمرحلة واحدة |
-| `family.oil2` | Brûleur fioul à deux allures | حارق مازوت بمرحلتين |
+| `family.oil1` | Brûleur mazout à une allure | حارق مازوت بمرحلة واحدة |
+| `family.oil2` | Brûleur mazout à deux allures | حارق مازوت بمرحلتين |
 | `family.gas1` | Brûleur gaz à une allure | حارق غاز بمرحلة واحدة |
 | `family.gasM` | Brûleur gaz à deux allures ou modulant | حارق غاز بمرحلتين أو بتعديل مستمر |
 | `family.gas34` | Brûleur gaz à deux allures ou modulant | حارق غاز بمرحلتين أو بتعديل مستمر |
@@ -52,10 +53,10 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 
 | Repère | Français | العربية |
 |---|---|---:|
-| `home.title` | FI HVAC \| Brûleurs fioul et gaz de 11 à 550 kW pour l’Algérie | FI HVAC \| حارقات مازوت وغاز من 11 إلى 550 kW للجزائر |
-| `home.desc` | FI HVAC exporte de France vers l’Algérie 17 références de brûleurs fioul et gaz, de 11 à 550 kW, pour installateurs, revendeurs et industriels. Devis sur demande. | تصدّر FI HVAC من فرنسا إلى الجزائر 17 طرازًا من حارقات المازوت والغاز، من 11 إلى 550 kW، للمركّبين والموزّعين والصناعيين. عرض سعر عند الطلب. |
-| `home.h1` | Brûleurs fioul et gaz pour chaudières de 11 à 550 kW | حارقات مازوت وغاز للمراجل من 11 إلى 550 kW |
-| `home.lead` | 17 références exportées de France vers l’Algérie, pour les installateurs, les revendeurs et les industriels. | 17 طرازًا نصدّرها من فرنسا إلى الجزائر، للمركّبين والموزّعين والصناعيين. |
+| `home.title` | FI HVAC \| Brûleurs mazout et gaz de 11 à 550 kW pour l’Algérie | FI HVAC \| حارقات مازوت وغاز من 11 إلى 550 kW للجزائر |
+| `home.desc` | FI HVAC exporte de France vers l’Algérie des brûleurs mazout et gaz de 11 à 550 kW pour les OEM, les installateurs et les industriels. Devis sur demande. | تصدّر FI HVAC من فرنسا إلى الجزائر حارقات المازوت والغاز من 11 إلى 550 kW، لمصنّعي المراجل (OEM) والمركّبين والصناعيين. عرض سعر عند الطلب. |
+| `home.h1` | Brûleurs mazout et gaz pour chaudières de 11 à 550 kW | حارقات مازوت وغاز للمراجل من 11 إلى 550 kW |
+| `home.lead` | 5 brûleurs en 17 capacités, exportés de France vers l’Algérie, pour les OEM, les installateurs et les industriels. | 5 حارقات بـ 17 قدرة، نصدّرها من فرنسا إلى الجزائر، لمصنّعي المراجل (OEM) والمركّبين والصناعيين. |
 | `home.voir` | Voir les brûleurs | تصفّح الحارقات |
 | `home.heroAlt` | Brûleur gaz FI HVAC MG34, avec sa tête de combustion et sa rampe gaz | حارق غاز FI HVAC طراز MG34 مع رأس الاحتراق وخط الغاز |
 | `home.partsTitle` | Le brûleur, pièce par pièce | الحارق (brûleur) قطعةً قطعة |
@@ -73,34 +74,35 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | `home.series.gasM` | MG10 à MG20 modulants | من MG10 إلى MG20 بتعديل مستمر |
 | `home.series.oil1` | ML3 à ML20 | من ML3 إلى ML20 |
 | `home.series.gas1` | MG3 à MG20 | من MG3 إلى MG20 |
-| `home.seriesText.oil2` | Fioul, deux allures. Pour les grands bâtiments et l’industrie qui n’ont pas le gaz. | مازوت بمرحلتين. للمباني الكبيرة والصناعة غير الموصولة بالغاز. |
+| `home.seriesText.oil2` | Mazout, deux allures. Pour les grands bâtiments et l’industrie qui n’ont pas le gaz. | مازوت بمرحلتين. للمباني الكبيرة والصناعة غير الموصولة بالغاز. |
 | `home.seriesText.gasM` | Gaz, deux allures ou modulant. La puissance suit la demande de chaleur. | غاز بمرحلتين أو بتعديل مستمر. تتبع القدرة الحاجة إلى الحرارة. |
-| `home.seriesText.oil1` | Fioul, une allure. Cinq tailles compactes, de la maison à l’immeuble. | مازوت بمرحلة واحدة. خمسة أحجام مدمجة، من المنزل إلى العمارة. |
+| `home.seriesText.oil1` | Mazout, une allure. Cinq tailles compactes, de la maison à l’immeuble. | مازوت بمرحلة واحدة. خمسة أحجام مدمجة، من المنزل إلى العمارة. |
 | `home.seriesText.gas1` | Gaz, une allure. Le plus petit modèle commence à 11 kW. | غاز بمرحلة واحدة. يبدأ أصغر طراز من 11 kW. |
 | `home.seriesText.gas34` | Gaz, deux allures ou modulant. Nos modèles gaz les plus puissants. | غاز بمرحلتين أو بتعديل مستمر. أقوى طرازات الغاز لدينا. |
 | `home.seriesNav` | Séries de brûleurs | سلاسل الحارقات |
 | `home.seriesSee` | Voir la série | عرض السلسلة |
 | `home.partsAll` | Vue entière | الصورة كاملة |
 | `home.closeTitle` | De près | عن قرب |
-| `home.close.0` | Tête de combustion, fioul | رأس الاحتراق، مازوت |
+| `home.close.0` | Tête de combustion, mazout | رأس الاحتراق، مازوت |
 | `home.close.1` | Rampe gaz | خط الغاز |
 | `home.close.2` | Tête et bride, 34 et 44 | الرأس والشفة، 34 و44 |
 | `home.close.3` | Servomoteur | المحرك المؤازر |
 | `home.close.4` | Tête et bride, modulant | الرأس والشفة، تعديل مستمر |
 | `home.close.5` | Filtre, régulateur et vanne | المصفاة والمنظّم والصمام |
-| `home.close.6` | Tête et bride, fioul | الرأس والشفة، مازوت |
+| `home.close.6` | Tête et bride, mazout | الرأس والشفة، مازوت |
 | `home.selTitle` | Quel brûleur pour votre chaudière ? | أي حارق يناسب مرجلك؟ |
 | `home.selLead` | Indiquez la puissance à fournir. Les modèles adaptés s’affichent aussitôt. | أدخل القدرة المطلوبة، وستظهر الطرازات المناسبة مباشرة. |
 | `home.rangesTitle` | Deux gammes, selon votre énergie | مجموعتان حسب نوع الطاقة |
-| `home.ranges.fioul.t` | Brûleurs fioul | حارقات المازوت |
+| `home.ranges.fioul.t` | Brûleurs mazout | حارقات المازوت |
 | `home.ranges.fioul.d` | Pour les chaudières sans raccordement au gaz. Sept modèles de 23,8 à 485 kW, à une ou deux allures, équipés d’une pompe et fournis avec leurs flexibles. | للمراجل غير الموصولة بشبكة الغاز. سبعة طرازات من 23,8 إلى 485 kW، بمرحلة واحدة أو مرحلتين، مزوّدة بمضخة وخراطيم مرنة. |
-| `home.ranges.fioul.cta` | Voir les 7 brûleurs fioul | تصفّح حارقات المازوت السبعة |
-| `home.ranges.fioul.alt` | Brûleur fioul FI HVAC à deux allures | حارق مازوت FI HVAC بمرحلتين |
+| `home.ranges.fioul.cta` | Voir les brûleurs mazout | تصفّح حارقات المازوت |
+| `home.ranges.fioul.alt` | Brûleur mazout FI HVAC à deux allures | حارق مازوت FI HVAC بمرحلتين |
 | `home.ranges.gaz.t` | Brûleurs gaz | حارقات الغاز |
 | `home.ranges.gaz.d` | Pour les chaudières raccordées au gaz naturel. Dix modèles de 11 à 550 kW, à une allure, à deux allures ou modulants. | للمراجل الموصولة بالغاز الطبيعي. عشرة طرازات من 11 إلى 550 kW، بمرحلة واحدة أو مرحلتين أو بتعديل مستمر. |
-| `home.ranges.gaz.cta` | Voir les 10 brûleurs gaz | تصفّح حارقات الغاز العشرة |
+| `home.ranges.gaz.cta` | Voir les brûleurs gaz | تصفّح حارقات الغاز |
 | `home.ranges.gaz.alt` | Brûleur gaz FI HVAC modulant avec sa rampe gaz | حارق غاز FI HVAC بتعديل مستمر مع خط الغاز |
 | `home.accessTitle` | Aller plus loin | لمعرفة المزيد |
+| `home.access.produits` | Brûleurs, pompes, électrovannes et sondes de température. | الحارقات والمضخات والصمامات الكهربائية ومجسات الحرارة. |
 | `home.access.societe` | Qui nous sommes et avec qui nous travaillons. | من نحن ومع من نعمل. |
 | `home.access.documentation` | Les 17 fiches techniques en PDF et la lecture des références. | البطاقات التقنية السبع عشرة بصيغة PDF وطريقة قراءة المراجع. |
 | `home.access.services` | Conseil, choix du matériel, mise en service et maintenance. | الاستشارة واختيار العتاد والتشغيل الأول والصيانة. |
@@ -129,7 +131,7 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | `sel.legendLow` | Depuis la puissance minimale en 1re allure | ابتداءً من أدنى قدرة في المرحلة الأولى |
 | `sel.note` | Résultat indicatif. Le choix dépend de la puissance et de la contre-pression de la chaudière, et doit être validé par un technicien. | النتيجة للاسترشاد فقط. يتوقف الاختيار على قدرة المرجل وضغطه المعاكس، ويجب أن يصادق عليه تقني. |
 | `sel.quote` | Demander un devis pour {kw} kW | اطلب عرض سعر لقدرة {kw} kW |
-| `sel.chart` | Plages de puissance des 17 brûleurs | مجالات قدرة الحارقات السبعة عشر |
+| `sel.chart` | Plages de puissance des 17 capacités | مجالات القدرات السبع عشرة |
 
 ## cta
 
@@ -144,19 +146,23 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | Repère | Français | العربية |
 |---|---|---:|
 | `societe.title` | Notre société \| FI HVAC | شركتنا \| FI HVAC |
-| `societe.desc` | FI HVAC, société française basée à Marseille, exporte des brûleurs fioul et gaz, des composants et des accessoires vers l’Algérie. | FI HVAC شركة فرنسية مقرها مرسيليا، تصدّر حارقات المازوت والغاز والمكوّنات والملحقات إلى الجزائر. |
-| `societe.h1` | De Marseille à l’Algérie, des brûleurs pour les professionnels | من مرسيليا إلى الجزائر، حارقات للمهنيين |
+| `societe.desc` | FI HVAC, société française basée à Marseille, exporte des brûleurs mazout et gaz, des composants et des accessoires vers l’Algérie. | FI HVAC شركة فرنسية مقرها مرسيليا، تصدّر حارقات المازوت والغاز والمكوّنات والملحقات إلى الجزائر. |
+| `societe.reach.h1` | De la maison à l’usine | من المنزل إلى المصنع |
+| `societe.reach.steps.0` | Maison | منزل |
+| `societe.reach.steps.1` | Immeuble | عمارة |
+| `societe.reach.steps.2` | Hôtel | فندق |
+| `societe.reach.steps.3` | Usine | مصنع |
+| `societe.reach.end` | Une marque pour tous les besoins | علامة واحدة لكل الاحتياجات |
+| `societe.reach.endText` | De la maison à l’usine, de 11 à 550 kW. | من المنزل إلى المصنع، من 11 إلى 550 kW. |
 | `societe.p.0` | FI HVAC, société française basée à Marseille, propose aux professionnels une gamme complète de brûleurs, de composants et d’accessoires pour les équipements thermiques. Depuis la France, nous exportons nos produits vers l’Algérie. | FI HVAC شركة فرنسية مقرها مرسيليا، تقدّم للمهنيين مجموعة كاملة من الحارقات والمكوّنات والملحقات الخاصة بالتجهيزات الحرارية. ومن فرنسا نصدّر منتجاتنا إلى الجزائر. |
-| `societe.p.1` | Notre gamme comprend 17 références de brûleurs au gaz et au fioul, à une allure, à deux allures ou modulants, jusqu’à 550 kW. Elle répond aux besoins du chauffage domestique, des bâtiments collectifs, des commerces et de l’industrie. | تضم مجموعتنا 17 طرازًا من حارقات الغاز والمازوت، بمرحلة واحدة أو مرحلتين أو بتعديل مستمر، وتصل قدرتها إلى 550 kW. وهي تلبّي احتياجات التدفئة المنزلية والمباني الجماعية والمحلات التجارية والصناعة. |
+| `societe.p.1` | Notre gamme comprend 5 brûleurs au gaz et au mazout, déclinés en 17 capacités, à une allure, à deux allures ou modulants, jusqu’à 550 kW. Elle répond aux besoins du chauffage domestique, des bâtiments collectifs, des commerces et de l’industrie. | تضم مجموعتنا 5 حارقات للغاز والمازوت بـ 17 قدرة، بمرحلة واحدة أو مرحلتين أو بتعديل مستمر، وتصل قدرتها إلى 550 kW. وهي تلبّي احتياجات التدفئة المنزلية والمباني الجماعية والمحلات التجارية والصناعة. |
 | `societe.p.2` | Nous accompagnons nos clients à chaque étape : conseil technique, choix du matériel, mise en service et maintenance. | نرافق عملاءنا في كل خطوة: الاستشارة التقنية واختيار العتاد والتشغيل الأول والصيانة. |
 | `societe.p.3` | Nous travaillons avec l’industrie, l’énergie, la construction, l’hôtellerie et les services. | نعمل مع قطاعات الصناعة والطاقة والبناء والفندقة والخدمات. |
-| `societe.from` | Marseille | مرسيليا |
-| `societe.to` | Algérie | الجزائر |
-| `societe.whoTitle` | Pour qui travaillons-nous ? | مع من نعمل؟ |
-| `societe.who.0.t` | Installateurs | المركّبون |
-| `societe.who.0.d` | Vous avez une chaudière à équiper ou un brûleur à remplacer. Nous vous aidons à trouver le modèle et à vérifier la bride et les cotes. | لديك مرجل تريد تجهيزه أو حارق تريد استبداله. نساعدك على إيجاد الطراز والتحقق من الشفة والمقاسات. |
-| `societe.who.1.t` | Revendeurs | الموزّعون |
-| `societe.who.1.d` | Vous constituez un stock. Nous établissons une offre par référence et par quantité. | تريد تكوين مخزون. نعدّ لك عرضًا حسب المرجع والكمية. |
+| `societe.whoTitle` | Notre cible | عملاؤنا المستهدفون |
+| `societe.who.0.t` | OEM | المصنّعون (OEM) |
+| `societe.who.0.d` | Vous fabriquez des chaudières ou des générateurs de chaleur, et vous y intégrez nos brûleurs. | تصنع المراجل أو مولّدات الحرارة، وتدمج فيها حارقاتنا. |
+| `societe.who.1.t` | Installateurs | المركّبون |
+| `societe.who.1.d` | Vous avez une chaudière à équiper ou un brûleur à remplacer. Nous vous aidons à trouver le modèle et à vérifier la bride et les cotes. | لديك مرجل تريد تجهيزه أو حارق تريد استبداله. نساعدك على إيجاد الطراز والتحقق من الشفة والمقاسات. |
 | `societe.who.2.t` | Industriels | الصناعيون |
 | `societe.who.2.d` | Vous produisez de l’eau chaude, de la vapeur ou de l’air chaud. Nos modèles à deux allures et modulants vont jusqu’à 550 kW. | تنتج الماء الساخن أو البخار أو الهواء الساخن. تصل طرازاتنا ذات المرحلتين وذات التعديل المستمر إلى 550 kW. |
 | `societe.alt` | Brûleur gaz FI HVAC vu de face, avec sa rampe gaz | حارق غاز FI HVAC من الأمام مع خط الغاز |
@@ -165,9 +171,9 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 
 | Repère | Français | العربية |
 |---|---|---:|
-| `list.fioul.title` | Brûleurs fioul de 23,8 à 485 kW \| FI HVAC | حارقات مازوت من 23,8 إلى 485 kW \| FI HVAC |
-| `list.fioul.desc` | Sept brûleurs fioul FI HVAC à une ou deux allures, de 23,8 à 485 kW : puissances, cotes, courbes et fiches PDF. Devis pour l’Algérie. | سبعة حارقات مازوت FI HVAC بمرحلة واحدة أو مرحلتين، من 23,8 إلى 485 kW: القدرات والمقاسات والمنحنيات وبطاقات PDF. |
-| `list.fioul.h1` | Brûleurs fioul | حارقات المازوت |
+| `list.fioul.title` | Brûleurs mazout de 23,8 à 485 kW \| FI HVAC | حارقات مازوت من 23,8 إلى 485 kW \| FI HVAC |
+| `list.fioul.desc` | Sept brûleurs mazout FI HVAC à une ou deux allures, de 23,8 à 485 kW : puissances, cotes, courbes et fiches PDF. Devis pour l’Algérie. | سبعة حارقات مازوت FI HVAC بمرحلة واحدة أو مرحلتين، من 23,8 إلى 485 kW: القدرات والمقاسات والمنحنيات وبطاقات PDF. |
+| `list.fioul.h1` | Brûleurs mazout | حارقات المازوت |
 | `list.fioul.lead` | Sept modèles de 23,8 à 485 kW. Les ML3 à ML20 fonctionnent à une allure. Les ML34 et ML44 ont deux allures, pour mieux suivre la demande de chaleur. | سبعة طرازات من 23,8 إلى 485 kW. تعمل الطرازات من ML3 إلى ML20 بمرحلة واحدة، أما ML34 وML44 فبمرحلتين لمواكبة الحاجة إلى الحرارة. |
 | `list.gaz.title` | Brûleurs gaz naturel de 11 à 550 kW \| FI HVAC | حارقات غاز طبيعي من 11 إلى 550 kW \| FI HVAC |
 | `list.gaz.desc` | Dix brûleurs gaz naturel FI HVAC à une allure, deux allures ou modulants, de 11 à 550 kW : puissances, cotes, courbes et fiches PDF. | عشرة حارقات غاز طبيعي FI HVAC بمرحلة واحدة أو مرحلتين أو بتعديل مستمر، من 11 إلى 550 kW: القدرات والمقاسات والمنحنيات وبطاقات PDF. |
@@ -200,13 +206,13 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | `product.desc` | {ref} : {family}, {range} kW. Courbe de puissance, cotes, bride, équipement et fiche PDF. Devis FI HVAC pour l’Algérie. | {ref}: {family}، {range} kW. منحنى القدرة والمقاسات والشفة والتجهيزات وبطاقة PDF. عرض سعر من FI HVAC للجزائر. |
 | `product.fuel` | Énergie | الطاقة |
 | `product.power` | Puissance | القدرة |
-| `product.flow` | Débit de fioul | استهلاك المازوت |
+| `product.flow` | Débit de mazout | استهلاك المازوت |
 | `product.mode` | Fonctionnement | طريقة العمل |
 | `product.weight` | Poids emballé | الوزن مع التغليف |
 | `product.use` | Usages courants | الاستعمالات المعتادة |
 | `product.gas` | Raccord gaz | وصلة الغاز |
 | `product.norm` | Norme de la catégorie | المعيار الخاص بهذه الفئة |
-| `product.normOil` | EN 267, brûleurs fioul | EN 267، حارقات المازوت |
+| `product.normOil` | EN 267, brûleurs mazout | EN 267، حارقات المازوت |
 | `product.lowNote` | {low} kW est la puissance minimale en 1re allure. Pour choisir le brûleur, retenez la plage utile : de {min} à {max} kW. | أدنى قدرة في المرحلة الأولى هي {low} kW. لاختيار الحارق اعتمد مجال الاستعمال: من {min} إلى {max} kW. |
 | `product.quote` | Demander un devis pour ce modèle | اطلب عرض سعر لهذا الطراز |
 | `product.pdf` | Télécharger la fiche PDF | نزّل البطاقة بصيغة PDF |
@@ -255,6 +261,45 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | `product.uses.l` | Immeubles, hôtels, équipements collectifs | عمارات وفنادق ومرافق جماعية |
 | `product.uses.xl` | Grands bâtiments, petite et moyenne industrie | مبانٍ كبيرة وصناعة صغيرة ومتوسطة |
 
+## shop
+
+| Repère | Français | العربية |
+|---|---|---:|
+| `shop.title` | Produits : brûleurs, pompes, électrovannes \| FI HVAC | المنتجات: حارقات ومضخات وصمامات كهربائية \| FI HVAC |
+| `shop.desc` | Les produits FI HVAC : brûleurs gaz et mazout de 11 à 550 kW, pompes, électrovannes et sondes de température. Devis sur demande. | منتجات FI HVAC: حارقات غاز ومازوت من 11 إلى 550 kW، ومضخات، وصمامات كهربائية، ومجسات حرارة. عرض سعر عند الطلب. |
+| `shop.h1` | Produits | المنتجات |
+| `shop.nav` | Familles de produits | عائلات المنتجات |
+| `shop.burners` | Brûleurs | الحارقات |
+| `shop.fioul` | Mazout | مازوت |
+| `shop.gaz` | Gaz | غاز |
+| `shop.pumps` | Pompes | المضخات |
+| `shop.valves` | Électrovannes | الصمامات الكهربائية |
+| `shop.probes` | Sondes de température | مجسات الحرارة |
+| `shop.soon` | Coming soon | قريبًا |
+| `shop.mode.oil1` | Une allure | مرحلة واحدة |
+| `shop.mode.oil2` | Deux allures | مرحلتان |
+| `shop.mode.gas1` | Une allure | مرحلة واحدة |
+| `shop.mode.gasM` | Deux allures ou modulant | مرحلتان أو تعديل مستمر |
+| `shop.mode.gas34` | Deux allures ou modulant | مرحلتان أو تعديل مستمر |
+| `shop.full.oil1` | Brûleur mazout ML | حارق مازوت ML |
+| `shop.full.oil2` | Brûleur mazout ML 34-44 | حارق مازوت ML 34-44 |
+| `shop.full.gas1` | Brûleur gaz MG | حارق غاز MG |
+| `shop.full.gasM` | Brûleur gaz MG Z-ZM | حارق غاز MG Z-ZM |
+| `shop.full.gas34` | Brûleur gaz MG 34-44 | حارق غاز MG 34-44 |
+| `shop.pump` | Pompe pour brûleur mazout | مضخة لحارق مازوت |
+| `shop.valve.0` | Électrovanne mazout | صمام كهربائي للمازوت |
+| `shop.valve.1` | Électrovanne gaz | صمام كهربائي للغاز |
+| `shop.ask` | Demander un devis | اطلب عرض سعر |
+| `shop.size` | Capacité | القدرة |
+| `shop.sizes` | Capacités | القدرات |
+| `shop.quote` | Devis pour le {ref} | عرض سعر للطراز {ref} |
+| `shop.pdf` | Fiche PDF | بطاقة PDF |
+| `shop.others` | Les autres brûleurs | الحارقات الأخرى |
+| `shop.all` | Toutes les capacités | كل القدرات |
+| `shop.views` | Photos du brûleur | صور الحارق |
+| `shop.metaTitle` | {name}, {range} kW \| FI HVAC | {name}، {range} kW \| FI HVAC |
+| `shop.metaDesc` | {name}, {mode}, {range} kW. Capacités : {refs}. Puissance, cotes, bride et équipement. Devis FI HVAC. | {name}، {mode}، {range} kW. القدرات: {refs}. القدرة والمقاسات والشفة والتجهيزات. عرض سعر من FI HVAC. |
+
 ## equip
 
 | Repère | Français | العربية |
@@ -265,7 +310,7 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | `equip.oil1.3` | Pompe avec filtre, régulateur de pression et électrovanne | مضخة مع مصفاة ومنظّم ضغط وصمام كهربائي |
 | `equip.oil1.4` | Photocellule pour surveiller la flamme | خلية ضوئية لمراقبة الشعلة |
 | `equip.oil1.5` | Coffret de contrôle Siemens, gicleur Danfoss | علبة تحكم Siemens وفوهة رش Danfoss |
-| `equip.oil1.6` | Deux flexibles fioul, bride et joint fournis | خرطومان مرنان للمازوت وشفة وحشية مرفقة |
+| `equip.oil1.6` | Deux flexibles mazout, bride et joint fournis | خرطومان مرنان للمازوت وشفة وحشية مرفقة |
 | `equip.oil1.7` | Protection électrique IP 40 | حماية كهربائية IP 40 |
 | `equip.oil2.0` | Monophasé 220-230 V ou triphasé 380-400 V | أحادي الطور 220-230 V أو ثلاثي الطور 380-400 V |
 | `equip.oil2.1` | Tête de combustion réglable selon la puissance | رأس احتراق قابل للضبط حسب القدرة |
@@ -317,7 +362,7 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | `docs.parts.0.0` | M | M |
 | `docs.parts.0.1` | Série | السلسلة |
 | `docs.parts.1.0` | G | G |
-| `docs.parts.1.1` | Énergie : G pour gaz, L pour fioul | الطاقة: G للغاز وL للمازوت |
+| `docs.parts.1.1` | Énergie : G pour gaz, L pour mazout | الطاقة: G للغاز وL للمازوت |
 | `docs.parts.2.0` | 34 | 34 |
 | `docs.parts.2.1` | Taille du brûleur | حجم الحارق |
 | `docs.parts.3.0` | /1 | /1 |
@@ -345,7 +390,7 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | `services.items.2.d` | Nous vous accompagnons pour le premier démarrage et les réglages. | نرافقك عند أول تشغيل وأثناء الضبط. |
 | `services.items.3.t` | Maintenance | الصيانة |
 | `services.items.3.d` | Nous vous aidons à comprendre une panne et à identifier la pièce à remplacer. | نساعدك على فهم العطل وتحديد القطعة التي يجب استبدالها. |
-| `services.safetyTitle` | Odeur de gaz ou fuite de fioul ? | هل تشم رائحة غاز أو لاحظت تسرّب مازوت؟ |
+| `services.safetyTitle` | Odeur de gaz ou fuite de mazout ? | هل تشم رائحة غاز أو لاحظت تسرّب مازوت؟ |
 | `services.safety` | Coupez l’arrivée de combustible, aérez, sortez et appelez les secours. N’utilisez pas ce formulaire pour une urgence. | أغلق مصدر الوقود وهوِّ المكان واخرج منه واتصل بالحماية المدنية. لا تستعمل هذا النموذج في الحالات المستعجلة. |
 | `services.formTitle` | Demander une assistance | طلب مساعدة |
 | `services.formLead` | Indiquez le modèle et ce que vous constatez. | اذكر الطراز وما لاحظته. |
@@ -371,7 +416,7 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | Repère | Français | العربية |
 |---|---|---:|
 | `quote.title` | Demande de devis \| FI HVAC | طلب عرض سعر \| FI HVAC |
-| `quote.desc` | Demandez un devis pour un brûleur fioul ou gaz FI HVAC. Pour les installateurs, les revendeurs et les industriels. | اطلب عرض سعر لحارق مازوت أو غاز من FI HVAC. للمركّبين والموزّعين والصناعيين. |
+| `quote.desc` | Demandez un devis pour un brûleur mazout ou gaz FI HVAC. Pour les OEM, les installateurs et les industriels. | اطلب عرض سعر لحارق مازوت أو غاز من FI HVAC. لمصنّعي المراجل (OEM) والمركّبين والصناعيين. |
 | `quote.h1` | Demande de devis | طلب عرض سعر |
 | `quote.lead` | Les champs marqués d’un astérisque sont obligatoires. | الحقول التي تحمل نجمة إلزامية. |
 | `quote.you` | Vos coordonnées | معلوماتك |
@@ -386,8 +431,8 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | `form.name` | Nom | الاسم |
 | `form.company` | Société | الشركة |
 | `form.profile` | Vous êtes | أنت |
-| `form.profiles.0` | Installateur | مركّب |
-| `form.profiles.1` | Revendeur | موزّع |
+| `form.profiles.0` | OEM | OEM |
+| `form.profiles.1` | Installateur | مركّب |
 | `form.profiles.2` | Industriel | صناعي |
 | `form.profiles.3` | Autre | غير ذلك |
 | `form.phone` | Téléphone | الهاتف |

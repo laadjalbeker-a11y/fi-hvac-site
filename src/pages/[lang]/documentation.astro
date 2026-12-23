@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import { products, range } from '../../data/products';
 import site from '../../config/site.json';
-import { dict, langPaths, link, fmt, pdfPath, pdfSize, productPath, type Lang } from '../../lib';
+import { capLink, dict, langPaths, fmt, pdfPath, pdfSize, type Lang } from '../../lib';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = dict(lang);
@@ -18,7 +18,7 @@ const cell = (l: 'fr' | 'ar', slug: string) => ({ href: pdfPath(l, slug), kb: pd
     {(['fioul', 'gaz'] as const).map((f) => (
       <details name="docs"><summary id={`t-${f}`}>{t.nav[f]}</summary>
         <table aria-labelledby={`t-${f}`}><thead><tr><th scope="col">{d.ref}</th><th scope="col" class="pw">{d.power}</th><th scope="col">{d.frName}</th><th scope="col">{d.arName}</th></tr></thead>
-          <tbody>{products.filter((p) => p.fuel === f).map((p) => <tr><th scope="row"><a href={link(lang, productPath(p))}><bdi translate="no">{p.ref}</bdi></a></th><td class="pw"><bdi>{range(p)}</bdi></td>{(['fr', 'ar'] as const).map((l) => { const c = cell(l, p.slug); return <td><a href={c.href} hreflang={l} download aria-label={`${fmt(d.dl, { ref: p.ref })}, ${l === 'fr' ? d.frName : d.arName}`}>PDF</a> <bdi class="small" dir="ltr">{c.kb} {lang === 'fr' ? 'Ko' : 'KB'}</bdi></td>; })}</tr>)}</tbody></table>
+          <tbody>{products.filter((p) => p.fuel === f).map((p) => <tr><th scope="row"><a href={capLink(lang, p)}><bdi translate="no">{p.ref}</bdi></a></th><td class="pw"><bdi>{range(p)}</bdi></td>{(['fr', 'ar'] as const).map((l) => { const c = cell(l, p.slug); return <td><a href={c.href} hreflang={l} download aria-label={`${fmt(d.dl, { ref: p.ref })}, ${l === 'fr' ? d.frName : d.arName}`}>PDF</a> <bdi class="small" dir="ltr">{c.kb} {lang === 'fr' ? 'Ko' : 'KB'}</bdi></td>; })}</tr>)}</tbody></table>
       </details>
     ))}
   </div>

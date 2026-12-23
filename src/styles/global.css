@@ -2,18 +2,16 @@
 @font-face { font-family: 'Cairo FI'; font-style: normal; font-weight: 200 1000; font-display: swap; src: url('@fontsource-variable/cairo/files/cairo-arabic-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
 
 :root {
-  --blue: #253f80; --blue-deep: #182b5a; --blue-tint: #dde5f6; --blue-line: #9db0dd;
+  --blue: #000091; --blue-deep: #00006b; --blue-tint: #e6e6f7; --blue-line: #a3a3dc;
   --ink: #131c33; --ink-2: #4b566b;
   --steel-50: #f3f5f7; --steel-100: #e6eaee; --steel-200: #cdd4db; --steel-400: #8792a0;
-  --red: #d4253a; --ok: #1d6b45;
+  --red: #e1000f; --ok: #1d6b45;
   --s1: .5rem; --s2: .75rem; --s3: 1rem; --s4: 1.5rem; --s5: 2.25rem; --s6: 3.5rem; --s7: clamp(4rem, 8vw, 7.5rem);
   --t-sm: .9rem; --t-md: 1.0625rem; --t-lg: clamp(1.15rem, 1.5vw, 1.35rem); --t-xl: clamp(1.35rem, 2vw, 1.75rem); --t-2xl: clamp(1.8rem, 3.4vw, 2.9rem); --t-3xl: clamp(2.3rem, 4.5vw, 4.1rem);
   --radius: 4px; --ease: cubic-bezier(.2, .8, .2, 1); --header: 4.5rem;
   --lh: 1.6; --lh-head: 1.08; --wdth: 108%; --track: -.022em;
   accent-color: var(--blue);
 }
-/* Bleu et rouge du drapeau français */
-.flag { --blue: #000091; --blue-deep: #00006b; --blue-tint: #e6e6f7; --blue-line: #a3a3dc; --red: #e1000f; }
 [dir='rtl'] { --lh: 1.85; --lh-head: 1.4; --wdth: 100%; --track: 0; --t-3xl: clamp(2rem, 3.9vw, 3.5rem); --t-2xl: clamp(1.7rem, 3vw, 2.6rem); }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -30,7 +28,7 @@ a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
 .on-blue :focus-visible, .on-blue:focus-visible { outline-color: #fff; }
 button, input, select, textarea { font: inherit; color: inherit; }
-button { cursor: pointer; } a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-color: #253f8022; }
+button { cursor: pointer; } a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-color: #00009122; }
 html:has([data-tabs]) { scroll-padding-top: calc(var(--header) + 4.75rem); }
 bdi, .ltr { direction: ltr; unicode-bidi: isolate; }
 [hidden] { display: none !important; }
@@ -76,8 +74,8 @@ bdi, .ltr { direction: ltr; unicode-bidi: isolate; }
 
 /* Bandeau devis + pied */
 .cta { background: var(--blue); color: #fff; } .cta .wrap { display: grid; grid-template-columns: 1.4fr auto; gap: var(--s4) var(--s6); align-items: end; padding-block: var(--s6); }
-.cta p { color: #dbe4fa; margin-top: .75rem; }
-.foot { background: var(--blue-deep); color: #d5ddf0; font-size: .98rem; } .foot .wrap { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: var(--s5); padding-block: var(--s6) var(--s4); }
+.cta p { color: #dedef5; margin-top: .75rem; }
+.foot { background: var(--blue-deep); color: #dedef5; font-size: .98rem; } .foot .wrap { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: var(--s5); padding-block: var(--s6) var(--s4); }
 .foot a { color: #fff; text-decoration-color: #ffffff55; } .foot img { width: 9rem; margin-bottom: 1rem; } .foot h2 { font-size: 1rem; color: #fff; margin-bottom: .6rem; letter-spacing: 0; } .foot li { margin-bottom: .35rem; }
 .foot .base { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; border-top: 1px solid #ffffff2e; padding-top: 1.25rem; }
 .foot address { font-style: normal; }
@@ -109,10 +107,10 @@ table { border-collapse: collapse; width: 100%; } th { text-align: start; font-w
 
 /* Couleur de chaque série */
 .t-gas34 { --bg: #e6eaee; --fg: var(--ink); --fg2: var(--ink-2); --num: #d2d9e0; }
-.t-oil2 { --bg: #253f80; --fg: #fff; --fg2: #dbe4fa; --num: #34509a; }
+.t-oil2 { --bg: #000091; --fg: #fff; --fg2: #dedef5; --num: #1e1ea6; }
 .t-gasM { --bg: #fff; --fg: var(--ink); --fg2: var(--ink-2); --num: #e9edf1; }
-.t-oil1 { --bg: #182b5a; --fg: #fff; --fg2: #d5ddf0; --num: #263c74; }
-.t-gas1 { --bg: #c8d5ec; --fg: var(--ink); --fg2: #36435c; --num: #b5c6e4; }
+.t-oil1 { --bg: #00006b; --fg: #fff; --fg2: #dedef5; --num: #191984; }
+.t-gas1 { --bg: #d3d3f0; --fg: var(--ink); --fg2: #36435c; --num: #c2c2e8; }
 /* Énergie : rouge pour le gaz, bleu pour le mazout */
 .f-gaz, .f-fioul { --fg: #fff; background: var(--bg); color: #fff; } .f-gaz { --bg: #e1000f; } .f-fioul { --bg: #000091; } :is(.f-gaz, .f-fioul) :focus-visible { outline-color: #fff; }
 :is(.f-gaz, .f-fioul) .btn { background: #fff; border-color: #fff; color: #000091; } :is(.f-gaz, .f-fioul) .btn:hover { background: #e6e6f7; } :is(.f-gaz, .f-fioul) .btn.line { background: transparent; color: #fff; } :is(.f-gaz, .f-fioul) .btn.line:hover { background: #fff; color: #000091; }

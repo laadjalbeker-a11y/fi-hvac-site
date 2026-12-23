@@ -1,0 +1,8 @@
+---
+// Ancienne adresse : elle mène à la nouvelle page. L'hébergement fait la même chose plus tôt, dans public/.htaccess.
+import site from '../config/site.json';
+interface Props { to: string; lang: string; label: string }
+const { to, lang, label } = Astro.props;
+---
+<!doctype html>
+<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>{`${label} | FI HVAC`}</title><meta name="robots" content="noindex" /><link rel="canonical" href={site.url + to.split(/[?#]/)[0]} /><script is:inline define:vars={{ to }}>location.replace(to + (/^#(puissance|cotes|bride|equipement)$/.test(location.hash) ? location.hash : ''));</script><meta http-equiv="refresh" content={`0;url=${to}`} /></head><body><p><a href={to}>{label}</a></p></body></html>

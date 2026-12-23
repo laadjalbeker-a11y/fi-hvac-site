@@ -26,7 +26,7 @@ const modLabel = p.fuel === 'gaz' ? t.curveMod : t.curveMod2;
     <path class="zone" d={area(me)} />
     <path class="trace" pathLength="1" d={area(me)} />
     {others.map((m) => { const c = curves[m]; const e = c.at(-1)!; return <text class="o-t" x={X(e[0]) - 6} y={Math.min(Y(y0) - 9, Y(e[1]) + 26)} text-anchor="end" font-size="13">{m}</text>; })}
-    <text class="me" x={(X(me[0][0]) + X(me.at(-1)![0])) / 2} y={Y(y0) - 30} text-anchor="middle" font-size="19">{p.model}</text>
+    <text class="me" x={(X(me[0][0]) + X(me.at(-1)![0])) / 2} y={Y(y0) - 46} text-anchor="middle" font-size="19">{p.model}</text>
     <text x={W - R} y={H - 10} text-anchor="end" font-size="14" font-weight="600" direction={lang === 'ar' ? 'rtl' : undefined} style={lang === 'ar' ? "font-family:'Cairo FI','Archivo FI';text-anchor:start" : undefined}>{t.axisX}</text>
     <text transform={`translate(15 ${T}) rotate(-90)`} text-anchor="end" font-size="14" font-weight="600" direction={lang === 'ar' ? 'rtl' : undefined} style={lang === 'ar' ? "font-family:'Cairo FI','Archivo FI';text-anchor:start" : undefined}>{t.axisY}</text>
   </svg>

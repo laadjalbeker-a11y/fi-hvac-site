@@ -1,5 +1,6 @@
 import fr, { type Dict } from './i18n/fr';
 import ar from './i18n/ar';
+import { burners, type Product } from './data/products';
 import { existsSync, statSync } from 'node:fs';
 
 export type Lang = 'fr' | 'ar';
@@ -24,11 +25,12 @@ export const count = (d: { count0: string; count1: string; count2: string; count
   n === 0 ? d.count0 : n === 1 ? d.count1 : n === 2 ? d.count2 : fmt(d.countN, { n });
 
 export const routes = {
-  societe: 'societe', fioul: 'bruleurs-fioul', gaz: 'bruleurs-gaz', documentation: 'documentation', services: 'services', contact: 'contact',
+  societe: 'societe', produits: 'produits', documentation: 'documentation', services: 'services', contact: 'contact',
 } as const;
 export const burnerPath = (b: { slug: string }) => `produits/${b.slug}`;
 export const link = (lang: string, path = '') => `/${lang}/${path ? `${path}/` : ''}`;
-export const productPath = (p: { fuel: 'fioul' | 'gaz'; slug: string }) => `${routes[p.fuel]}/${p.slug}`;
+/** Fiche d'un brûleur, avec la capacité déjà choisie */
+export const capLink = (lang: string, p: Product) => `${link(lang, burnerPath(burners.find((b) => b.family === p.family)!))}?capacite=${p.slug}`;
 export const pdfPath = (lang: string, slug: string) => `/telechargements/${lang}/fi-hvac-${slug}-${lang}.pdf`;
 export const pdfSize = (lang: string, slug: string) => {
   const f = `public${pdfPath(lang, slug)}`;

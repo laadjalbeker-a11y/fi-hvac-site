@@ -9,7 +9,7 @@ const t = dict(lang);
 const s = t.services;
 ---
 <Base lang={lang} title={s.title} desc={s.desc} path="services" section="services" cta={false}>
-  <Rows h1 name="services" title={s.h1} lead={s.lead} items={s.items.map((x, i) => ({ ...x, img: ['gaz-1-allure', 'fioul-2-allures', 'gaz-modulant', 'gaz-34-44'][i], tone: ['t-gas1', 't-oil2', 't-gasM', 't-gas34'][i] }))} />
+  <Rows h1 name="services" title={s.h1} lead={s.lead} items={s.items.map((x, i) => ({ ...x, img: ['mg-1', 'ml34-1', 'mgz-1', 'mg34-1'][i], tone: ['t-gas1', 't-oil2', 't-gasM', 't-gas34'][i] }))} />
   <section class="section steel"><div class="wrap two">
     <div><h2>{s.formTitle}</h2><p class="lead">{s.formLead}</p><div class="safe"><h3>{s.safetyTitle}</h3><p>{s.safety}</p></div></div>
     <Form lang={lang} kind="assistance" />

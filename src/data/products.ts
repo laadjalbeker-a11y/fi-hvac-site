@@ -82,14 +82,6 @@ export const charts: Record<string, { models: string[]; x: [number, number, numb
   gasXL: { models: ['MG34', 'MG44'], x: [0, 600, 100], y: [-1, 9, 1] },
 };
 
-export interface View { label?: number; img: string; thumb?: string; at?: [number, number, number] } // at : centre x, centre y, agrandissement
-export const photos: Record<Family, { main: string; mouth: [number, number]; glow: [number, number]; views: View[] }> = {
-  oil1: { main: 'fioul-1-allure', mouth: [0.1, 0.235], glow: [0.08, 0.14], views: [{ img: 'fioul-1-allure' }, { img: 'fioul-1-allure', label: 0, thumb: 'detail-fioul-1-tete', at: [0.22, 0.27, 1.8] }] },
-  oil2: { main: 'fioul-2-allures', mouth: [0.93, 0.32], glow: [0.07, 0.17], views: [{ img: 'fioul-2-allures' }, { img: 'fioul-2-allures', label: 6, thumb: 'detail-fioul-2-tete', at: [0.74, 0.3, 1.7] }] },
-  gas1: { main: 'gaz-1-allure', mouth: [0.745, 0.36], glow: [0.05, 0.13], views: [{ img: 'gaz-1-allure' }, { img: 'gaz-1-allure-profil' }, { img: 'gaz-1-allure-face' }, { img: 'gaz-1-allure', label: 1, thumb: 'detail-gaz-1-rampe', at: [0.76, 0.55, 1.8] }] },
-  gasM: { main: 'gaz-modulant', mouth: [0.815, 0.27], glow: [0.07, 0.17], views: [{ img: 'gaz-modulant' }, { img: 'gaz-modulant-face' }, { img: 'gaz-modulant', label: 4, thumb: 'detail-gaz-modulant-tete', at: [0.62, 0.3, 1.7] }, { img: 'gaz-modulant', label: 3, thumb: 'detail-gaz-modulant-servo', at: [0.14, 0.6, 1.8] }] },
-  gas34: { main: 'gaz-34-44', mouth: [0.945, 0.33], glow: [0.055, 0.13], views: [{ img: 'gaz-34-44' }, { img: 'gaz-34-44', label: 2, thumb: 'detail-gaz-34-tete', at: [0.78, 0.3, 1.6] }, { img: 'gaz-34-44', label: 5, thumb: 'detail-gaz-34-rampe', at: [0.28, 0.66, 1.6] }] },
-};
 /** Séries présentées sur l'accueil, dans l'ordre de passage */
 export const series: { family: Family; max: number; min: number }[] = [
   { family: 'gas34', min: 45, max: 550 }, { family: 'oil2', min: 97, max: 485 }, { family: 'gasM', min: 42, max: 220 }, { family: 'oil1', min: 23.8, max: 240 }, { family: 'gas1', min: 11, max: 220 },
@@ -99,11 +91,6 @@ export const imageData = images as Record<string, { width: number; height: numbe
 /** Virgule décimale, en français comme en arabe technique algérien */
 export const n = (v: number) => String(v).replace('.', ',');
 export const range = (p: Product) => `${p.low ? `${n(p.low)}/` : ''}${n(p.min)}–${n(p.max)}`;
-export const byFuel = (f: Fuel) => products.filter((p) => p.fuel === f);
-export const neighbours = (p: Product) => {
-  const mid = (q: Product) => Math.log(q.min * q.max) / 2;
-  return products.filter((q) => q.fuel === p.fuel && q !== p).sort((a, b) => Math.abs(mid(a) - mid(p)) - Math.abs(mid(b) - mid(p))).slice(0, 3);
-};
 /** Échelle logarithmique 11–550 kW, en pourcentage */
 export const KW_MIN = 11;
 export const KW_MAX = 550;
@@ -122,3 +109,5 @@ export const burners: BurnerLine[] = [
 export const sizesOf = (b: BurnerLine) => products.filter((p) => p.family === b.family);
 /** Plage du brûleur, toutes capacités comprises. La puissance de 1re allure est donnée capacité par capacité. */
 export const span = (b: BurnerLine) => { const s = sizesOf(b); return `${n(Math.min(...s.map((p) => p.min)))}–${n(Math.max(...s.map((p) => p.max)))}`; };
+/** Photo principale de chaque brûleur, avec la position de sa bouche */
+export const photos = Object.fromEntries(burners.map((b) => [b.family, { main: b.shots[0].img, mouth: b.shots[0].mouth!, glow: b.shots[0].glow! }])) as Record<Family, { main: string; mouth: [number, number]; glow: [number, number] }>;

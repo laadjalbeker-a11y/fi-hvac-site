@@ -16,7 +16,7 @@ const person: F[] = [
 const models: F = { k: 'modele', label: f.model, req: kind === 'devis', opts: [['inconnu', f.unknown], ...products.map((p) => [p.ref, ref(p.ref)] as [string, string])] };
 const groups: { title?: string; fields: F[] }[] = {
   devis: [
-    { title: t.quote.you, fields: [person[0], person[1], { k: 'profil', label: f.profile, req: true, opts: t.form.profiles.map((v, i) => [['Installateur', 'Revendeur', 'Industriel', 'Autre'][i], v]) }, { k: 'wilaya', label: f.wilaya, req: true, auto: 'address-level1' }, person[2], person[3]] },
+    { title: t.quote.you, fields: [person[0], person[1], { k: 'profil', label: f.profile, req: true, opts: t.form.profiles.map((v, i) => [['OEM', 'Installateur', 'Industriel', 'Autre'][i], v]) }, { k: 'wilaya', label: f.wilaya, req: true, auto: 'address-level1' }, person[2], person[3]] },
     { title: t.quote.need, fields: [models, { k: 'energie', label: f.fuel, opts: [['fioul', t.fuel.fioul], ['gaz', t.fuel.gaz]] }, { k: 'puissance', label: f.boiler, type: 'number', min: 1, max: 5000, ltr: true }, { k: 'quantite', label: f.qty, type: 'number', req: true, min: 1, max: 999, ltr: true }, { k: 'message', label: f.message, area: true, wide: true }] },
   ],
   contact: [{ fields: [...person, { k: 'sujet', label: f.subject, req: true, wide: true }, { k: 'message', label: f.message, req: true, area: true, wide: true }] }],

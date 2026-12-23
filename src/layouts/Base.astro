@@ -4,8 +4,8 @@ import archivo from '@fontsource-variable/archivo/files/archivo-latin-wdth-norma
 import cairo from '@fontsource-variable/cairo/files/cairo-arabic-wght-normal.woff2?url';
 import site from '../config/site.json';
 import { dict, link, routes, type Lang } from '../lib';
-interface Props { lang: Lang; title: string; desc: string; path?: string; noindex?: boolean; cta?: boolean; schema?: object[]; image?: string; section?: string; flag?: boolean }
-const { lang, title, desc, path = '', noindex = false, cta = true, schema = [], image = '/partage.jpg', section = '', flag = false } = Astro.props;
+interface Props { lang: Lang; title: string; desc: string; path?: string; noindex?: boolean; cta?: boolean; schema?: object[]; image?: string; section?: string }
+const { lang, title, desc, path = '', noindex = false, cta = true, schema = [], image = '/partage.jpg', section = '' } = Astro.props;
 const t = dict(lang);
 const other: Lang = lang === 'fr' ? 'ar' : 'fr';
 const abs = (l: string) => site.url + link(l, path);
@@ -16,7 +16,7 @@ const org = {
 };
 ---
 <!doctype html>
-<html lang={lang} dir={t.dir} class={flag ? 'flag' : undefined}>
+<html lang={lang} dir={t.dir}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,7 +25,7 @@ const org = {
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={abs(lang)} />}
     {!noindex && <><link rel="alternate" hreflang="fr-DZ" href={abs('fr')} /><link rel="alternate" hreflang="ar-DZ" href={abs('ar')} /><link rel="alternate" hreflang="x-default" href={abs('fr')} /></>}
     <meta property="og:title" content={title} /><meta property="og:description" content={desc} /><meta property="og:type" content="website" /><meta property="og:url" content={abs(lang)} /><meta property="og:image" content={site.url + image} /><meta property="og:locale" content={lang === 'fr' ? 'fr_DZ' : 'ar_DZ'} />
-    <meta name="theme-color" content={flag ? '#000091' : '#253f80'} />
+    <meta name="theme-color" content="#000091" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
     {lang === 'ar' && <link rel="preload" href={cairo} as="font" type="font/woff2" crossorigin />}
@@ -42,7 +42,7 @@ const org = {
         <a class="btn" href={link(lang, 'devis')}>{t.nav.devisCourt}</a>
         <details class="menu">
           <summary><span class="o">{t.nav.menu}</span><span class="c">{t.nav.fermer}</span></summary>
-          <nav aria-label={t.nav.principal}><ul>{nav.filter((i) => i.k === 'fioul' || i.k === 'gaz').map((i) => <li><a href={i.href} aria-current={i.on ? 'page' : undefined}>{i.label}</a></li>)}</ul><h2>{t.home.accessTitle}</h2><ul>{nav.filter((i) => i.k !== 'fioul' && i.k !== 'gaz').map((i) => <li><a href={i.href} aria-current={i.on ? 'page' : undefined}>{i.label}<small>{t.home.access[i.k as 'contact']}</small></a></li>)}</ul><a class="btn" href={link(lang, 'devis')}>{t.nav.devis}</a></nav>
+          <nav aria-label={t.nav.principal}><ul>{nav.map((i) => <li><a href={i.href} aria-current={i.on ? 'page' : undefined}>{i.label}<small>{t.home.access[i.k]}</small></a></li>)}</ul><a class="btn" href={link(lang, 'devis')}>{t.nav.devis}</a></nav>
         </details>
       </div>
     </header>

@@ -1,6 +1,7 @@
 ---
-import List from '../../../components/List.astro';
-import { langPaths, type Lang } from '../../../lib';
+import Moved from '../../../components/Moved.astro';
+import { dict, langPaths, link } from '../../../lib';
 export const getStaticPaths = langPaths;
+const lang = Astro.params.lang!;
 ---
-<List lang={Astro.params.lang as Lang} fuel="gaz" />
+<Moved lang={lang} to={`${link(lang, 'produits')}#gaz`} label={dict(lang).shop.h1} />

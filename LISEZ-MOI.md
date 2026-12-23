@@ -45,8 +45,10 @@ npm run check:site
 |---|---|
 | Traversée des séries sur l'accueil | `src/components/Crossing.astro`, `src/scripts/crossing.ts` |
 | Règle de puissance | `src/components/Ruler.astro`, `src/scripts/ruler.ts` |
-| Listes fioul et gaz | `src/components/List.astro`, `src/scripts/list.ts` |
-| Fiches produits et onglets | `src/components/Product.astro`, `src/scripts/product.ts` |
+| Ville de la page Société | `src/components/Reach.astro`, `src/scripts/reach.ts` |
+| Page Produits | `src/pages/[lang]/produits/index.astro`, `src/components/BurnerCard.astro` |
+| Fiche d'un brûleur, avec ses capacités | `src/components/Sheet.astro`, `src/scripts/sheet.ts` |
+| Anciennes adresses | `src/components/Moved.astro`, `public/.htaccess` |
 | Mouvements partagés, sans bibliothèque externe | `src/scripts/motion.ts` |
 
 `node scripts/inventaire.mjs --comparer` vérifie qu'aucune information n'a disparu par rapport à `controle/inventaire.json`.
