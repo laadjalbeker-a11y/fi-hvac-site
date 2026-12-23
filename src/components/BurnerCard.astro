@@ -14,10 +14,10 @@ const t = dict(lang).shop, href = link(lang, burnerPath(b));
   {caps && <ul class="cp" aria-label={t.sizes}>{sizesOf(b).map((p) => <li><a href={`${href}?capacite=${p.slug}`} translate="no"><bdi>{p.model}</bdi></a></li>)}</ul>}
 </li>
 <style>
-  .card { position: relative; display: grid; align-content: start; padding: 1.4rem clamp(1.25rem, 2.4vw, 2.4rem) 1.5rem; min-width: 0; }
-  .ph { height: var(--ph, clamp(12rem, 23vw, 21rem)); display: grid; place-items: center; margin-bottom: 1.3rem; } .ph :global(.b) { transition: transform .5s var(--ease); } .ph :global(img) { max-height: var(--ph, clamp(12rem, 23vw, 21rem)); }
+  .card { position: relative; display: grid; align-content: start; min-width: 0; background: none; }
+  .ph { height: var(--ph, clamp(12rem, 23vw, 21rem)); box-sizing: content-box; padding: 1.4rem clamp(1rem, 1.8vw, 1.8rem); display: grid; place-items: center; margin-bottom: 1.1rem; background: var(--bg); border-bottom: 4px solid var(--touch); overflow: hidden; } .ph :global(.b) { transition: transform .5s var(--ease); } .ph :global(img) { max-height: var(--ph, clamp(12rem, 23vw, 21rem)); }
   .card:hover .ph :global(.b), .card:focus-within .ph :global(.b) { transform: scale(1.045); } .card:hover :global(.glow), .card:focus-within :global(.glow) { opacity: .9; }
-  .nm { font-size: var(--t-xl); line-height: 1.2; } .nm a { color: #fff; text-decoration: none; } .nm a::after { content: ''; position: absolute; inset: 0; } .nm a:focus-visible { outline: none; } .nm a:focus-visible::after { outline: 3px solid #fff; outline-offset: -6px; }
-  .card p bdi { white-space: nowrap; }
-  .cp { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: .15rem 1.1rem; margin-top: .35rem; } .cp a { display: inline-block; color: #fff; font-weight: 640; padding-block: .3rem; text-decoration-color: #ffffff73; } .cp a:hover { text-decoration-color: #fff; }
+  .nm { font-size: var(--t-xl); line-height: 1.2; } .nm a { color: var(--ink); text-decoration: none; transition: color .18s; } .card:hover .nm a { color: var(--blue); } .nm a::after { content: ''; position: absolute; inset: 0; } .nm a:focus-visible { outline: none; } .nm a:focus-visible::after { outline: 3px solid var(--blue); outline-offset: 4px; }
+  .card p { color: var(--ink-2); } .card p bdi { white-space: nowrap; }
+  .cp { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: .15rem 1.1rem; margin-top: .35rem; } .cp a { display: inline-block; color: var(--blue); font-weight: 640; padding-block: .3rem; text-decoration-color: var(--blue-line); } .cp a:hover { text-decoration-color: currentColor; }
 </style>

@@ -31,7 +31,7 @@ const cat = site.catalogue as Record<string, string | null>;
       <Form lang={lang} kind="assistance" />
     </section>
   </div>
-  <div id="services"><Rows name="services" title={s.h1} lead={s.lead} items={s.items.map((x, i) => ({ ...x, img: ['mg-1', 'ml34-1', 'mgz-1', 'mg34-1'][i], tone: ['f-gaz', 'f-fioul', 'f-gaz', 't-gas34'][i] }))} /></div>
+  <div id="services"><Rows name="services" title={s.h1} lead={s.lead} items={s.items.map((x, i) => ({ ...x, img: ['mg-1', 'ml34-1', 'mgz-1', 'mg34-1'][i], tone: 't-gas34' }))} /></div>
 </Base>
 <script>
   // Un seul formulaire à la fois. Sans JavaScript, les deux se suivent.

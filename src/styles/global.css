@@ -112,9 +112,10 @@ table { border-collapse: collapse; width: 100%; } th { text-align: start; font-w
 .t-gasM { --bg: #fff; --fg: var(--ink); --fg2: var(--ink-2); --num: #e9edf1; }
 .t-oil1 { --bg: #00006b; --fg: #fff; --fg2: #dedef5; --num: #191984; }
 .t-gas1 { --bg: #d3d3f0; --fg: var(--ink); --fg2: #36435c; --num: #c2c2e8; }
-/* Énergie : rouge pour le gaz, bleu pour le mazout */
-.f-gaz, .f-fioul { --fg: #fff; background: var(--bg); color: #fff; } .f-gaz { --bg: #e1000f; } .f-fioul { --bg: #000091; } :is(.f-gaz, .f-fioul) :focus-visible { outline-color: #fff; }
-:is(.f-gaz, .f-fioul) .btn { background: #fff; border-color: #fff; color: #000091; } :is(.f-gaz, .f-fioul) .btn:hover { background: #e6e6f7; } :is(.f-gaz, .f-fioul) .btn.line { background: transparent; color: #fff; } :is(.f-gaz, .f-fioul) .btn.line:hover { background: #fff; color: #000091; }
+/* Énergie : fond clair, une touche rouge pour le gaz, bleue pour le mazout */
+.f-gaz, .f-fioul { --bg: var(--steel-100); --fg: var(--ink); --fg2: var(--ink-2); background: var(--bg); color: var(--fg); } .f-gaz { --touch: var(--red); } .f-fioul { --touch: var(--blue); }
+/* Fond bleu plein : la ville de la page Société */
+.deep { --bg: var(--blue); --fg: #fff; background: var(--bg); color: #fff; } .deep :focus-visible { outline-color: #fff; }
 [class*='t-'] { background: var(--bg); color: var(--fg); }
 .t-oil1 :focus-visible, .t-oil2 :focus-visible { outline-color: #fff; }
 .t-oil1 .btn, .t-oil2 .btn { background: #fff; border-color: #fff; color: var(--blue-deep); } .t-oil1 .btn:hover, .t-oil2 .btn:hover { background: var(--blue-tint); }
