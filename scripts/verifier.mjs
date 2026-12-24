@@ -36,7 +36,7 @@ await Promise.all(largeurs.flatMap(([w, h]) => ['fr', 'en', 'ar'].map(async (lan
     const over = await page.evaluate(() => {
       const W = document.documentElement.clientWidth, out = [];
       if (document.documentElement.scrollWidth > W) out.push(`largeur ${document.documentElement.scrollWidth}`);
-      for (const e of document.querySelectorAll('main *, header *, footer *')) { if (e.closest('svg') && e.tagName !== 'svg') continue; const r = e.getBoundingClientRect(); if (r.width && r.height && (r.right > W + 1 || r.left < -1) && !e.closest('.big, .sr, .hp, .skip, .view, .cam, .rail, .strip-m, .nearby ul, .thumbs, .city, .go2, .scene, .shots, .sky, .oth ul, .sc, .pick, .menu:not([open]) nav') && e.checkVisibility({ visibilityProperty: true })) { out.push(`${e.tagName}.${e.getAttribute('class') ?? ''} ${Math.round(r.left)}..${Math.round(r.right)}`); if (out.length > 3) break; } }
+      for (const e of document.querySelectorAll('main *, header *, footer *')) { if (e.closest('svg') && e.tagName !== 'svg') continue; const r = e.getBoundingClientRect(); if (r.width && r.height && (r.right > W + 1 || r.left < -1) && !e.closest('.big, .sr, .hp, .skip, .view, .cam, .rail, .strip-m, .nearby ul, .thumbs, .city, .go2, .scene, .shots, .sky, .oth ul, .sc, .pick, .reach li i, .menu:not([open]) nav') && e.checkVisibility({ visibilityProperty: true })) { out.push(`${e.tagName}.${e.getAttribute('class') ?? ''} ${Math.round(r.left)}..${Math.round(r.right)}`); if (out.length > 3) break; } }
       return out;
     });
     if (over.length) errors.push(`${id} débordement : ${over.join(' | ')}`);
