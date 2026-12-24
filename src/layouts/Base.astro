@@ -15,10 +15,11 @@ const org = {
 };
 ---
 <!doctype html>
-<html lang={lang} dir={t.dir} class={night ? 'night' : ciel ? 'ciel' : undefined}>
+<html lang={lang} dir={t.dir} translate="no" class={night ? 'night' : ciel ? 'ciel' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="google" content="notranslate" />
     <title>{title}</title>
     <meta name="description" content={desc} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={abs(lang)} />}
