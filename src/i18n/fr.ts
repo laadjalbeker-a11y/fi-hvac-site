@@ -1,5 +1,5 @@
 const fr = {
-  lang: 'fr', hreflang: 'fr-DZ', dir: 'ltr' as 'ltr' | 'rtl',
+  lang: 'fr', hreflang: 'fr', dir: 'ltr' as 'ltr' | 'rtl',
   nav: {
     societe: 'Société', produits: 'Produits', documentation: 'Documentation', contact: 'Nous contacter',
     plus: 'En savoir plus', filtrer: 'Filtrer',
@@ -13,10 +13,11 @@ const fr = {
   },
   home: {
     entree: { d: 'Société française basée à Marseille, FI HVAC exporte des brûleurs gaz et mazout de 11 à 550 kW, de la maison à l’usine. Nos équipes suivent chaque client, du choix du matériel à la mise en service.', lien: 'Découvrir la société' },
-    title: 'FI HVAC | Brûleurs mazout et gaz de 11 à 550 kW pour l’Algérie',
-    desc: 'FI HVAC exporte de France vers l’Algérie des brûleurs mazout et gaz de 11 à 550 kW pour les OEM, les installateurs et les industriels. Devis sur demande.',
+    title: 'FI HVAC | Brûleurs mazout et gaz de 11 à 550 kW, de la maison à l’usine',
+    desc: 'FI HVAC exporte de France des brûleurs mazout et gaz de 11 à 550 kW pour les OEM, les installateurs et les industriels. Devis sur demande.',
+    feu: { adapte: 'Brûleur adapté', t: 'Une seule flamme, de la maison à l’usine', d: 'De 11 à 550 kW, au gaz ou au mazout.', cta: 'Choisir ma puissance', nav: 'Usages, du plus petit au plus grand', note: 'Flamme et bâtiments dessinés à titre d’illustration.' },
     h1: 'Brûleurs mazout et gaz pour chaudières de 11 à 550 kW',
-    lead: '5 brûleurs en 17 capacités, exportés de France vers l’Algérie, pour les OEM, les installateurs et les industriels.',
+    lead: '5 brûleurs en 17 capacités, exportés de France, pour les OEM, les installateurs et les industriels.',
     heroAlt: 'Brûleur gaz FI HVAC MG34, avec sa tête de combustion et sa rampe gaz',
     partsTitle: 'Le brûleur, pièce par pièce',
     parts: [
@@ -62,7 +63,7 @@ const fr = {
   },
   cta: { t: 'Un générateur de chaleur à équiper ?', d: 'Envoyez-nous la puissance, l’énergie et la quantité. Nous vous répondrons par une offre.', tel: 'Nous appeler' },
   societe: {
-    title: 'Notre société | FI HVAC', desc: 'FI HVAC, société française basée à Marseille, exporte des brûleurs mazout et gaz, des composants et des accessoires vers l’Algérie.',
+    title: 'Notre société | FI HVAC', desc: 'FI HVAC, société française basée à Marseille, exporte des brûleurs mazout et gaz, des composants et des accessoires.',
     reach: { h1: 'De la maison à l’usine', steps: ['Maison', 'Immeuble', 'Hôtel', 'Usine'], sub: 'Une marque pour tous les besoins, de 11 à 550 kW.' },
     pres: {
       t: 'L’énergie maîtrisée', d: 'FI HVAC propose aux professionnels des solutions thermiques au service de leur productivité.',
@@ -74,7 +75,7 @@ const fr = {
       end: 'Optimisez vos rendements. Sécurisez vos installations.',
     },
     p: [
-      'FI HVAC, société française basée à Marseille, propose aux professionnels une gamme complète de brûleurs, de composants et d’accessoires pour les équipements thermiques. Depuis la France, nous exportons nos produits vers l’Algérie.',
+      'FI HVAC, société française basée à Marseille, propose aux professionnels une gamme complète de brûleurs, de composants et d’accessoires pour les équipements thermiques. Nous exportons nos produits depuis la France.',
       'Notre gamme comprend 5 brûleurs au gaz et au mazout, déclinés en 17 capacités, à une allure, à deux allures ou modulants, jusqu’à 550 kW. Elle répond aux besoins du chauffage domestique, des bâtiments collectifs, des commerces et de l’industrie.',
       'Nous accompagnons nos clients à chaque étape : conseil technique, choix du matériel, mise en service et maintenance.',
       'Nous travaillons avec l’industrie, l’énergie, la construction, l’hôtellerie et les services.',
@@ -156,10 +157,10 @@ const fr = {
   },
   quote: { title: 'Demande de devis | FI HVAC', desc: 'Demandez un devis pour un brûleur mazout ou gaz FI HVAC. Pour les OEM, les installateurs et les industriels.', h1: 'Demande de devis', lead: 'Les champs marqués d’un astérisque sont obligatoires.', you: 'Vos coordonnées', need: 'Votre besoin', aside: 'Vous ne connaissez pas le modèle ?', asideText: 'Choisissez « Je ne sais pas » et donnez la puissance de la chaudière. Nous chercherons avec vous.' },
   form: {
-    name: 'Nom', company: 'Société', profile: 'Vous êtes', profiles: ['OEM', 'Installateur', 'Industriel', 'Autre'], phone: 'Téléphone', email: 'E-mail', wilaya: 'Wilaya', model: 'Modèle', unknown: 'Je ne sais pas', fuel: 'Énergie', boiler: 'Puissance de la chaudière (kW)', qty: 'Quantité', subject: 'Sujet', message: 'Message', problem: 'Problème constaté', choose: 'Choisir',
+    name: 'Nom', company: 'Société', profile: 'Vous êtes', profiles: ['OEM', 'Installateur', 'Industriel', 'Autre'], phone: 'Téléphone', email: 'E-mail', pays: 'Pays', model: 'Modèle', unknown: 'Je ne sais pas', fuel: 'Énergie', boiler: 'Puissance de la chaudière (kW)', qty: 'Quantité', subject: 'Sujet', message: 'Message', problem: 'Problème constaté', choose: 'Choisir',
     sendDevis: 'Envoyer la demande de devis', sendContact: 'Envoyer le message', sendAssistance: 'Envoyer la demande d’assistance', sending: 'Envoi en cours…',
     privacy: 'Vos données servent uniquement à répondre à votre demande.', privacyLink: 'Politique de confidentialité',
-    errRequired: 'Remplissez ce champ.', errEmail: 'Saisissez une adresse e-mail complète, par exemple nom@societe.dz.', errPhone: 'Saisissez un numéro de téléphone valide, par exemple 0550 00 00 00.', errNumber: 'Saisissez un nombre entre {min} et {max}.', errSummary: 'Corrigez les champs signalés, puis renvoyez le formulaire.',
+    errRequired: 'Remplissez ce champ.', errEmail: 'Saisissez une adresse e-mail complète, par exemple nom@societe.fr.', errPhone: 'Saisissez un numéro de téléphone valide, par exemple +33 6 00 00 00 00.', errNumber: 'Saisissez un nombre entre {min} et {max}.', errSummary: 'Corrigez les champs signalés, puis renvoyez le formulaire.',
     okTitle: 'Votre demande est envoyée', ok: 'Nous vous répondrons à l’adresse e-mail indiquée.', again: 'Envoyer une autre demande',
     failTitle: 'La demande n’est pas partie', fail: 'Vos informations sont toujours dans le formulaire. Réessayez, ou contactez-nous directement :', hp: 'Laissez ce champ vide',
   },
@@ -172,7 +173,7 @@ const fr = {
     title: 'Politique de confidentialité | FI HVAC', desc: 'Comment FI HVAC utilise les données envoyées par les formulaires du site.', h1: 'Politique de confidentialité',
     s: [
       ['Qui est responsable ?', 'France International HVAC, dont les coordonnées figurent dans les mentions légales.'],
-      ['Quelles données ?', 'Celles que vous saisissez dans les formulaires : nom, société, téléphone, e-mail, wilaya et description de votre besoin.'],
+      ['Quelles données ?', 'Celles que vous saisissez dans les formulaires : nom, société, téléphone, e-mail, pays et description de votre besoin.'],
       ['Pourquoi ?', 'Pour répondre à votre demande, préparer un devis ou vous assister. Nous ne les vendons pas et ne les utilisons pas pour de la publicité.'],
       ['Combien de temps ?', 'Les demandes sans suite sont supprimées au plus tard trois ans après notre dernier échange. Les documents commerciaux sont conservés selon les durées légales.'],
       ['Qui y a accès ?', 'Les personnes de FI HVAC qui traitent votre demande, et les hébergeurs du site et de la messagerie.'],
@@ -180,7 +181,7 @@ const fr = {
       ['Cookies', 'Ce site n’utilise ni cookie publicitaire ni outil de mesure d’audience.'],
     ],
   },
-  foot: { legal: 'Mentions légales', privacy: 'Confidentialité', pages: 'Rubriques', contact: 'Contact', about: 'Brûleurs, composants et systèmes de chauffage, exportés de France vers l’Algérie.' },
+  foot: { legal: 'Mentions légales', privacy: 'Confidentialité', pages: 'Rubriques', contact: 'Contact', about: 'Brûleurs, composants et systèmes de chauffage, exportés de France.' },
   sheet: { title: 'Fiche technique', note: 'Document non contractuel. Les caractéristiques peuvent changer.', contact: 'Devis et conseil' },
   e404: { title: 'Page introuvable | FI HVAC', h1: 'Cette page n’existe pas', d: 'L’adresse a peut-être changé. Repartez de l’accueil ou cherchez un brûleur.', home: 'Retour à l’accueil' },
 };

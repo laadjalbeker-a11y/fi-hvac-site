@@ -15,10 +15,11 @@ const en: Dict = {
   },
   home: {
     entree: { d: 'A French company based in Marseille, FI HVAC exports gas and oil burners from 11 to 550 kW, from the home to the factory. Our teams support every customer, from choosing the equipment to commissioning.', lien: 'Discover the company' },
-    title: 'FI HVAC | Oil and gas burners from 11 to 550 kW for Algeria',
-    desc: 'FI HVAC exports oil and gas burners from 11 to 550 kW from France to Algeria, for OEMs, installers and industrial users. Quote on request.',
+    title: 'FI HVAC | Oil and gas burners from 11 to 550 kW, from home to factory',
+    desc: 'FI HVAC exports oil and gas burners from 11 to 550 kW from France, for OEMs, installers and industrial users. Quote on request.',
+    feu: { adapte: 'Suitable burner', t: 'One flame, from the home to the factory', d: 'From 11 to 550 kW, on gas or oil.', cta: 'Choose my output', nav: 'Uses, from smallest to largest', note: 'Flame and buildings drawn for illustration only.' },
     h1: 'Oil and gas burners for boilers from 11 to 550 kW',
-    lead: '5 burners in 17 capacities, exported from France to Algeria, for OEMs, installers and industrial users.',
+    lead: '5 burners in 17 capacities, exported from France, for OEMs, installers and industrial users.',
     heroAlt: 'FI HVAC MG34 gas burner, with its combustion head and gas train',
     partsTitle: 'The burner, part by part',
     parts: [
@@ -64,7 +65,7 @@ const en: Dict = {
   },
   cta: { t: 'Need to equip a heat generator?', d: 'Send us the output, the fuel and the quantity. We will reply with an offer.', tel: 'Call us' },
   societe: {
-    title: 'Our company | FI HVAC', desc: 'FI HVAC, a French company based in Marseille, exports oil and gas burners, components and accessories to Algeria.',
+    title: 'Our company | FI HVAC', desc: 'FI HVAC, a French company based in Marseille, exports oil and gas burners, components and accessories.',
     reach: { h1: 'From the home to the factory', steps: ['House', 'Apartments', 'Hotel', 'Factory'], sub: 'One brand for every need, from 11 to 550 kW.' },
     pres: {
       t: 'Mastered energy', d: 'FI HVAC offers professionals heating solutions that support their productivity.',
@@ -76,7 +77,7 @@ const en: Dict = {
       end: 'Optimize your yields. Secure your installations.',
     },
     p: [
-      'FI HVAC, a French company based in Marseille, offers professionals a complete range of burners, components and accessories for heating equipment. We export our products from France to Algeria.',
+      'FI HVAC, a French company based in Marseille, offers professionals a complete range of burners, components and accessories for heating equipment. We export our products from France.',
       'Our range includes 5 gas and oil burners in 17 capacities, one-stage, two-stage or modulating, up to 550 kW. It covers the needs of home heating, apartment buildings, shops and industry.',
       'We support our customers at every step: technical advice, equipment selection, commissioning and maintenance.',
       'We work with industry, energy, construction, hotels and services.',
@@ -158,10 +159,10 @@ const en: Dict = {
   },
   quote: { title: 'Quote request | FI HVAC', desc: 'Request a quote for an FI HVAC oil or gas burner. For OEMs, installers and industrial users.', h1: 'Quote request', lead: 'Fields marked with an asterisk are required.', you: 'Your details', need: 'Your needs', aside: 'Not sure about the model?', asideText: 'Choose “I don’t know” and give the output of the boiler. We will look for it with you.' },
   form: {
-    name: 'Name', company: 'Company', profile: 'You are', profiles: ['OEM', 'Installer', 'Industrial user', 'Other'], phone: 'Phone', email: 'Email', wilaya: 'Wilaya (province)', model: 'Model', unknown: 'I don’t know', fuel: 'Fuel', boiler: 'Boiler output (kW)', qty: 'Quantity', subject: 'Subject', message: 'Message', problem: 'Problem noticed', choose: 'Choose',
+    name: 'Name', company: 'Company', profile: 'You are', profiles: ['OEM', 'Installer', 'Industrial user', 'Other'], phone: 'Phone', email: 'Email', pays: 'Country', model: 'Model', unknown: 'I don’t know', fuel: 'Fuel', boiler: 'Boiler output (kW)', qty: 'Quantity', subject: 'Subject', message: 'Message', problem: 'Problem noticed', choose: 'Choose',
     sendDevis: 'Send the quote request', sendContact: 'Send the message', sendAssistance: 'Send the support request', sending: 'Sending…',
     privacy: 'Your data is only used to reply to your request.', privacyLink: 'Privacy policy',
-    errRequired: 'Fill in this field.', errEmail: 'Enter a full email address, for example name@company.dz.', errPhone: 'Enter a valid phone number, for example 0550 00 00 00.', errNumber: 'Enter a number between {min} and {max}.', errSummary: 'Correct the fields shown, then send the form again.',
+    errRequired: 'Fill in this field.', errEmail: 'Enter a full email address, for example name@company.com.', errPhone: 'Enter a valid phone number, for example +33 6 00 00 00 00.', errNumber: 'Enter a number between {min} and {max}.', errSummary: 'Correct the fields shown, then send the form again.',
     okTitle: 'Your request has been sent', ok: 'We will reply to the email address you gave.', again: 'Send another request',
     failTitle: 'Your request was not sent', fail: 'Your details are still in the form. Try again, or contact us directly:', hp: 'Leave this field empty',
   },
@@ -174,7 +175,7 @@ const en: Dict = {
     title: 'Privacy policy | FI HVAC', desc: 'How FI HVAC uses the data sent through the forms on this site.', h1: 'Privacy policy',
     s: [
       ['Who is responsible?', 'France International HVAC, whose contact details are given in the legal notice.'],
-      ['Which data?', 'The data you enter in the forms: name, company, phone, email, wilaya and description of your needs.'],
+      ['Which data?', 'The data you enter in the forms: name, company, phone, email, country and description of your needs.'],
       ['Why?', 'To answer your request, prepare a quote or support you. We do not sell it and do not use it for advertising.'],
       ['For how long?', 'Requests that lead to nothing are deleted no later than three years after our last exchange. Business documents are kept for the periods required by law.'],
       ['Who has access?', 'The people at FI HVAC who handle your request, and the providers that host the site and the email.'],
@@ -182,7 +183,7 @@ const en: Dict = {
       ['Cookies', 'This site uses no advertising cookies and no audience measurement tool.'],
     ],
   },
-  foot: { legal: 'Legal notice', privacy: 'Privacy', pages: 'Pages', contact: 'Contact', about: 'Burners, components and heating systems, exported from France to Algeria.' },
+  foot: { legal: 'Legal notice', privacy: 'Privacy', pages: 'Pages', contact: 'Contact', about: 'Burners, components and heating systems, exported from France.' },
   sheet: { title: 'Data sheet', note: 'Non-contractual document. Specifications may change.', contact: 'Quotes and advice' },
   e404: { title: 'Page not found | FI HVAC', h1: 'This page does not exist', d: 'The address may have changed. Start again from the home page or look for a burner.', home: 'Back to the home page' },
 };

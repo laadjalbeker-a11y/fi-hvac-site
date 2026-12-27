@@ -47,7 +47,7 @@ function champ(string $nom, int $max = 160): string {
 }
 
 $types = [
-    'devis'      => ['Demande de devis', ['nom', 'societe', 'profil', 'wilaya', 'telephone', 'email', 'modele', 'quantite']],
+    'devis'      => ['Demande de devis', ['nom', 'societe', 'profil', 'pays', 'telephone', 'email', 'modele', 'quantite']],
     'contact'    => ['Message', ['nom', 'email', 'sujet', 'message']],
     'assistance' => ['Demande d’assistance', ['nom', 'telephone', 'email', 'modele', 'message']],
 ];
@@ -55,7 +55,7 @@ $type = champ('formulaire');
 if (!isset($types[$type])) repondre(400, false);
 [$titre, $obligatoires] = $types[$type];
 
-$libelles = ['nom' => 'Nom', 'societe' => 'Société', 'profil' => 'Profil', 'wilaya' => 'Wilaya', 'telephone' => 'Téléphone', 'email' => 'E-mail', 'modele' => 'Modèle', 'energie' => 'Énergie', 'puissance' => 'Puissance de la chaudière (kW)', 'quantite' => 'Quantité', 'sujet' => 'Sujet', 'message' => 'Message'];
+$libelles = ['nom' => 'Nom', 'societe' => 'Société', 'profil' => 'Profil', 'pays' => 'Pays', 'telephone' => 'Téléphone', 'email' => 'E-mail', 'modele' => 'Modèle', 'energie' => 'Énergie', 'puissance' => 'Puissance de la chaudière (kW)', 'quantite' => 'Quantité', 'sujet' => 'Sujet', 'message' => 'Message'];
 $v = [];
 foreach ($libelles as $cle => $_) $v[$cle] = champ($cle, $cle === 'message' ? 4000 : 160);
 foreach ($obligatoires as $cle) if ($v[$cle] === '') repondre(422, false);

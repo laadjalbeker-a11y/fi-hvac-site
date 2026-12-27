@@ -8,7 +8,7 @@ export type Lang = 'fr' | 'en' | 'ar';
 export const langs: Lang[] = ['fr', 'en', 'ar'];
 /** Libellés du bouton de langue */
 export const langName: Record<Lang, [string, string]> = { fr: ['FR', 'Français'], en: ['EN', 'English'], ar: ['العربية', 'العربية'] };
-export const hreflang: Record<Lang, string> = { fr: 'fr-DZ', en: 'en', ar: 'ar-DZ' };
+export const hreflang: Record<Lang, string> = { fr: 'fr', en: 'en', ar: 'ar' };
 /** Langues qui existaient avant l'anglais : elles seules ont d'anciennes adresses */
 export const oldLangs: Lang[] = ['fr', 'ar'];
 export const oldPaths = () => oldLangs.map((lang) => ({ params: { lang } }));

@@ -50,11 +50,17 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 
 | Repère | Français | العربية |
 |---|---|---:|
-| `home.title` | FI HVAC \| Brûleurs mazout et gaz de 11 à 550 kW pour l’Algérie | FI HVAC \| حارقات مازوت وغاز من 11 إلى 550 kW للجزائر |
-| `home.desc` | FI HVAC exporte de France vers l’Algérie des brûleurs mazout et gaz de 11 à 550 kW pour les OEM, les installateurs et les industriels. Devis sur demande. | تصدّر FI HVAC من فرنسا إلى الجزائر حارقات المازوت والغاز من 11 إلى 550 kW، لمصنّعي المراجل (OEM) والمركّبين والصناعيين. عرض سعر عند الطلب. |
+| `home.entree.d` | Société française basée à Marseille, FI HVAC exporte des brûleurs gaz et mazout de 11 à 550 kW, de la maison à l’usine. Nos équipes suivent chaque client, du choix du matériel à la mise en service. | FI HVAC شركة فرنسية مقرها مرسيليا، تصدّر حارقات الغاز والمازوت من 11 إلى 550 kW، من المنزل إلى المصنع. وترافق فرقنا كل عميل، من اختيار العتاد إلى التشغيل الأول. |
+| `home.entree.lien` | Découvrir la société | تعرّف على الشركة |
+| `home.title` | FI HVAC \| Brûleurs mazout et gaz de 11 à 550 kW, de la maison à l’usine | FI HVAC \| حارقات مازوت وغاز من 11 إلى 550 kW، من المنزل إلى المصنع |
+| `home.desc` | FI HVAC exporte de France des brûleurs mazout et gaz de 11 à 550 kW pour les OEM, les installateurs et les industriels. Devis sur demande. | تصدّر FI HVAC من فرنسا حارقات المازوت والغاز من 11 إلى 550 kW، لمصنّعي المراجل (OEM) والمركّبين والصناعيين. عرض سعر عند الطلب. |
+| `home.feu.t` | Une seule flamme, de la maison à l’usine | شعلة واحدة، من المنزل إلى المصنع |
+| `home.feu.d` | De 11 à 550 kW, au gaz ou au mazout. | من 11 إلى 550 kW، بالغاز أو بالمازوت. |
+| `home.feu.cta` | Choisir ma puissance | اختيار القدرة |
+| `home.feu.nav` | Usages, du plus petit au plus grand | الاستعمالات، من الأصغر إلى الأكبر |
+| `home.feu.note` | Flamme et bâtiments dessinés à titre d’illustration. | الشعلة والمباني رسوم توضيحية. |
 | `home.h1` | Brûleurs mazout et gaz pour chaudières de 11 à 550 kW | حارقات مازوت وغاز للمراجل من 11 إلى 550 kW |
-| `home.lead` | 5 brûleurs en 17 capacités, exportés de France vers l’Algérie, pour les OEM, les installateurs et les industriels. | 5 حارقات بـ 17 قدرة، نصدّرها من فرنسا إلى الجزائر، لمصنّعي المراجل (OEM) والمركّبين والصناعيين. |
-| `home.voir` | Voir les brûleurs | تصفّح الحارقات |
+| `home.lead` | 5 brûleurs en 17 capacités, exportés de France, pour les OEM, les installateurs et les industriels. | 5 حارقات بـ 17 قدرة، نصدّرها من فرنسا، لمصنّعي المراجل (OEM) والمركّبين والصناعيين. |
 | `home.heroAlt` | Brûleur gaz FI HVAC MG34, avec sa tête de combustion et sa rampe gaz | حارق غاز FI HVAC طراز MG34 مع رأس الاحتراق وخط الغاز |
 | `home.partsTitle` | Le brûleur, pièce par pièce | الحارق (brûleur) قطعةً قطعة |
 | `home.parts.0.t` | Tête de combustion | رأس الاحتراق |
@@ -133,14 +139,13 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | Repère | Français | العربية |
 |---|---|---:|
 | `societe.title` | Notre société \| FI HVAC | شركتنا \| FI HVAC |
-| `societe.desc` | FI HVAC, société française basée à Marseille, exporte des brûleurs mazout et gaz, des composants et des accessoires vers l’Algérie. | FI HVAC شركة فرنسية مقرها مرسيليا، تصدّر حارقات المازوت والغاز والمكوّنات والملحقات إلى الجزائر. |
+| `societe.desc` | FI HVAC, société française basée à Marseille, exporte des brûleurs mazout et gaz, des composants et des accessoires. | FI HVAC شركة فرنسية مقرها مرسيليا، تصدّر حارقات المازوت والغاز والمكوّنات والملحقات. |
 | `societe.reach.h1` | De la maison à l’usine | من المنزل إلى المصنع |
 | `societe.reach.steps.0` | Maison | منزل |
 | `societe.reach.steps.1` | Immeuble | عمارة |
 | `societe.reach.steps.2` | Hôtel | فندق |
 | `societe.reach.steps.3` | Usine | مصنع |
-| `societe.reach.end` | Une marque pour tous les besoins | علامة واحدة لكل الاحتياجات |
-| `societe.reach.endText` | De la maison à l’usine, de 11 à 550 kW. | من المنزل إلى المصنع، من 11 إلى 550 kW. |
+| `societe.reach.sub` | Une marque pour tous les besoins, de 11 à 550 kW. | علامة واحدة لكل الاحتياجات، من 11 إلى 550 kW. |
 | `societe.pres.t` | L’énergie maîtrisée | التحكم في الطاقة |
 | `societe.pres.d` | FI HVAC propose aux professionnels des solutions thermiques au service de leur productivité. | تقدّم FI HVAC للمهنيين حلولًا حرارية تخدم إنتاجيتهم. |
 | `societe.pres.pts.0.t` | Puissance adaptée | قدرة ملائمة |
@@ -150,7 +155,7 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | `societe.pres.pts.2.t` | Expertise de terrain | خبرة ميدانية |
 | `societe.pres.pts.2.d` | Nos ingénieurs et nos experts techniques vous suivent, du premier conseil à la commercialisation. | يرافقك مهندسونا وخبراؤنا التقنيون من أول استشارة إلى التسويق. |
 | `societe.pres.end` | Optimisez vos rendements. Sécurisez vos installations. | حسّن مردودك. وأمّن منشآتك. |
-| `societe.p.0` | FI HVAC, société française basée à Marseille, propose aux professionnels une gamme complète de brûleurs, de composants et d’accessoires pour les équipements thermiques. Depuis la France, nous exportons nos produits vers l’Algérie. | FI HVAC شركة فرنسية مقرها مرسيليا، تقدّم للمهنيين مجموعة كاملة من الحارقات والمكوّنات والملحقات الخاصة بالتجهيزات الحرارية. ومن فرنسا نصدّر منتجاتنا إلى الجزائر. |
+| `societe.p.0` | FI HVAC, société française basée à Marseille, propose aux professionnels une gamme complète de brûleurs, de composants et d’accessoires pour les équipements thermiques. Nous exportons nos produits depuis la France. | FI HVAC شركة فرنسية مقرها مرسيليا، تقدّم للمهنيين مجموعة كاملة من الحارقات والمكوّنات والملحقات الخاصة بالتجهيزات الحرارية. ونصدّر منتجاتنا من فرنسا. |
 | `societe.p.1` | Notre gamme comprend 5 brûleurs au gaz et au mazout, déclinés en 17 capacités, à une allure, à deux allures ou modulants, jusqu’à 550 kW. Elle répond aux besoins du chauffage domestique, des bâtiments collectifs, des commerces et de l’industrie. | تضم مجموعتنا 5 حارقات للغاز والمازوت بـ 17 قدرة، بمرحلة واحدة أو مرحلتين أو بتعديل مستمر، وتصل قدرتها إلى 550 kW. وهي تلبّي احتياجات التدفئة المنزلية والمباني الجماعية والمحلات التجارية والصناعة. |
 | `societe.p.2` | Nous accompagnons nos clients à chaque étape : conseil technique, choix du matériel, mise en service et maintenance. | نرافق عملاءنا في كل خطوة: الاستشارة التقنية واختيار العتاد والتشغيل الأول والصيانة. |
 | `societe.p.3` | Nous travaillons avec l’industrie, l’énergie, la construction, l’hôtellerie et les services. | نعمل مع قطاعات الصناعة والطاقة والبناء والفندقة والخدمات. |
@@ -248,7 +253,6 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | `shop.pumps` | Pompes | المضخات |
 | `shop.valves` | Électrovannes | الصمامات الكهربائية |
 | `shop.news` | Nouveautés | منتجات جديدة |
-| `shop.soon` | Bientôt | قريبًا |
 | `shop.mode.oil1` | Une allure | مرحلة واحدة |
 | `shop.mode.oil2` | Deux allures | مرحلتان |
 | `shop.mode.gas1` | Une allure | مرحلة واحدة |
@@ -271,6 +275,16 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | `shop.views` | Photos du brûleur | صور الحارق |
 | `shop.metaTitle` | {name}, {range} kW \| FI HVAC | {name}، {range} kW \| FI HVAC |
 | `shop.metaDesc` | {name}, {mode}, {range} kW. Capacités : {refs}. Puissance, cotes, bride et équipement. Devis FI HVAC. | {name}، {mode}، {range} kW. القدرات: {refs}. القدرة والمقاسات والشفة والتجهيزات. عرض سعر من FI HVAC. |
+
+## night
+
+| Repère | Français | العربية |
+|---|---|---:|
+| `night.title` | Nouveautés, bientôt \| FI HVAC | منتجات جديدة قريبًا \| FI HVAC |
+| `night.desc` | Un nouveau produit FI HVAC arrive bientôt. | منتج جديد من FI HVAC قريبًا. |
+| `night.word` | Bientôt | قريبًا |
+| `night.pause` | Mettre l’animation en pause | أوقف الحركة |
+| `night.play` | Relancer l’animation | استأنف الحركة |
 
 ## equip
 
@@ -408,7 +422,7 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | `form.profiles.3` | Autre | غير ذلك |
 | `form.phone` | Téléphone | الهاتف |
 | `form.email` | E-mail | البريد الإلكتروني |
-| `form.wilaya` | Wilaya | الولاية |
+| `form.pays` | Pays | البلد |
 | `form.model` | Modèle | الطراز |
 | `form.unknown` | Je ne sais pas | لا أعرف |
 | `form.fuel` | Énergie | الطاقة |
@@ -425,8 +439,8 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | `form.privacy` | Vos données servent uniquement à répondre à votre demande. | تُستعمل بياناتك للرد على طلبك فقط. |
 | `form.privacyLink` | Politique de confidentialité | سياسة الخصوصية |
 | `form.errRequired` | Remplissez ce champ. | املأ هذا الحقل. |
-| `form.errEmail` | Saisissez une adresse e-mail complète, par exemple nom@societe.dz. | أدخل عنوان بريد كاملًا، مثل nom@societe.dz. |
-| `form.errPhone` | Saisissez un numéro de téléphone valide, par exemple 0550 00 00 00. | أدخل رقم هاتف صحيحًا، مثل 0550 00 00 00. |
+| `form.errEmail` | Saisissez une adresse e-mail complète, par exemple nom@societe.fr. | أدخل عنوان بريد كاملًا، مثل nom@societe.fr. |
+| `form.errPhone` | Saisissez un numéro de téléphone valide, par exemple +33 6 00 00 00 00. | أدخل رقم هاتف صحيحًا، مثل +33 6 00 00 00 00. |
 | `form.errNumber` | Saisissez un nombre entre {min} et {max}. | أدخل عددًا بين {min} و{max}. |
 | `form.errSummary` | Corrigez les champs signalés, puis renvoyez le formulaire. | صحّح الحقول المشار إليها ثم أعد الإرسال. |
 | `form.okTitle` | Votre demande est envoyée | تم إرسال طلبك |
@@ -467,7 +481,7 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | `privacy.s.0.0` | Qui est responsable ? | من المسؤول؟ |
 | `privacy.s.0.1` | France International HVAC, dont les coordonnées figurent dans les mentions légales. | شركة France International HVAC، وتجد معلومات الاتصال بها في صفحة البيانات القانونية. |
 | `privacy.s.1.0` | Quelles données ? | ما البيانات؟ |
-| `privacy.s.1.1` | Celles que vous saisissez dans les formulaires : nom, société, téléphone, e-mail, wilaya et description de votre besoin. | ما تكتبه في النماذج: الاسم والشركة والهاتف والبريد الإلكتروني والولاية ووصف طلبك. |
+| `privacy.s.1.1` | Celles que vous saisissez dans les formulaires : nom, société, téléphone, e-mail, pays et description de votre besoin. | ما تكتبه في النماذج: الاسم والشركة والهاتف والبريد الإلكتروني والبلد ووصف طلبك. |
 | `privacy.s.2.0` | Pourquoi ? | لماذا؟ |
 | `privacy.s.2.1` | Pour répondre à votre demande, préparer un devis ou vous assister. Nous ne les vendons pas et ne les utilisons pas pour de la publicité. | للرد على طلبك أو إعداد عرض سعر أو مساعدتك. لا نبيع بياناتك ولا نستعملها في الإعلانات. |
 | `privacy.s.3.0` | Combien de temps ? | كم من الوقت؟ |
@@ -487,7 +501,7 @@ Corrigez la colonne de droite, puis reportez la correction dans `src/i18n/ar.ts`
 | `foot.privacy` | Confidentialité | الخصوصية |
 | `foot.pages` | Rubriques | الأقسام |
 | `foot.contact` | Contact | اتصل بنا |
-| `foot.about` | Brûleurs, composants et systèmes de chauffage, exportés de France vers l’Algérie. | حارقات ومكوّنات وأنظمة تدفئة نصدّرها من فرنسا إلى الجزائر. |
+| `foot.about` | Brûleurs, composants et systèmes de chauffage, exportés de France. | حارقات ومكوّنات وأنظمة تدفئة نصدّرها من فرنسا. |
 
 ## sheet
 

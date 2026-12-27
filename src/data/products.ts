@@ -88,7 +88,7 @@ export const series: { family: Family; max: number; min: number }[] = [
 ];
 export const imageData = images as Record<string, { width: number; height: number; widths: number[] }>;
 
-/** Virgule décimale en français et en arabe technique algérien, point en anglais */
+/** Virgule décimale en français et en arabe technique, point en anglais */
 export const n = (v: number, lang = 'fr') => (lang === 'en' ? String(v) : String(v).replace('.', ','));
 export const range = (p: Product, lang = 'fr') => `${p.low ? `${n(p.low, lang)}/` : ''}${n(p.min, lang)}–${n(p.max, lang)}`;
 /** Échelle logarithmique 11–550 kW, en pourcentage */

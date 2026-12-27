@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Entree from '../../components/Entree.astro';
 import Crossing from '../../components/Crossing.astro';
+import Flamme from '../../components/Flamme.astro';
 import Ruler from '../../components/Ruler.astro';
 import { dict, langPaths, type Lang } from '../../lib';
 export const getStaticPaths = langPaths;
@@ -11,5 +12,6 @@ const h = dict(lang).home;
 <Base lang={lang} title={h.title} desc={h.desc} ciel>
   <Entree lang={lang} />
   <Crossing lang={lang} />
+  <Flamme lang={lang} />
   <Ruler lang={lang} />
 </Base>

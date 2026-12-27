@@ -45,6 +45,7 @@ npm run check:site
 |---|---|
 | Présentation à l'entrée du site | `src/components/Entree.astro` |
 | Traversée des séries sur l'accueil | `src/components/Crossing.astro`, `src/scripts/crossing.ts` |
+| Une seule flamme, de la maison à l'usine | `src/components/Flamme.astro`, `src/scripts/foyer.ts` (flamme et défilement), `src/scripts/batiments.ts` (dessins) |
 | Règle de puissance | `src/components/Ruler.astro`, `src/scripts/ruler.ts` |
 | Quatre lumières de la page Société | `src/components/Reach.astro` |
 | Horizon bleu, blanc, rouge | `src/components/Horizon.astro` |
